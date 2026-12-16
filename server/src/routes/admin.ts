@@ -4,6 +4,7 @@ import { requireAdmin, requireAuth } from '../middleware/auth.js';
 import {
   adminAnalytics,
   adminAuditActions,
+  adminDeleteUser,
   adminListAudit,
   adminListUsers,
   adminOverview,
@@ -63,6 +64,17 @@ adminRouter.put(
       reason,
     );
     res.json({ user });
+  }),
+);
+
+adminRouter.delete(
+  '/users/:id',
+  wrap(async (req, res) => {
+    const result = await adminDeleteUser(
+      { id: req.auth!.user.id, email: req.auth!.user.email },
+      req.params.id!,
+    );
+    res.json(result);
   }),
 );
 

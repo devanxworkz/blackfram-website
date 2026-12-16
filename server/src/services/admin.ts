@@ -378,6 +378,50 @@ export async function adminSetUserStatus(
   return rows[0]!;
 }
 
+export async function adminDeleteUser(
+  actor: { id: string; email: string },
+  userId: string,
+): Promise<{ ok: true; id: string; email: string }> {
+  const db = await getDb();
+
+  if (actor.id === userId) {
+    throw badRequest('You cannot delete your own account from the admin console.');
+  }
+
+  const target = await db.query<{
+    id: string;
+    email: string;
+    role: Role;
+    status: UserStatus;
+  }>('select id, email, role, status from users where id = $1', [userId]);
+  const t = target.rows[0];
+  if (!t) throw notFound('User not found.');
+
+  if (t.role === 'admin' && t.status === 'active') {
+    const others = await db.query<{ n: number }>(
+      "select count(*)::int as n from users where role = 'admin' and status = 'active' and id <> $1",
+      [userId],
+    );
+    if (others.rows[0]!.n < 1) {
+      throw badRequest('You cannot delete the last active administrator.');
+    }
+  }
+
+  await db.query('delete from users where id = $1', [userId]);
+
+  await recordAudit({
+    actorUserId: actor.id,
+    actorEmail: actor.email,
+    action: 'user.delete',
+    targetType: 'user',
+    targetId: t.id,
+    targetLabel: t.email,
+    metadata: null,
+  });
+
+  return { ok: true, id: t.id, email: t.email };
+}
+
 /* -------------------------------------------------------------------------- */
 /* Audit log                                                                  */
 /* -------------------------------------------------------------------------- */

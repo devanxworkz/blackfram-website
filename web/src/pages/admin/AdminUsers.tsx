@@ -17,7 +17,7 @@ import {
 import { Pager, ErrorBanner, formatDate, formatDateTime, timeAgo } from '../../components/admin/AdminBits';
 import { IconExternal } from '../../components/icons';
 import { useToast } from '../../components/Toast';
-import { api } from '../../lib/api';
+import { ApiError, api } from '../../lib/api';
 import { useAsync } from '../../lib/useAsync';
 import { formatNumber } from '../../lib/format';
 import type { AdminUserDetail, AdminUserRow, Paginated } from '../../lib/types';
@@ -39,8 +39,10 @@ export default function AdminUsers() {
 
   const [detailId, setDetailId] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<{ row: AdminUserRow; next: 'active' | 'suspended' } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<AdminUserRow | null>(null);
   const [reason, setReason] = useState('');
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     setQuery(submitted);
@@ -96,6 +98,21 @@ export default function AdminUsers() {
       toast.push('Could not update this account.', 'error');
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      await api.delete(`/api/admin/users/${deleteTarget.id}`);
+      toast.push(`Deleted ${deleteTarget.email}.`, 'success');
+      setDeleteTarget(null);
+      await reload();
+    } catch (err) {
+      toast.push(err instanceof ApiError ? err.message : 'Could not delete this user.', 'error');
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -252,6 +269,13 @@ export default function AdminUsers() {
                           Reactivate
                         </Button>
                       )}
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setDeleteTarget(r)}
+                      >
+                        Delete
+                      </Button>
                     </div>
                   </td>
                 </tr>
@@ -314,6 +338,38 @@ export default function AdminUsers() {
                 />
               </Field>
             )}
+          </div>
+        )}
+      </Dialog>
+
+      <Dialog
+        open={deleteTarget !== null}
+        onClose={() => setDeleteTarget(null)}
+        title="Delete this user permanently?"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setDeleteTarget(null)}>
+              Cancel
+            </Button>
+            <Button
+              variant="danger"
+              loading={deleting}
+              onClick={() => void confirmDelete()}
+            >
+              Delete permanently
+            </Button>
+          </>
+        }
+      >
+        {deleteTarget && (
+          <div className="space-y-3">
+            <p className="text-sm leading-relaxed text-text">
+              This permanently removes the user account, profile, links, products, enquiries, and analytics. Their email and username will be freed for fresh registration.
+            </p>
+            <p className="text-sm font-semibold">
+              {deleteTarget.email}
+              {deleteTarget.username ? ` (@${deleteTarget.username})` : ''}
+            </p>
           </div>
         )}
       </Dialog>

@@ -167,5 +167,21 @@ describe('admin', () => {
     const creator = await registerUser(app, { email: 'plain@x.com', username: 'plainuser' });
     await creator.agent.get('/api/admin/overview').expect(403);
     await creator.agent.get('/api/admin/audit').expect(403);
+    await creator.agent.delete(`/api/admin/users/${creator.user.id}`).expect(403);
+  });
+
+  it('lets an admin delete a user so their email and username can be reused, and blocks self-delete', async () => {
+    const app = await getApp();
+    const admin = await registerUser(app, { email: 'admin7@x.com', username: 'admin7' });
+    const victim = await registerUser(app, { email: 'reusable@x.com', username: 'reusableuser' });
+    await promoteToAdmin(admin.user.id);
+
+    await admin.agent.delete(`/api/admin/users/${admin.user.id}`).expect(400);
+
+    const delRes = await admin.agent.delete(`/api/admin/users/${victim.user.id}`).expect(200);
+    expect(delRes.body.ok).toBe(true);
+
+    // Email and username are now free for fresh registration
+    await registerUser(app, { email: 'reusable@x.com', username: 'reusableuser' });
   });
 });
