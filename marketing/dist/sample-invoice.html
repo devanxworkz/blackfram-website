@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sample Invoice — Blackfram</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background: #fbf8f3; color: #17130f; padding: 32px; }
+    .card { max-width: 680px; margin: 0 auto; background: #fffdfa; border: 1px solid #e6dccd; border-radius: 16px; padding: 32px; }
+    .row { display: flex; justify-content: space-between; gap: 16px; }
+    .muted { color: #6b6156; font-size: 13px; }
+    .mono { font-family: ui-monospace, monospace; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    th, td { text-align: left; padding: 12px 0; border-bottom: 1px solid #e6dccd; }
+    .right { text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="row">
+      <div>
+        <h1 style="margin:0;font-size:24px;">Blackfram</h1>
+        <p class="muted">Devanna Ramdurg (Proprietor)<br/>Radhapur Pet, Opposite New Banashankari Temple, Ramdurg, Belagavi District, Karnataka - 591123, India<br/>support@blackfram.com · +91 9986396847</p>
+      </div>
+      <div class="right">
+        <p class="mono">INVOICE #BF-SAMPLE-001</p>
+        <p class="muted">Issued: 2026-12-15</p>
+        <p class="mono">Status: PAID</p>
+      </div>
+    </div>
+    <hr style="border:none;border-top:1px solid #e6dccd;margin:20px 0;" />
+    <p class="muted">Billed to: <strong>creator@example.com</strong></p>
+    <p class="mono">Payment ID: pay_SampleRazorpayId123</p>
+    <table>
+      <thead>
+        <tr><th>Description</th><th class="right">Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Blackfram Pro Subscription (Monthly)</td><td class="right mono">₹199.00 INR</td></tr>
+        <tr><td><strong>Total Paid</strong></td><td class="right mono"><strong>₹199.00 INR</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

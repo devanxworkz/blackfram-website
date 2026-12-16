@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console — Blackfram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#fbf8f3',
+        'on-bg': '#17130f',
+        'surface': '#f4efe6',
+        'on-surface': '#17130f',
+        'surface-hover': '#ebe3d5',
+        'elevated': '#fffdfa',
+        'on-elevated': '#17130f',
+        'ink': '#17130f',
+        'ink-muted': '#6b6156',
+        'border': '#e6dccd',
+        'border-strong': '#d4c6b2',
+        'primary': '#c2410c',
+        'on-primary': '#ffffff',
+        'accent': '#c2410c',
+        'on-accent': '#ffffff',
+        'accent-hover': '#a8370a',
+        'accent-soft': '#faede3',
+        'on-accent-soft': '#832600',
+        'contrast-panel': '#1b1a17',
+        'on-contrast-panel': '#f7f2e9',
+        'contrast-panel-muted': '#b5ada2',
+        'success': '#1f6b45',
+        'on-success': '#ffffff',
+        'success-soft': '#e6f4ec',
+        'on-success-soft': '#13442b',
+        'warning': '#a55a12',
+        'on-warning': '#ffffff',
+        'warning-soft': '#fdf3e7',
+        'on-warning-soft': '#663406',
+        'danger': '#b3261e',
+        'on-danger': '#ffffff',
+        'danger-soft': '#fcebea',
+        'on-danger-soft': '#6e140f',
+        'info': '#26467f',
+        'on-info': '#ffffff',
+        'info-soft': '#eaf0fa',
+        'on-info-soft': '#162b52',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[240px] shrink-0 bg-contrast-panel text-on-contrast-panel min-h-[1024px] hidden lg:flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="px-gutter-sm pt-gutter-xs flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-accent text-on-accent flex items-center justify-center font-headline text-title-md">B</div>
+          <div class="flex flex-col"><span class="font-title text-title-md text-on-contrast-panel leading-none">Blackfram</span><span class="font-mono text-mono-sm text-contrast-panel-muted uppercase mt-0.5">Admin Console</span></div>
+        </div>
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-ink text-on-contrast-panel font-label text-label-md"><span class="material-symbols-outlined text-[18px] text-accent-soft">shield</span><span>Overview &amp; Creators</span></a>
+          <a href="#reports" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-contrast-panel-muted hover:text-on-contrast-panel"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]">flag</span><span class="font-label text-label-md">Abuse Reports</span></span><span class="px-1.5 rounded-full bg-danger text-on-danger font-mono text-mono-sm">2</span></a>
+          <a href="#contact" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-contrast-panel-muted hover:text-on-contrast-panel"><span class="material-symbols-outlined text-[18px]">mail</span><span class="font-label text-label-md">Contact Requests</span></a>
+          <a href="#subs" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-contrast-panel-muted hover:text-on-contrast-panel"><span class="material-symbols-outlined text-[18px]">payments</span><span class="font-label text-label-md">Subscriptions</span></a>
+          <a href="#audit" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-contrast-panel-muted hover:text-on-contrast-panel"><span class="material-symbols-outlined text-[18px]">history</span><span class="font-label text-label-md">Audit Logs</span></a>
+        </nav>
+      </div>
+      <span class="font-mono text-mono-sm text-contrast-panel-muted px-gutter-sm">Platform v2.4</span>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 bg-elevated border-b border-border px-gutter-lg flex items-center justify-between sticky top-0 z-20">
+        <span class="font-label text-label-md text-ink">Blackfram Administration</span>
+        <span class="font-mono text-mono-sm text-ink-muted">admin@blackfram.com</span>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Platform KPIs -->
+        <section class="grid grid-cols-1 sm:grid-cols-4 gap-gutter-md">
+          <article class="bg-elevated border border-border rounded-lg p-gutter-md"><span class="font-mono text-mono-sm text-ink-muted uppercase block">Total Creators</span><span class="font-mono text-mono-lg text-ink tabular-nums">1,842</span></article>
+          <article class="bg-elevated border border-border rounded-lg p-gutter-md"><span class="font-mono text-mono-sm text-ink-muted uppercase block">Published Pages</span><span class="font-mono text-mono-lg text-ink tabular-nums">1,419</span></article>
+          <article class="bg-elevated border border-border rounded-lg p-gutter-md"><span class="font-mono text-mono-sm text-ink-muted uppercase block">Active Pro</span><span class="font-mono text-mono-lg text-accent tabular-nums">312</span></article>
+          <article class="bg-elevated border border-border rounded-lg p-gutter-md"><span class="font-mono text-mono-sm text-ink-muted uppercase block">Open Reports</span><span class="font-mono text-mono-lg text-danger tabular-nums">2</span></article>
+        </section>
+
+        <!-- Creators Management Table -->
+        <section class="bg-elevated border border-border rounded-lg overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-border flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h1 class="font-headline text-headline-md text-ink">Creators &amp; Storefronts</h1>
+            <input type="search" placeholder="Search handle or email..." class="min-h-9 px-gutter-md rounded bg-bg border border-border font-body text-body-sm text-ink focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface border-b border-border">
+              <tr>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted">Creator</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted">Plan</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted">Status</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border font-body text-body-sm">
+              <tr>
+                <td class="px-gutter-lg py-gutter-sm"><span class="font-label text-ink block">Ananya Rao</span><span class="font-mono text-mono-sm text-ink-muted">/u/ananya</span></td>
+                <td class="px-gutter-lg py-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">Pro (IN)</span></td>
+                <td class="px-gutter-lg py-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Active</span></td>
+                <td class="px-gutter-lg py-gutter-sm text-right"><button type="button" class="font-label text-label-sm text-ink-muted hover:text-ink">Inspect</button></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-sm"><span class="font-label text-ink block">Rohan Kulkarni</span><span class="font-mono text-mono-sm text-ink-muted">/u/rohanstudio</span></td>
+                <td class="px-gutter-lg py-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-surface text-ink-muted font-label text-label-sm">Free</span></td>
+                <td class="px-gutter-lg py-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Active</span></td>
+                <td class="px-gutter-lg py-gutter-sm text-right"><button type="button" class="font-label text-label-sm text-ink-muted hover:text-ink">Inspect</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

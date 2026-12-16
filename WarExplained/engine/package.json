@@ -1,0 +1,26 @@
+{
+  "name": "warexplained-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WarExplained video engine: Remotion (illustrated stills with camera moves, hand captions, comic titles, code-drawn maps, archive polaroids)",
+  "scripts": {
+    "still": "remotion still src/index.ts Video",
+    "render": "remotion render src/index.ts Video"
+  },
+  "dependencies": {
+    "@fontsource/alfa-slab-one": "5.3.0",
+    "@fontsource/archivo-black": "5.3.0",
+    "@fontsource/luckiest-guy": "5.3.0",
+    "@fontsource/patrick-hand": "5.3.0",
+    "@fontsource/special-elite": "5.3.0",
+    "@remotion/bundler": "4.0.544",
+    "@remotion/cli": "4.0.544",
+    "@remotion/renderer": "4.0.544",
+    "d3-geo": "3.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.544",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

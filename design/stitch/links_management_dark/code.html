@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links Management (Dark) — Blackfram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'bg': '#14110d',
+            'on-bg': '#f7f2e9',
+            'surface': '#1b1a17',
+            'on-surface': '#f7f2e9',
+            'surface-hover': '#27241e',
+            'elevated': '#211e19',
+            'on-elevated': '#f7f2e9',
+            'ink': '#f7f2e9',
+            'ink-muted': '#b5ada2',
+            'border': '#332d25',
+            'border-strong': '#473f34',
+            'primary': '#e2571b',
+            'on-primary': '#14110d',
+            'accent': '#e2571b',
+            'on-accent': '#14110d',
+            'accent-hover': '#f0692e',
+            'accent-soft': '#331c11',
+            'on-accent-soft': '#f6b698',
+            'contrast-panel': '#1b1a17',
+            'on-contrast-panel': '#f7f2e9',
+            'contrast-panel-muted': '#b5ada2',
+            'success': '#4ade80',
+            'on-success': '#14110d',
+            'success-soft': '#152e20',
+            'on-success-soft': '#86efac',
+            'info-soft': '#1c2633',
+            'on-info-soft': '#93c5fd',
+            'danger': '#f87171',
+            'on-danger': '#14110d',
+            'danger-soft': '#361716',
+            'on-danger-soft': '#fca5a5',
+          },
+          borderRadius: { 'sm': '6px', 'DEFAULT': '10px', 'md': '12px', 'lg': '16px', 'xl': '24px', 'full': '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
+          fontFamily: { 'display': ['"Fraunces"', 'sans-serif'], 'headline': ['"Fraunces"', 'sans-serif'], 'title': ['"Inter"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'], 'mono': ['"JetBrains Mono"', 'monospace'] },
+          fontSize: {
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+            'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+          },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[240px] shrink-0 bg-surface border-r border-border min-h-[1024px] hidden lg:flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="px-gutter-sm pt-gutter-xs flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-accent text-on-accent flex items-center justify-center font-headline text-title-md">B</div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-ink leading-none">Blackfram</span>
+            <span class="font-mono text-mono-sm text-ink-muted uppercase mt-0.5">Creator OS</span>
+          </div>
+        </div>
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Workspace</span>
+            <a href="#overview" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-label text-label-md">Overview</span></a>
+            <a href="#my-page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">web</span><span class="font-label text-label-md">My Page</span></a>
+            <a href="#editor" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">edit_note</span><span class="font-label text-label-md">Page Editor</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Content &amp; Offer</span>
+            <a href="#links" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-elevated text-ink border border-border font-label"><span class="material-symbols-outlined text-[18px] text-on-accent-soft">link</span><span class="font-label text-label-md">Links</span></a>
+            <a href="#content" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">perm_media</span><span class="font-label text-label-md">Content</span></a>
+            <a href="#products" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">shopping_bag</span><span class="font-label text-label-md">Products</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Growth &amp; Brand</span>
+            <a href="#audience" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">group</span><span class="font-label text-label-md">Audience</span></a>
+            <a href="#media-kit" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">article</span><span class="font-label text-label-md">Media Kit</span></a>
+            <a href="#analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span class="font-label text-label-md">Analytics</span></a>
+            <a href="#qr" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">qr_code_2</span><span class="font-label text-label-md">QR Code</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-border">
+        <a href="#public" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-elevated border border-border"><span class="font-mono text-mono-md text-ink">/u/ananya</span><span class="material-symbols-outlined text-[16px] text-ink-muted">open_in_new</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+          <span class="font-label text-label-md text-ink-muted">Blackfram</span>
+          <span class="text-ink-muted">/</span>
+          <span class="font-label text-label-md text-ink">Links</span>
+        </nav>
+        <div class="flex items-center gap-gutter-md">
+          <div role="tablist" aria-label="View state" class="inline-flex items-center p-0.5 bg-bg border border-border rounded">
+            <button type="button" data-state-btn="populated" onclick="setViewState(&#39;populated&#39;)" class="px-2.5 py-1 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm">Populated</button>
+            <button type="button" data-state-btn="empty" onclick="setViewState(&#39;empty&#39;)" class="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">Empty</button>
+            <button type="button" data-state-btn="loading" onclick="setViewState(&#39;loading&#39;)" class="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">Loading</button>
+            <button type="button" data-state-btn="error" onclick="setViewState(&#39;error&#39;)" class="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">Error</button>
+          </div>
+          <span class="font-mono text-mono-sm text-ink-muted hidden xl:inline">4 / 10 FREE LINKS</span>
+        </div>
+      </header>
+
+      <main id="state-populated" class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h1 class="font-headline text-headline-lg text-ink">Your links</h1>
+            <button type="button" class="inline-flex items-center gap-1.5 px-gutter-md min-h-10 rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+              <span>Add link</span>
+            </button>
+          </div>
+
+          <article class="bg-elevated border border-accent rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-ink-muted" aria-hidden="true">drag_indicator</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <h2 class="font-title text-title-md text-ink">2026 Kyoto Analog Film Presets</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">Featured</span>
+                </div>
+                <span class="font-mono text-mono-sm text-ink-muted block">https://ananya.store/kyoto-presets</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span class="font-mono text-mono-md text-ink tabular-nums">1,428 clicks</span>
+              <button type="button" aria-label="Edit link" class="p-1.5 rounded border border-border text-ink-muted hover:text-ink"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+              <button type="button" aria-label="Delete link" class="p-1.5 rounded border border-border text-ink-muted hover:text-danger"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            </div>
+          </article>
+
+          <article class="bg-elevated border border-border rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-ink-muted" aria-hidden="true">drag_indicator</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <h2 class="font-title text-title-md text-ink">YouTube: 35mm Travel Diaries</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-info-soft text-on-info-soft font-label text-label-sm">Scheduled</span>
+                </div>
+                <span class="font-mono text-mono-sm text-ink-muted block">https://youtube.com/@ananyadiaries</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span class="font-mono text-mono-md text-ink tabular-nums">964 clicks</span>
+              <button type="button" aria-label="Edit link" class="p-1.5 rounded border border-border text-ink-muted hover:text-ink"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+              <button type="button" aria-label="Delete link" class="p-1.5 rounded border border-border text-ink-muted hover:text-danger"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            </div>
+          </article>
+
+          <article class="bg-elevated border border-border rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-ink-muted" aria-hidden="true">drag_indicator</span>
+              <div class="min-w-0">
+                <h2 class="font-title text-title-md text-ink">1:1 Portfolio Review Sessions</h2>
+                <span class="font-mono text-mono-sm text-ink-muted block">https://cal.com/ananya/review</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span class="font-mono text-mono-md text-ink tabular-nums">412 clicks</span>
+              <button type="button" aria-label="Edit link" class="p-1.5 rounded border border-border text-ink-muted hover:text-ink"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+              <button type="button" aria-label="Delete link" class="p-1.5 rounded border border-border text-ink-muted hover:text-danger"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="lg:col-span-5 bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-ink">Edit link</h2>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-ink">Link title</span>
+            <input type="text" value="2026 Kyoto Analog Film Presets" class="min-h-10 px-gutter-md rounded bg-bg border border-border font-body text-body-md text-ink focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-ink">Destination URL</span>
+            <input type="url" value="https://ananya.store/kyoto-presets" class="min-h-10 px-gutter-md rounded bg-bg border border-border font-mono text-mono-md text-ink focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-ink">Starts at</span>
+              <input type="date" value="2026-12-01" class="min-h-10 px-gutter-sm rounded bg-bg border border-border font-mono text-mono-sm text-ink focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-ink">Ends at</span>
+              <input type="date" class="min-h-10 px-gutter-sm rounded bg-bg border border-border font-mono text-mono-sm text-ink focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+          </div>
+          <label class="flex items-center gap-gutter-sm cursor-pointer pt-1">
+            <input type="checkbox" checked class="rounded border-border bg-bg text-accent focus:ring-accent">
+            <span class="font-label text-label-md text-ink">Pin as Featured Link</span>
+          </label>
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border">
+            <button type="button" class="px-gutter-md min-h-10 rounded bg-bg border border-border font-label text-label-md text-ink hover:bg-surface">Cancel</button>
+            <button type="button" class="px-gutter-md min-h-10 rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover">Save link</button>
+          </div>
+        </aside>
+      </main>
+
+      <main id="state-empty" hidden class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-2xl w-full mx-auto flex flex-col items-center justify-center text-center">
+        <div class="bg-elevated border border-border rounded-lg p-gutter-xl w-full flex flex-col items-center gap-gutter-md">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" class="text-ink-muted" aria-hidden="true">
+            <rect x="10" y="18" width="44" height="12" rx="6" stroke="currentColor" stroke-width="1.5"></rect>
+            <rect x="10" y="36" width="44" height="12" rx="6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"></rect>
+            <circle cx="20" cy="24" r="2.5" fill="#e2571b"></circle>
+          </svg>
+          <h1 class="font-headline text-headline-md text-ink">No links added yet</h1>
+          <p class="font-body text-body-md text-ink-muted max-w-sm">Add your first destination—a store, video, newsletter, or booking page—to show it on /u/ananya.</p>
+          <button type="button" onclick="setViewState(&#39;populated&#39;)" class="inline-flex items-center gap-1.5 px-gutter-lg min-h-11 rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span>Add your first link</span>
+          </button>
+        </div>
+      </main>
+
+      <main id="state-loading" hidden class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between"><div class="h-8 w-36 rounded bg-surface animate-pulse"></div><div class="h-10 w-28 rounded bg-surface animate-pulse"></div></div>
+          <div class="bg-elevated border border-border rounded-lg p-gutter-md h-20 animate-pulse"></div>
+          <div class="bg-elevated border border-border rounded-lg p-gutter-md h-20 animate-pulse"></div>
+          <div class="bg-elevated border border-border rounded-lg p-gutter-md h-20 animate-pulse"></div>
+        </div>
+        <aside class="lg:col-span-5 bg-elevated border border-border rounded-lg p-gutter-lg h-72 animate-pulse"></aside>
+      </main>
+
+      <main id="state-error" hidden class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-2xl w-full mx-auto flex flex-col items-center justify-center">
+        <div role="alert" class="bg-elevated border border-danger/40 rounded-lg p-gutter-xl w-full flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-danger-soft text-on-danger-soft flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]">error_outline</span>
+          </div>
+          <h1 class="font-headline text-headline-md text-ink">Could not load your links</h1>
+          <p class="font-body text-body-md text-ink-muted max-w-sm">Your saved links are safe, but we could not reach the server right now. Check your connection and try again.</p>
+          <button type="button" onclick="setViewState(&#39;populated&#39;)" class="inline-flex items-center gap-1.5 px-gutter-lg min-h-11 rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover">
+            <span class="material-symbols-outlined text-[18px]">refresh</span>
+            <span>Try again</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    function setViewState(state) {
+      ['populated', 'empty', 'loading', 'error'].forEach(function (s) {
+        var el = document.getElementById('state-' + s);
+        if (el) el.hidden = (s !== state);
+      });
+      document.querySelectorAll('[data-state-btn]').forEach(function (btn) {
+        var active = btn.getAttribute('data-state-btn') === state;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm'
+          : 'px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm';
+      });
+    }
+  </script>
+
+
+</body></html>

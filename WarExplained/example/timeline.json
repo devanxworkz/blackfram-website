@@ -1,0 +1,265 @@
+{
+ "fps": 30,
+ "title": "Gallipoli Explained (example)",
+ "audio": "audio/voice.wav",
+ "shots": [
+  {
+   "id": "s01",
+   "type": "image",
+   "lines": [
+    0,
+    0
+   ],
+   "image": "images/T2.jpg",
+   "move": {
+    "kind": "in"
+   },
+   "caption": {
+    "text": "25 APRIL 1915"
+   },
+   "duration": 3.406
+  },
+  {
+   "id": "s02",
+   "type": "image",
+   "lines": [
+    1,
+    1
+   ],
+   "image": "images/S009.jpg",
+   "move": {
+    "kind": "right"
+   },
+   "duration": 4.145
+  },
+  {
+   "id": "s03",
+   "type": "image",
+   "lines": [
+    2,
+    2
+   ],
+   "image": "images/S010.jpg",
+   "move": {
+    "kind": "up"
+   },
+   "duration": 3.607
+  },
+  {
+   "id": "s04",
+   "type": "image",
+   "lines": [
+    3,
+    3
+   ],
+   "image": "images/S014.jpg",
+   "move": {
+    "kind": "out"
+   },
+   "big": {
+    "text": "8 MONTHS",
+    "start": 1.4
+   },
+   "duration": 4.479
+  },
+  {
+   "id": "s05",
+   "type": "image",
+   "lines": [
+    4,
+    4
+   ],
+   "image": "images/S004.jpg",
+   "move": {
+    "kind": "in"
+   },
+   "big": {
+    "text": "GALLIPOLI"
+   },
+   "duration": 1.597
+  },
+  {
+   "id": "s06",
+   "type": "image",
+   "lines": [
+    5,
+    5
+   ],
+   "at": 0,
+   "image": "images/S001.jpg",
+   "move": {
+    "kind": "left"
+   },
+   "caption": {
+    "text": "CONSTANTINOPLE"
+   },
+   "duration": 2.19
+  },
+  {
+   "id": "s07",
+   "type": "map",
+   "lines": [
+    5,
+    5
+   ],
+   "at": 0.45,
+   "map": {
+    "from": [
+     [
+      10,
+      30
+     ],
+     [
+      45,
+      50
+     ]
+    ],
+    "to": [
+     [
+      25.0,
+      39.6
+     ],
+     [
+      30.2,
+      41.7
+     ]
+    ],
+    "pins": [
+     {
+      "at": [
+       26.4,
+       40.15
+      ],
+      "label": "DARDANELLES"
+     },
+     {
+      "at": [
+       28.97,
+       41.01
+      ],
+      "label": "CONSTANTINOPLE",
+      "start": 2.6
+     }
+    ]
+   },
+   "duration": 2.677
+  },
+  {
+   "id": "s08",
+   "type": "map",
+   "lines": [
+    6,
+    6
+   ],
+   "map": {
+    "from": [
+     [
+      20,
+      35
+     ],
+     [
+      45,
+      50
+     ]
+    ],
+    "routes": [
+     {
+      "points": [
+       [
+        24,
+        37.5
+       ],
+       [
+        26.3,
+        40.1
+       ],
+       [
+        29,
+        41.1
+       ],
+       [
+        31.5,
+        44
+       ],
+       [
+        33.5,
+        44.6
+       ]
+      ],
+      "start": 0.3,
+      "dur": 1.6
+     }
+    ],
+    "rings": [
+     {
+      "at": [
+       26.4,
+       40.15
+      ],
+      "rx": 120,
+      "label": "THE STRAIT",
+      "start": 0.4
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       35,
+       43.3
+      ],
+      "text": "BLACK SEA"
+     }
+    ]
+   },
+   "duration": 2.854
+  },
+  {
+   "id": "s09",
+   "type": "polaroid",
+   "lines": [
+    7,
+    7
+   ],
+   "polaroid": {
+    "image": "images/S004.jpg",
+    "photo": "photos/example_photo.jpg",
+    "label": "MARCH 1915",
+    "credit": "Example image (not an archive photo)"
+   },
+   "duration": 3.344
+  },
+  {
+   "id": "s10",
+   "type": "image",
+   "lines": [
+    8,
+    8
+   ],
+   "image": "images/T3.jpg",
+   "move": {
+    "kind": "in"
+   },
+   "big": {
+    "text": "100,000+",
+    "start": 1.0
+   },
+   "duration": 3.377
+  },
+  {
+   "id": "s11",
+   "type": "image",
+   "lines": [
+    9,
+    9
+   ],
+   "image": "images/S019.jpg",
+   "move": {
+    "kind": "out"
+   },
+   "caption": {
+    "text": "20 DECEMBER 1915"
+   },
+   "duration": 3.939
+  }
+ ]
+}

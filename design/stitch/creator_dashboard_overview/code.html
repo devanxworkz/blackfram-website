@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Blackfram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#fbf8f3',
+        'on-bg': '#17130f',
+        'surface': '#f4efe6',
+        'on-surface': '#17130f',
+        'surface-hover': '#ebe3d5',
+        'elevated': '#fffdfa',
+        'on-elevated': '#17130f',
+        'ink': '#17130f',
+        'ink-muted': '#6b6156',
+        'border': '#e6dccd',
+        'border-strong': '#d4c6b2',
+        'primary': '#c2410c',
+        'on-primary': '#ffffff',
+        'accent': '#c2410c',
+        'on-accent': '#ffffff',
+        'accent-hover': '#a8370a',
+        'accent-soft': '#faede3',
+        'on-accent-soft': '#832600',
+        'contrast-panel': '#1b1a17',
+        'on-contrast-panel': '#f7f2e9',
+        'contrast-panel-muted': '#b5ada2',
+        'success': '#1f6b45',
+        'on-success': '#ffffff',
+        'success-soft': '#e6f4ec',
+        'on-success-soft': '#13442b',
+        'warning': '#a55a12',
+        'on-warning': '#ffffff',
+        'warning-soft': '#fdf3e7',
+        'on-warning-soft': '#663406',
+        'danger': '#b3261e',
+        'on-danger': '#ffffff',
+        'danger-soft': '#fcebea',
+        'on-danger-soft': '#6e140f',
+        'info': '#26467f',
+        'on-info': '#ffffff',
+        'info-soft': '#eaf0fa',
+        'on-info-soft': '#162b52',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px fixed on desktop) -->
+    <aside class="w-[240px] shrink-0 bg-surface border-r border-border min-h-[1024px] hidden lg:flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <div class="px-gutter-sm pt-gutter-xs flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-center font-headline text-title-md">B</div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-ink leading-none">Blackfram</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted uppercase mt-0.5">Creator OS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nav Groups -->
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Workspace</span>
+            <a href="#overview" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-elevated text-ink border border-border font-label">
+              <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Overview</span>
+            </a>
+            <a href="#my-page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">web</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">My Page</span>
+            </a>
+            <a href="#editor" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Page Editor</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Content &amp; Offer</span>
+            <a href="#links" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Links</span>
+            </a>
+            <a href="#content" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">perm_media</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Content</span>
+            </a>
+            <a href="#products" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Products</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Growth &amp; Brand</span>
+            <a href="#audience" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Audience</span>
+              </span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-accent text-on-accent tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">4</span>
+              </span>
+            </a>
+            <a href="#media-kit" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Media Kit</span>
+            </a>
+            <a href="#analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Analytics</span>
+            </a>
+            <a href="#qr" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">QR Code</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Billing &amp; Settings</span>
+            <a href="#subscription" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Subscription</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-border flex flex-col gap-gutter-sm">
+        <a href="#public" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-elevated border border-border hover:border-border-strong transition-colors duration-state-change">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink">/u/ananya</span>
+          <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">open_in_new</span>
+        </a>
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-gutter-xs">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2ZJ3KH16Q0f8V9zRHpYhJj_UUJz_qV2p-Woz6TUr7mCelPz7CJYFk0A8AqawSIz1M7OHtgKL3HaZSPyV-V6dWTCCkBS3CQvyC3WuWBhS7qTpmw2dQMOxdoswBwTX0c3TPiiafwlyCsDpmIpFqWhazbXNxWToY0RfXPm0fATadtl7Ecm3GmbkXfXNiOiIJYI8KTC1zsAg7yMc3CYCxmxrPv8DdwrHSEeUwIc3UXwPPcJFEhMKMag" alt="Ananya Rao" class="w-8 h-8 rounded-full object-cover border border-border shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-ink truncate">Ananya Rao</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted truncate">ananya@blackfram.com</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Log out" class="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-14 bg-elevated border-b border-border px-gutter-lg flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Open navigation menu" class="lg:hidden p-2 rounded border border-border text-ink hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink-muted">Blackfram</span>
+            <span class="text-ink-muted">/</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Overview</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-soft text-on-success-soft">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span>
+          </span>
+          <button type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-elevated text-ink-muted hover:text-ink hover:bg-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+          </button>
+          <button type="button" aria-label="Account menu" class="flex items-center gap-gutter-xs pl-1 pr-2 py-1 rounded-full border border-border bg-elevated hover:bg-surface transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2ZJ3KH16Q0f8V9zRHpYhJj_UUJz_qV2p-Woz6TUr7mCelPz7CJYFk0A8AqawSIz1M7OHtgKL3HaZSPyV-V6dWTCCkBS3CQvyC3WuWBhS7qTpmw2dQMOxdoswBwTX0c3TPiiafwlyCsDpmIpFqWhazbXNxWToY0RfXPm0fATadtl7Ecm3GmbkXfXNiOiIJYI8KTC1zsAg7yMc3CYCxmxrPv8DdwrHSEeUwIc3UXwPPcJFEhMKMag" alt="Ananya Rao" class="w-7 h-7 rounded-full object-cover">
+            <span class="material-symbols-outlined text-[16px] text-ink-muted">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Hero Dark Ink Card -->
+        <section class="bg-contrast-panel text-on-contrast-panel rounded-lg p-gutter-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-contrast-panel-muted uppercase">Creator Storefront</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Published</span>
+            </div>
+            <h1 id="timeWelcome" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-contrast-panel text-balance">Good afternoon, Ananya.</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-contrast-panel-muted max-w-prose">
+              Your page got <span class="font-mono text-on-contrast-panel tabular-nums">14,820</span> views this month, up <span class="font-mono text-accent-soft tabular-nums">18%</span>.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <div class="inline-flex items-center gap-gutter-sm px-gutter-md min-h-10 rounded bg-ink border border-ink-muted/40">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-contrast-panel">blackfram.com/u/ananya</span>
+                <button id="copyUrlBtn" type="button" onclick="copyPageUrl()" class="inline-flex items-center gap-1 text-accent-soft hover:text-on-contrast-panel font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                  <span id="copyUrlLabel">Copy link</span>
+                </button>
+              </div>
+              <a href="../qr-code/QrCode.html" class="inline-flex items-center gap-1.5 px-gutter-md min-h-10 rounded border border-ink-muted/40 text-on-contrast-panel hover:bg-ink font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code_2</span>
+                <span>QR</span>
+              </a>
+              <button id="igStoryBtn" type="button" onclick="shareIgStory()" class="inline-flex items-center gap-1.5 px-gutter-md min-h-10 rounded border border-ink-muted/40 text-on-contrast-panel hover:bg-ink font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-accent-soft" aria-hidden="true">add_to_photos</span>
+                <span id="igStoryLabel">Share to Instagram story</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <button type="button" onclick="copyPageUrl()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-11 px-gutter-lg rounded bg-accent text-on-accent font-label hover:bg-accent-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Share your page</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Next Best Action Card -->
+        <section aria-label="Next best action" class="bg-elevated border border-border-strong rounded-lg p-gutter-md sm:px-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start sm:items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-lg bg-accent-soft text-on-accent-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lightbulb</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent uppercase">Next best action</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-ink">Add a product to earn from your 9,412 visitors</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Creators with at least 1 digital download convert 3.2% of monthly traffic via UPI &amp; cards.</p>
+            </div>
+          </div>
+          <a href="../products/Products.html" class="min-h-10 px-gutter-md rounded bg-surface border border-border hover:bg-surface-hover font-label text-label-md text-ink inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors duration-state-change">
+            <span>Add a product</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </section>
+
+        <!-- 4 KPI Cards with Sparklines, Mono Numbers & Green/Red Delta Pills -->
+        <section aria-label="Key metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-elevated text-on-elevated border border-border rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted uppercase">Page views</span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm tabular-nums">+18.4%</span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-sm pt-1">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-ink tabular-nums">14,820</span>
+              <svg viewBox="0 0 72 24" class="w-16 h-6 shrink-0" aria-hidden="true">
+                <path d="M2 20 L14 17 L26 19 L38 12 L50 14 L60 7 L70 3" fill="none" stroke="#1f6b45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-elevated text-on-elevated border border-border rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted uppercase">Unique visitors</span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm tabular-nums">+12.1%</span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-sm pt-1">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-ink tabular-nums">9,412</span>
+              <svg viewBox="0 0 72 24" class="w-16 h-6 shrink-0" aria-hidden="true">
+                <path d="M2 19 L14 16 L26 14 L38 15 L50 10 L60 8 L70 4" fill="none" stroke="#1f6b45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-elevated text-on-elevated border border-border rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted uppercase">Link clicks</span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-danger-soft text-on-danger-soft font-label text-label-sm tabular-nums">-3.2%</span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-sm pt-1">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-ink tabular-nums">3,284</span>
+              <svg viewBox="0 0 72 24" class="w-16 h-6 shrink-0" aria-hidden="true">
+                <path d="M2 6 L14 8 L26 7 L38 13 L50 12 L60 16 L70 18" fill="none" stroke="#b3261e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-elevated text-on-elevated border border-border rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted uppercase">Enquiries</span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm tabular-nums">+27.3%</span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-sm pt-1">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-ink tabular-nums">14</span>
+              <svg viewBox="0 0 72 24" class="w-16 h-6 shrink-0" aria-hidden="true">
+                <path d="M2 21 L14 19 L26 20 L38 14 L50 11 L60 9 L70 4" fill="none" stroke="#1f6b45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main Grid: 14-day Chart + Setup Checklist & Subscription -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- 14-day Views & Clicks Chart -->
+          <article class="lg:col-span-8 bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Views &amp; clicks</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">14-day storefront traffic (demo data)</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs p-1 bg-surface border border-border rounded">
+                <button type="button" class="px-gutter-sm py-1 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm">14d</button>
+                <button type="button" class="px-gutter-sm py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">7d</button>
+                <button type="button" class="px-gutter-sm py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">90d (Pro)</button>
+              </div>
+            </div>
+
+            <!-- Clean Editorial SVG Chart -->
+            <div class="w-full pt-gutter-sm">
+              <svg viewBox="0 0 640 200" class="w-full h-auto overflow-visible" role="img" aria-label="14-day views and clicks chart">
+                <!-- Gridlines -->
+                <line x1="0" y1="30" x2="640" y2="30" stroke="#e6dccd" stroke-dasharray="3 3"></line>
+                <line x1="0" y1="85" x2="640" y2="85" stroke="#e6dccd" stroke-dasharray="3 3"></line>
+                <line x1="0" y1="140" x2="640" y2="140" stroke="#e6dccd" stroke-dasharray="3 3"></line>
+                <line x1="0" y1="180" x2="640" y2="180" stroke="#e6dccd"></line>
+                <!-- Views Path -->
+                <path d="M 10 142 L 58 130 L 106 118 L 154 125 L 202 96 L 250 104 L 298 82 L 346 88 L 394 64 L 442 72 L 490 50 L 538 58 L 586 38 L 630 32" fill="none" stroke="#17130f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <!-- Clicks Path -->
+                <path d="M 10 166 L 58 162 L 106 156 L 154 158 L 202 146 L 250 149 L 298 136 L 346 139 L 394 126 L 442 130 L 490 116 L 538 122 L 586 108 L 630 102" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <!-- Active Point -->
+                <circle cx="630" cy="32" r="4" fill="#17130f"></circle>
+                <circle cx="630" cy="102" r="4" fill="#c2410c"></circle>
+              </svg>
+              <div class="flex items-center justify-between pt-gutter-sm font-mono text-mono-sm text-ink-muted">
+                <span>Dec 01</span>
+                <span>Dec 07</span>
+                <span>Dec 14</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-lg pt-gutter-xs border-t border-border">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-0.5 bg-ink inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Page views</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-0.5 bg-accent inline-block" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Link clicks</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Column: Setup Checklist (Progress Ring + 5 Steps) + Locked Feature Teaser -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <!-- Setup Checklist with Progress Ring -->
+            <article class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-ink">Setup checklist</h2>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">4 of 5 steps complete</span>
+                </div>
+                <!-- Progress Ring (80% = 4/5) -->
+                <div class="relative w-12 h-12 shrink-0 flex items-center justify-center" role="img" aria-label="4 of 5 setup steps completed">
+                  <svg viewBox="0 0 48 48" class="w-12 h-12 -rotate-90">
+                    <circle cx="24" cy="24" r="20" fill="none" stroke="#e6dccd" stroke-width="4"></circle>
+                    <circle cx="24" cy="24" r="20" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="25.13"></circle>
+                  </svg>
+                  <span data-design-text-token="mono-sm" class="absolute font-mono text-mono-sm text-ink tabular-nums">4/5</span>
+                </div>
+              </div>
+
+              <ul class="flex flex-col gap-2.5">
+                <li class="flex items-center gap-gutter-sm text-ink-muted">
+                  <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm line-through">Claim /u/ananya &amp; bio</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm text-ink-muted">
+                  <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm line-through">Add 3+ featured links</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm text-ink-muted">
+                  <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm line-through">Connect Instagram &amp; YouTube</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm text-ink-muted">
+                  <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm line-through">Upload profile photo &amp; theme</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm text-ink">
+                  <span class="material-symbols-outlined text-[18px] text-accent shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                  <a href="../media-kit/MediaKitBuilder.html" class="font-label text-label-sm text-ink hover:text-accent underline underline-offset-2">Publish your Media Kit</a>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Locked-Feature Teaser for Free Users -->
+            <article class="bg-accent-soft/60 border border-accent/30 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-accent-soft uppercase">Free Plan</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-elevated border border-accent/30 font-label text-label-sm text-on-accent-soft">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                  <span>Pro features</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <div class="p-2.5 rounded bg-elevated/90 border border-border flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[16px] text-ink-muted shrink-0" aria-hidden="true">language</span>
+                    <span class="font-label text-label-sm text-ink truncate">Custom domain (ananya.in)</span>
+                  </div>
+                  <span class="material-symbols-outlined text-[15px] text-accent shrink-0" aria-hidden="true">lock</span>
+                </div>
+                <div class="p-2.5 rounded bg-elevated/90 border border-border flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-[16px] text-ink-muted shrink-0" aria-hidden="true">query_stats</span>
+                    <span class="font-label text-label-sm text-ink truncate">90-day analytics &amp; CSV</span>
+                  </div>
+                  <span class="material-symbols-outlined text-[15px] text-accent shrink-0" aria-hidden="true">lock</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2 pt-0.5">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-accent-soft">
+                  Unlock custom domains, 90-day insights, and 0% product fees for ₹99/mo.
+                </p>
+                <a href="../subscription/Subscription.html" class="w-full min-h-10 inline-flex items-center justify-center gap-1.5 rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover transition-colors duration-state-change">
+                  <span>Upgrade to Pro</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function setTimeGreeting() {
+      const hour = new Date().getHours();
+      const el = document.getElementById('timeWelcome');
+      if (!el) return;
+      if (hour < 12) el.textContent = 'Good morning, Ananya.';
+      else if (hour < 17) el.textContent = 'Good afternoon, Ananya.';
+      else el.textContent = 'Good evening, Ananya.';
+    })();
+
+    function copyPageUrl() {
+      const label = document.getElementById('copyUrlLabel');
+      if (label) {
+        label.textContent = 'Copied!';
+        setTimeout(() => { label.textContent = 'Copy link'; }, 1800);
+      }
+    }
+
+    function shareIgStory() {
+      const label = document.getElementById('igStoryLabel');
+      if (label) {
+        label.textContent = 'Story card ready!';
+        setTimeout(() => { label.textContent = 'Share to Instagram story'; }, 2000);
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 3: Socials &amp; Launch — Blackfram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#fbf8f3',
+        'on-bg': '#17130f',
+        'surface': '#f4efe6',
+        'on-surface': '#17130f',
+        'surface-hover': '#ebe3d5',
+        'elevated': '#fffdfa',
+        'on-elevated': '#17130f',
+        'ink': '#17130f',
+        'ink-muted': '#6b6156',
+        'border': '#e6dccd',
+        'border-strong': '#d4c6b2',
+        'primary': '#c2410c',
+        'on-primary': '#ffffff',
+        'accent': '#c2410c',
+        'on-accent': '#ffffff',
+        'accent-hover': '#a8370a',
+        'accent-soft': '#faede3',
+        'on-accent-soft': '#832600',
+        'contrast-panel': '#1b1a17',
+        'on-contrast-panel': '#f7f2e9',
+        'contrast-panel-muted': '#b5ada2',
+        'success': '#1f6b45',
+        'on-success': '#ffffff',
+        'success-soft': '#e6f4ec',
+        'on-success-soft': '#13442b',
+        'warning': '#a55a12',
+        'on-warning': '#ffffff',
+        'warning-soft': '#fdf3e7',
+        'on-warning-soft': '#663406',
+        'danger': '#b3261e',
+        'on-danger': '#ffffff',
+        'danger-soft': '#fcebea',
+        'on-danger-soft': '#6e140f',
+        'info': '#26467f',
+        'on-info': '#ffffff',
+        'info-soft': '#eaf0fa',
+        'on-info-soft': '#162b52',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Onboarding Header -->
+    <header class="border-b border-border bg-elevated px-gutter-lg h-16 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-center font-headline text-title-md">B</div>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-ink">Blackfram</span>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-gutter-sm" aria-label="Onboarding progress">
+        <span class="px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-mono text-mono-sm">1. Identity</span>
+        <span class="w-6 h-px bg-border"></span>
+        <span class="px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-mono text-mono-sm">2. Niche &amp; Goal</span>
+        <span class="w-6 h-px bg-border"></span>
+        <span class="px-2.5 py-1 rounded-full bg-accent text-on-accent font-mono text-mono-sm">3. Socials</span>
+      </div>
+
+      <a href="#dashboard" class="font-label text-label-md text-ink-muted hover:text-ink transition-colors duration-state-change">Skip for now</a>
+    </header>
+
+    <main class="flex-1 w-full max-w-2xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent uppercase">Step 3 of 3</span>
+        <h1 data-design-text-token="display-md" class="font-headline text-display-md text-ink">Connect your social channels.</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-ink-muted">Add the handles you want displayed on your creator header. Leave any blank to skip.</p>
+      </div>
+
+      <article class="bg-elevated border border-border rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-ink">Instagram handle</span>
+          <div class="flex items-center min-h-11 px-gutter-md rounded bg-bg border border-border focus-within:border-accent">
+            <span class="font-mono text-mono-md text-ink-muted shrink-0">instagram.com/</span>
+            <input type="text" value="ananyarao.film" class="w-full border-0 bg-transparent p-0 pl-1 font-mono text-mono-md text-ink focus:ring-0">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-ink">YouTube channel</span>
+          <div class="flex items-center min-h-11 px-gutter-md rounded bg-bg border border-border focus-within:border-accent">
+            <span class="font-mono text-mono-md text-ink-muted shrink-0">youtube.com/@</span>
+            <input type="text" value="ananyadiaries" class="w-full border-0 bg-transparent p-0 pl-1 font-mono text-mono-md text-ink focus:ring-0">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-ink">X / Twitter</span>
+          <div class="flex items-center min-h-11 px-gutter-md rounded bg-bg border border-border focus-within:border-accent">
+            <span class="font-mono text-mono-md text-ink-muted shrink-0">x.com/</span>
+            <input type="text" placeholder="username" class="w-full border-0 bg-transparent p-0 pl-1 font-mono text-mono-md text-ink focus:ring-0">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-ink">WhatsApp Business (for brand enquiries)</span>
+          <input type="tel" placeholder="+91 98765 43210" class="w-full min-h-11 px-gutter-md rounded bg-bg text-ink border border-border focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-mono text-mono-md">
+        </label>
+
+        <!-- Ready to Launch Dark Ink Summary -->
+        <div class="mt-gutter-sm p-gutter-md rounded-lg bg-contrast-panel text-on-contrast-panel flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-soft uppercase">Setup Complete</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-contrast-panel">Your /u/ananya workspace is ready.</span>
+          </div>
+          <a href="#ai-editor" class="inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-lg rounded bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span>Generate AI page</span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-border">
+          <a href="#step2" class="inline-flex items-center gap-1 px-gutter-md min-h-11 rounded bg-bg border border-border font-label text-label-md text-ink hover:bg-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </a>
+          <a href="#dashboard" class="font-label text-label-md text-ink-muted hover:text-ink underline underline-offset-2">Go to dashboard without AI</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="px-gutter-lg py-gutter-md border-t border-border bg-surface text-center font-mono text-mono-sm text-ink-muted">
+      Blackfram · Step 3 of 3
+    </footer>
+  </div>
+
+
+</body></html>

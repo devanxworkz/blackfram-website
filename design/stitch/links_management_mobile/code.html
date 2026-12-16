@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links Management (Mobile) — Blackfram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#fbf8f3',
+        'on-bg': '#17130f',
+        'surface': '#f4efe6',
+        'on-surface': '#17130f',
+        'surface-hover': '#ebe3d5',
+        'elevated': '#fffdfa',
+        'on-elevated': '#17130f',
+        'ink': '#17130f',
+        'ink-muted': '#6b6156',
+        'border': '#e6dccd',
+        'border-strong': '#d4c6b2',
+        'primary': '#c2410c',
+        'on-primary': '#ffffff',
+        'accent': '#c2410c',
+        'on-accent': '#ffffff',
+        'accent-hover': '#a8370a',
+        'accent-soft': '#faede3',
+        'on-accent-soft': '#832600',
+        'contrast-panel': '#1b1a17',
+        'on-contrast-panel': '#f7f2e9',
+        'contrast-panel-muted': '#b5ada2',
+        'success': '#1f6b45',
+        'on-success': '#ffffff',
+        'success-soft': '#e6f4ec',
+        'on-success-soft': '#13442b',
+        'warning': '#a55a12',
+        'on-warning': '#ffffff',
+        'warning-soft': '#fdf3e7',
+        'on-warning-soft': '#663406',
+        'danger': '#b3261e',
+        'on-danger': '#ffffff',
+        'danger-soft': '#fcebea',
+        'on-danger-soft': '#6e140f',
+        'info': '#26467f',
+        'on-info': '#ffffff',
+        'info-soft': '#eaf0fa',
+        'on-info-soft': '#162b52',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-[390px] mx-auto bg-bg border-x border-border" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="h-14 bg-elevated border-b border-border px-gutter-md flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="toggleMobileNav()" aria-label="Menu" class="min-h-10 min-w-10 flex items-center justify-center rounded border border-border text-ink">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-center font-headline text-label-md">B</div>
+          <span class="font-title text-title-md text-ink">Links</span>
+        </div>
+      </div>
+      <span class="font-mono text-mono-sm text-ink-muted">4 / 10 FREE</span>
+    </header>
+
+    <!-- State Switcher Strip -->
+    <div class="px-gutter-md py-gutter-sm bg-surface border-b border-border flex items-center justify-between">
+      <div role="tablist" aria-label="View state" class="grid grid-cols-4 w-full p-0.5 bg-bg border border-border rounded">
+        <button type="button" data-state-btn="populated" onclick="setViewState(&#39;populated&#39;)" class="py-1 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm">Populated</button>
+        <button type="button" data-state-btn="empty" onclick="setViewState(&#39;empty&#39;)" class="py-1 rounded-sm text-ink-muted font-label text-label-sm">Empty</button>
+        <button type="button" data-state-btn="loading" onclick="setViewState(&#39;loading&#39;)" class="py-1 rounded-sm text-ink-muted font-label text-label-sm">Loading</button>
+        <button type="button" data-state-btn="error" onclick="setViewState(&#39;error&#39;)" class="py-1 rounded-sm text-ink-muted font-label text-label-sm">Error</button>
+      </div>
+    </div>
+
+    <!-- Populated State -->
+    <main id="state-populated" class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-md text-ink">Your links</h1>
+        <button type="button" class="inline-flex items-center gap-1 px-gutter-md min-h-10 rounded bg-accent text-on-accent font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          <span>Add link</span>
+        </button>
+      </div>
+
+      <article class="bg-elevated border border-accent rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h2 class="font-title text-title-md text-ink">2026 Kyoto Analog Film Presets</h2>
+              <span class="px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">Featured</span>
+            </div>
+            <span class="font-mono text-mono-sm text-ink-muted block mt-0.5">ananya.store/kyoto-presets</span>
+          </div>
+          <button type="button" aria-label="Edit link" class="min-h-10 min-w-10 flex items-center justify-center rounded border border-border text-ink-muted"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-border">
+          <span class="font-mono text-mono-sm text-ink tabular-nums">1,428 clicks</span>
+          <span class="font-mono text-mono-sm text-ink-muted">Drag to reorder</span>
+        </div>
+      </article>
+
+      <article class="bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h2 class="font-title text-title-md text-ink">YouTube: 35mm Travel Diaries</h2>
+              <span class="px-2 py-0.5 rounded-full bg-info-soft text-on-info-soft font-label text-label-sm">Scheduled</span>
+            </div>
+            <span class="font-mono text-mono-sm text-ink-muted block mt-0.5">youtube.com/@ananyadiaries</span>
+          </div>
+          <button type="button" aria-label="Edit link" class="min-h-10 min-w-10 flex items-center justify-center rounded border border-border text-ink-muted"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-border">
+          <span class="font-mono text-mono-sm text-ink tabular-nums">964 clicks</span>
+          <span class="font-mono text-mono-sm text-ink-muted">Starts Dec 1</span>
+        </div>
+      </article>
+
+      <article class="bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="font-title text-title-md text-ink">1:1 Portfolio Review Sessions</h2>
+            <span class="font-mono text-mono-sm text-ink-muted block mt-0.5">cal.com/ananya/review</span>
+          </div>
+          <button type="button" aria-label="Edit link" class="min-h-10 min-w-10 flex items-center justify-center rounded border border-border text-ink-muted"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-border">
+          <span class="font-mono text-mono-sm text-ink tabular-nums">412 clicks</span>
+          <span class="font-mono text-mono-sm text-ink-muted">Active</span>
+        </div>
+      </article>
+    </main>
+
+    <!-- Empty State -->
+    <main id="state-empty" hidden class="flex-1 p-gutter-md flex flex-col items-center justify-center">
+      <div class="bg-elevated border border-border rounded-lg p-gutter-lg w-full flex flex-col items-center text-center gap-gutter-md">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" class="text-ink-muted" aria-hidden="true">
+          <rect x="10" y="18" width="44" height="12" rx="6" stroke="currentColor" stroke-width="1.5"></rect>
+          <rect x="10" y="36" width="44" height="12" rx="6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"></rect>
+          <circle cx="20" cy="24" r="2.5" fill="#c2410c"></circle>
+        </svg>
+        <h1 class="font-headline text-headline-md text-ink">No links added yet</h1>
+        <p class="font-body text-body-sm text-ink-muted">Add your first store, video, or booking link to show on /u/ananya.</p>
+        <button type="button" onclick="setViewState(&#39;populated&#39;)" class="w-full min-h-11 rounded bg-accent text-on-accent font-label text-label-md">Add your first link</button>
+      </div>
+    </main>
+
+    <!-- Loading State -->
+    <main id="state-loading" hidden class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+      <div class="h-8 w-36 rounded bg-surface animate-pulse"></div>
+      <div class="bg-elevated border border-border rounded-lg p-gutter-md h-24 animate-pulse"></div>
+      <div class="bg-elevated border border-border rounded-lg p-gutter-md h-24 animate-pulse"></div>
+      <div class="bg-elevated border border-border rounded-lg p-gutter-md h-24 animate-pulse"></div>
+    </main>
+
+    <!-- Error State -->
+    <main id="state-error" hidden class="flex-1 p-gutter-md flex flex-col items-center justify-center">
+      <div role="alert" class="bg-elevated border border-danger/40 rounded-lg p-gutter-lg w-full flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-11 h-11 rounded-full bg-danger-soft text-on-danger-soft flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">error_outline</span>
+        </div>
+        <h1 class="font-headline text-headline-md text-ink">Could not load links</h1>
+        <p class="font-body text-body-sm text-ink-muted">Your links are safe, but we could not reach the server right now.</p>
+        <button type="button" onclick="setViewState(&#39;populated&#39;)" class="w-full min-h-11 rounded bg-accent text-on-accent font-label text-label-md">Try again</button>
+      </div>
+    </main>
+  </div>
+  <script>
+    function setViewState(state) {
+      ['populated', 'empty', 'loading', 'error'].forEach(function (s) {
+        var el = document.getElementById('state-' + s);
+        if (el) el.hidden = (s !== state);
+      });
+      document.querySelectorAll('[data-state-btn]').forEach(function (btn) {
+        var active = btn.getAttribute('data-state-btn') === state;
+        btn.className = active
+          ? 'py-1 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm'
+          : 'py-1 rounded-sm text-ink-muted font-label text-label-sm';
+      });
+    }
+    function toggleMobileNav() {}
+  </script>
+
+
+</body></html>
