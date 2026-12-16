@@ -60,18 +60,23 @@ export default function Register() {
     } catch (err) {
       if (err instanceof ApiError) {
         const fe: Record<string, string> = {};
-        for (const d of err.details ?? []) {
-          const key = d.path.split('.').pop() ?? d.path;
-          if (!fe[key]) fe[key] = d.message;
+        if (Array.isArray(err.details)) {
+          for (const d of err.details) {
+            const key = d.path.split('.').pop() ?? d.path;
+            if (!fe[key]) fe[key] = d.message;
+          }
+        } else if (err.details && typeof err.details === 'object' && 'field' in err.details) {
+          const field = String((err.details as { field?: unknown }).field ?? '');
+          if (field) fe[field] = err.message;
         }
         setFieldErrors(fe);
         if (err.status === 409) {
           if (fe.email) {
-            setError('An account may already exist with this email. Try logging in or resetting your password.');
+            setError('An account already exists with this email. Sign in or reset your password.');
           } else if (fe.username) {
             setError('This username is already taken. Please choose another one.');
           } else {
-            setError('That email or username is already taken.');
+            setError(err.message || 'That email or username is already taken.');
           }
         } else if (err.status === 0 || err.status >= 500) {
           setError('Something went wrong. Please try again.');

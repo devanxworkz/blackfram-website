@@ -13,6 +13,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
@@ -30,6 +31,7 @@ export default function Login() {
     e.preventDefault();
     if (busy) return;
     setError(null);
+    setFieldErrors({});
     setBusy(true);
     try {
       await api.post('/api/auth/login', { email, password });
@@ -38,13 +40,28 @@ export default function Login() {
       navigate(from, { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {
-        if (err.status === 401) setError('The email or password you entered is incorrect.');
-        else if (err.code === 'email_not_verified') {
+        const fe: Record<string, string> = {};
+        if (Array.isArray(err.details)) {
+          for (const d of err.details) {
+            const key = d.path.split('.').pop() ?? d.path;
+            if (!fe[key]) fe[key] = d.message;
+          }
+        }
+        setFieldErrors(fe);
+        if (err.status === 401) {
+          setError('The email or password you entered is incorrect.');
+        } else if (err.code === 'email_not_verified') {
           setError('Please verify your email address before logging in.');
           setUnverifiedEmail(email);
-        } else if (err.status === 403) setError('This account has been suspended.');
-        else if (err.status === 0 || err.status >= 500) setError('Something went wrong. Please try again.');
-        else setError(err.message);
+        } else if (err.status === 403) {
+          setError('This account has been suspended.');
+        } else if (err.status === 422 && Object.keys(fe).length > 0) {
+          setError(Object.values(fe)[0] ?? err.message);
+        } else if (err.status === 0 || err.status >= 500) {
+          setError('Something went wrong. Please try again.');
+        } else {
+          setError(err.message);
+        }
       } else {
         setError('Could not log in. Please try again.');
       }
@@ -124,6 +141,9 @@ export default function Login() {
             onChange={(e) => setEmail(e.target.value)}
             className="w-full min-h-11 px-gutter-md rounded bg-bg text-ink border border-border focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-body text-body-md"
           />
+          {fieldErrors.email && (
+            <span className="font-body text-body-sm text-danger">{fieldErrors.email}</span>
+          )}
         </label>
 
         <div className="flex flex-col gap-gutter-xs">

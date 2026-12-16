@@ -6,6 +6,10 @@
       "destination": "https://linktreeclone-ynml.onrender.com/api/:path*"
     },
     {
+      "source": "/uploads/:path*",
+      "destination": "https://linktreeclone-ynml.onrender.com/uploads/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

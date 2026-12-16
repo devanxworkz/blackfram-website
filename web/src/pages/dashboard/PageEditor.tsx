@@ -64,6 +64,7 @@ export default function PageEditor() {
   const [previewMode, setPreviewMode] = useState<'mobile' | 'desktop'>('mobile');
   const [showAi, setShowAi] = useState(false);
   const [dirty, setDirty] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -75,6 +76,7 @@ export default function PageEditor() {
     setBio(profile.bio ?? '');
     setIntro(profile.intro ?? '');
     setAvatarUrl(profile.avatarUrl ?? '');
+    setAvatarFailed(false);
     setWhatsappNumber(profile.whatsappNumber ?? '');
     setUpiId(profile.upiId ?? '');
     setUpiQrUrl(profile.upiQrUrl ?? '');
@@ -280,10 +282,11 @@ export default function PageEditor() {
               <Field label="Avatar photo" htmlFor="pe-avatar">
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
-                    {avatarUrl ? (
+                    {avatarUrl && !avatarFailed ? (
                       <img
                         src={avatarUrl}
                         alt={displayName || 'Avatar preview'}
+                        onError={() => setAvatarFailed(true)}
                         className="w-12 h-12 rounded-full object-cover border border-border shrink-0"
                       />
                     ) : (
@@ -294,7 +297,7 @@ export default function PageEditor() {
                     <div className="flex items-center gap-2">
                       <ImageUploader
                         label="Upload avatar"
-                        onUploaded={(url) => { setAvatarUrl(url); setDirty(true); }}
+                        onUploaded={(url) => { setAvatarUrl(url); setAvatarFailed(false); setDirty(true); }}
                       />
                       {avatarUrl && (
                         <Button
