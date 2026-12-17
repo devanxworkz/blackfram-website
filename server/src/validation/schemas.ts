@@ -147,6 +147,7 @@ export const profileUpdateSchema = z.object({
     .transform((v) => (v ? v : null))
     .optional(),
   sectionsConfig: z.array(sectionConfigItemSchema).max(12).optional(),
+  hideBranding: z.boolean().optional(),
 });
 
 export const usernameUpdateSchema = z.object({ username: usernameSchema });

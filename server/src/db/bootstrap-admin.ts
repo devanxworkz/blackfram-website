@@ -1,7 +1,7 @@
 import { hashPassword } from '../auth/password.js';
 import { config } from '../config.js';
 import { getDb } from './index.js';
-import { createAccount, findUserByEmail, usernameTaken } from '../services/account.js';
+import { createAccount, findTenantByOwner, findUserByEmail, usernameTaken } from '../services/account.js';
 
 /**
  * Creates (or optionally repairs) the bootstrap administrator from
@@ -30,8 +30,27 @@ export async function ensureBootstrapAdmin(): Promise<void> {
         );
         return;
       }
-      await db.query("update users set role = 'admin', status = 'active' where id = $1", [existing.id]);
+      await db.query(
+        "update users set role = 'admin', status = 'active', email_verified_at = coalesce(email_verified_at, now()) where id = $1",
+        [existing.id],
+      );
       console.log(`[bootstrap] promoted existing account to admin: ${config.adminEmail}`);
+    }
+
+    const existingTenant = await findTenantByOwner(existing.id);
+    if (!existingTenant) {
+      let username = 'platform-admin';
+      if (await usernameTaken(username)) {
+        username = `platform-admin-${Math.random().toString(36).slice(2, 8)}`;
+      }
+      const tenantRes = await db.query<{ id: string }>(
+        'insert into tenants (owner_user_id, name) values ($1, $2) returning id',
+        [existing.id, 'Platform Admin'],
+      );
+      await db.query(
+        'insert into profiles (tenant_id, username, display_name) values ($1, $2, $3)',
+        [tenantRes.rows[0]!.id, username, 'Platform Admin'],
+      );
     }
 
     if (config.adminSyncPassword) {

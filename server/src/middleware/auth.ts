@@ -15,8 +15,8 @@ export async function attachAuth(req: Request, _res: Response, next: NextFunctio
     const user = await resolveSession(token);
     if (!user) return next();
     const tenant = await findTenantByOwner(user.id);
-    if (!tenant) return next();
-    req.auth = { user, tenantId: tenant.id, token };
+    if (!tenant && user.role !== 'admin') return next();
+    req.auth = { user, tenantId: tenant?.id ?? '', token };
     next();
   } catch (err) {
     next(err);

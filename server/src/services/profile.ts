@@ -32,7 +32,8 @@ export async function updateProfile(
        meta_description = $9,
        headline = coalesce($10, headline),
        intro = coalesce($11, intro),
-       sections_config = coalesce($12::jsonb, sections_config)
+       sections_config = coalesce($12::jsonb, sections_config),
+       hide_branding = coalesce($13, hide_branding)
      where tenant_id = $1
      returning *`,
     [
@@ -48,6 +49,7 @@ export async function updateProfile(
       input.headline ?? null,
       input.intro ?? null,
       input.sectionsConfig ? JSON.stringify(input.sectionsConfig) : null,
+      input.hideBranding ?? null,
     ],
   );
   return rows[0]!;

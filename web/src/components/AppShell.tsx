@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { useAuth } from '../context/AuthProvider';
 import { BrandLogo } from './Brand';
 import { ThemeToggle } from './ThemeToggle';
-import { Avatar, Input, cx } from './ui';
+import { Avatar, Button, Dialog, Input, cx } from './ui';
 
 interface NavItem {
   to: string;
@@ -51,6 +51,8 @@ export function AppShell({ variant = 'creator' }: { variant?: 'creator' | 'admin
   const navigate = useNavigate();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
+  const [logoutOpen, setLogoutOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const publicHref = profile ? `/u/${profile.username}` : '/';
 
   useEffect(() => {
@@ -147,8 +149,14 @@ export function AppShell({ variant = 'creator' }: { variant?: 'creator' | 'admin
   const pageLabel = SEGMENT_LABELS[segments[segments.length - 1] ?? ''] ?? 'Overview';
 
   async function handleLogout() {
-    await logout();
-    navigate('/login');
+    setLoggingOut(true);
+    try {
+      await logout();
+      setLogoutOpen(false);
+      navigate('/login');
+    } finally {
+      setLoggingOut(false);
+    }
   }
 
   function onAdminSearch(e: FormEvent) {
@@ -280,7 +288,7 @@ export function AppShell({ variant = 'creator' }: { variant?: 'creator' | 'admin
           <button
             type="button"
             aria-label="Log out"
-            onClick={handleLogout}
+            onClick={() => setLogoutOpen(true)}
             className="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors duration-state-change"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -396,6 +404,26 @@ export function AppShell({ variant = 'creator' }: { variant?: 'creator' | 'admin
           </div>
         </main>
       </div>
+
+      <Dialog
+        open={logoutOpen}
+        onClose={() => { if (!loggingOut) setLogoutOpen(false); }}
+        title="Log out of Blackfram?"
+        footer={
+          <>
+            <Button variant="ghost" disabled={loggingOut} onClick={() => setLogoutOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="danger" loading={loggingOut} onClick={() => void handleLogout()}>
+              Log out
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm leading-relaxed text-text">
+          You will be signed out of your current session and returned to the login page.
+        </p>
+      </Dialog>
     </div>
   );
 }

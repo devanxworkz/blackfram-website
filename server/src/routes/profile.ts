@@ -57,6 +57,13 @@ profileRouter.put(
         );
       }
     }
+    if (!ent.allowHideBranding && input.hideBranding === true) {
+      throw new ApiError(
+        403,
+        'plan_limit_reached',
+        'Hiding the "Made with Blackfram" badge is a Pro feature. Upgrade to Pro to remove it.',
+      );
+    }
     const profile = await updateProfile(req.auth!.tenantId, input);
     res.json({ profile: withUrl(profile) });
   }),

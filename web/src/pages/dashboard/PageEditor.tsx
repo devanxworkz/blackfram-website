@@ -43,10 +43,11 @@ export default function PageEditor() {
   const contentAsync = useAsync(() => api.get<{ items: ContentPreviewItem[] }>('/api/content'));
   const productsAsync = useAsync(() => api.get<{ products: ProductItem[] }>('/api/products'));
   const billingAsync = useAsync(() =>
-    api.get<{ entitlements: { planKey: 'free' | 'pro'; allowUpi?: boolean; allowMediaKit?: boolean } }>('/api/billing/status'),
+    api.get<{ entitlements: { planKey: 'free' | 'pro'; allowUpi?: boolean; allowMediaKit?: boolean; allowHideBranding?: boolean } }>('/api/billing/status'),
   );
   const allowUpi = billingAsync.data?.entitlements?.allowUpi ?? false;
   const allowMediaKit = billingAsync.data?.entitlements?.allowMediaKit ?? false;
+  const allowHideBranding = billingAsync.data?.entitlements?.allowHideBranding ?? false;
 
   const [displayName, setDisplayName] = useState(profile?.displayName ?? '');
   const [headline, setHeadline] = useState(profile?.headline ?? '');
@@ -58,6 +59,7 @@ export default function PageEditor() {
   const [upiQrUrl, setUpiQrUrl] = useState(profile?.upiQrUrl ?? '');
   const [metaTitle, setMetaTitle] = useState(profile?.metaTitle ?? '');
   const [metaDescription, setMetaDescription] = useState(profile?.metaDescription ?? '');
+  const [hideBranding, setHideBranding] = useState(Boolean(profile?.hideBranding));
   const [sections, setSections] = useState<SectionItem[]>(
     (profile?.sectionsConfig as SectionItem[] | undefined) ?? DEFAULT_SECTIONS,
   );
@@ -82,6 +84,7 @@ export default function PageEditor() {
     setUpiQrUrl(profile.upiQrUrl ?? '');
     setMetaTitle(profile.metaTitle ?? '');
     setMetaDescription(profile.metaDescription ?? '');
+    setHideBranding(Boolean(profile.hideBranding));
     if (profile.sectionsConfig && profile.sectionsConfig.length > 0) {
       setSections(profile.sectionsConfig as SectionItem[]);
     }
@@ -130,6 +133,7 @@ export default function PageEditor() {
         metaTitle: metaTitle.trim(),
         metaDescription: metaDescription.trim(),
         sectionsConfig: sections,
+        hideBranding: allowHideBranding ? hideBranding : Boolean(profile?.hideBranding),
       });
       await refresh();
       setDirty(false);
@@ -164,7 +168,7 @@ export default function PageEditor() {
     headline: headline || null,
     bio,
     intro: intro || null,
-    hideBranding: profile?.hideBranding,
+    hideBranding: allowHideBranding && hideBranding,
     allowMediaKit,
     sectionsConfig: sections,
     avatarUrl: avatarUrl || null,
@@ -384,6 +388,27 @@ export default function PageEditor() {
                 </div>
               </Field>
             </div>
+            <div className="pt-2 border-t border-border flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-medium text-text">Hide &ldquo;Made with Blackfram&rdquo; badge</p>
+                <p className="text-xs text-text-muted">
+                  {allowHideBranding
+                    ? 'Remove the Blackfram footer badge from your public page.'
+                    : 'Pro feature — upgrade to Pro to remove the footer badge.'}
+                </p>
+              </div>
+              {allowHideBranding ? (
+                <Toggle
+                  checked={hideBranding}
+                  onChange={(v) => { setHideBranding(v); setDirty(true); }}
+                  label='Hide "Made with Blackfram" badge'
+                />
+              ) : (
+                <Link to="/dashboard/subscription" className="text-xs font-semibold text-accent hover:underline shrink-0">
+                  Upgrade to Pro →
+                </Link>
+              )}
+            </div>
           </Panel>
 
           <Panel className="p-6 space-y-4">
@@ -420,6 +445,27 @@ export default function PageEditor() {
                   </div>
                 </div>
               ))}
+            </div>
+            <div className="pt-2 border-t border-border flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-medium text-text">Hide &ldquo;Made with Blackfram&rdquo; badge</p>
+                <p className="text-xs text-text-muted">
+                  {allowHideBranding
+                    ? 'Remove the Blackfram footer badge from your public page.'
+                    : 'Pro feature — upgrade to Pro to remove the footer badge.'}
+                </p>
+              </div>
+              {allowHideBranding ? (
+                <Toggle
+                  checked={hideBranding}
+                  onChange={(v) => { setHideBranding(v); setDirty(true); }}
+                  label='Hide "Made with Blackfram" badge'
+                />
+              ) : (
+                <Link to="/dashboard/subscription" className="text-xs font-semibold text-accent hover:underline shrink-0">
+                  Upgrade to Pro →
+                </Link>
+              )}
             </div>
           </Panel>
 
