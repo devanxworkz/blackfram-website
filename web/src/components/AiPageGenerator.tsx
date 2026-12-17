@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Alert, Badge, Button, Field, Input, Panel, SectionHeader, Textarea } from './ui';
+import { useAuth } from '../context/AuthProvider';
 import { ApiError, api } from '../lib/api';
 import { useAsync } from '../lib/useAsync';
 import { useToast } from './Toast';
@@ -36,6 +37,7 @@ interface AiStatus {
 }
 
 export function AiPageGenerator({ onApplied }: { onApplied?: () => void }) {
+  const { profile } = useAuth();
   const toast = useToast();
   const status = useAsync(() => api.get<AiStatus>('/api/ai/status'));
 
@@ -46,6 +48,16 @@ export function AiPageGenerator({ onApplied }: { onApplied?: () => void }) {
   const [productsSummary, setProductsSummary] = useState('');
   const [socialAccounts, setSocialAccounts] = useState('');
   const [goal, setGoal] = useState('Grow audience and brand enquiries');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (!profile) return;
+    setIdentity((prev) =>
+      prev.trim() ? prev : [profile.displayName, profile.bio].filter(Boolean).join(' — '),
+    );
+    if (profile.niche) setNiche(profile.niche);
+    if (profile.primaryGoal) setGoal(profile.primaryGoal);
+  }, [profile]);
 
   const [busy, setBusy] = useState(false);
   const [regenBusy, setRegenBusy] = useState<string | null>(null);
@@ -56,8 +68,14 @@ export function AiPageGenerator({ onApplied }: { onApplied?: () => void }) {
 
   async function generate(e: FormEvent) {
     e.preventDefault();
-    setBusy(true);
     setError(null);
+    setFieldErrors({});
+    if (identity.trim().length < 5) {
+      setFieldErrors({ identity: 'Describe who you are and what you create (at least 5 characters).' });
+      setError('Please describe who you are and what you create before generating.');
+      return;
+    }
+    setBusy(true);
     try {
       const res = await api.post<{ generationId: string; draft: AiDraft }>('/api/ai/generate-page', {
         identity,
@@ -73,7 +91,20 @@ export function AiPageGenerator({ onApplied }: { onApplied?: () => void }) {
       await status.reload();
       toast.push('AI draft generated! Review and edit before saving.', 'success');
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Could not generate page.');
+      if (err instanceof ApiError) {
+        const fe: Record<string, string> = {};
+        if (Array.isArray(err.details)) {
+          for (const d of err.details) {
+            const key = d.path.split('.').pop() ?? d.path;
+            if (!fe[key]) fe[key] = d.message;
+          }
+        }
+        setFieldErrors(fe);
+        const detailText = Object.entries(fe).map(([k, v]) => `${k}: ${v}`).join(' · ');
+        setError(detailText || err.message);
+      } else {
+        setError('Could not generate page.');
+      }
     } finally {
       setBusy(false);
     }
@@ -160,7 +191,7 @@ export function AiPageGenerator({ onApplied }: { onApplied?: () => void }) {
 
       <form onSubmit={generate} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <Field label="Who are you & what do you do?" htmlFor="ai-identity">
+          <Field label="Who are you & what do you do?" htmlFor="ai-identity" error={fieldErrors.identity}>
             <Input
               id="ai-identity"
               required
