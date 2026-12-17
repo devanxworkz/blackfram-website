@@ -267,7 +267,10 @@ authRouter.get(
         const existing = await findUserByEmail(profile.email);
         if (existing) {
           // Only link if we trust verified email from Google
-          await db.query('update users set google_id = $1 where id = $2', [profile.sub, existing.id]);
+          await db.query(
+            'update users set google_id = $1, email_verified_at = coalesce(email_verified_at, now()) where id = $2',
+            [profile.sub, existing.id],
+          );
           user = { id: existing.id, email: existing.email, role: existing.role, status: existing.status };
         } else {
           // Create new account
@@ -291,7 +294,7 @@ authRouter.get(
       const expiresAt = resSess.expiresAt;
       await touchLastLogin(user.id);
       setSessionCookie(res, token, expiresAt);
-      res.redirect(`${config.appBaseUrl}/dashboard`);
+      res.redirect(`${config.appBaseUrl}${user.role === 'admin' ? '/admin' : '/dashboard'}`);
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       console.warn(`[auth] Google OAuth callback failed: ${msg}`);

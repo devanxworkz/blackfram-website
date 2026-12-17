@@ -34,9 +34,10 @@ export default function Login() {
     setFieldErrors({});
     setBusy(true);
     try {
-      await api.post('/api/auth/login', { email, password });
+      const res = await api.post<{ user?: { role?: string } }>('/api/auth/login', { email, password });
       await refresh();
-      const from = (location.state as LocationState | null)?.from ?? '/dashboard';
+      const defaultDest = res.user?.role === 'admin' ? '/admin' : '/dashboard';
+      const from = (location.state as LocationState | null)?.from ?? defaultDest;
       navigate(from, { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {
