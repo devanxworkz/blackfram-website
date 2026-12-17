@@ -67,6 +67,15 @@ function RequireAdmin({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+function RequireOnboarding({ children }: { children: ReactNode }) {
+  const { user, profile, loading } = useAuth();
+  if (loading) return <FullScreenLoader />;
+  if (user && user.role !== 'admin' && profile && !profile.onboardingCompletedAt) {
+    return <Navigate to="/dashboard/onboarding" replace />;
+  }
+  return <>{children}</>;
+}
+
 export default function App() {
   const { pathname, search } = useLocation();
   useEffect(() => {
@@ -101,7 +110,9 @@ export default function App() {
         path="/dashboard"
         element={
           <RequireAuth>
-            <AppShell variant="creator" />
+            <RequireOnboarding>
+              <AppShell variant="creator" />
+            </RequireOnboarding>
           </RequireAuth>
         }
       >
