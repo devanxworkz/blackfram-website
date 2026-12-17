@@ -305,16 +305,9 @@ export function PublicView({
     : undefined;
 
   const sectionVisible = (key: string) => {
-    if (!data.sectionsConfig || data.sectionsConfig.length === 0) {
-      if (key === 'contact' || key === 'enquiry') return Boolean(sampleMode);
-      return true;
-    }
+    if (!data.sectionsConfig || data.sectionsConfig.length === 0) return true;
     const found = data.sectionsConfig.find((s) => s.key === key);
-    if (!found) {
-      if (key === 'contact' || key === 'enquiry') return Boolean(sampleMode);
-      return true;
-    }
-    return found.visible;
+    return found ? found.visible : true;
   };
 
   const hasSectionOrder = Boolean(data.sectionsConfig && data.sectionsConfig.length > 0);

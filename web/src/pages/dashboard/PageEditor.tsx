@@ -32,7 +32,7 @@ const DEFAULT_SECTIONS: SectionItem[] = [
   { key: 'links', label: 'Featured Links', visible: true },
   { key: 'content', label: 'Content Showcase', visible: true },
   { key: 'products', label: 'Products & Services', visible: true },
-  { key: 'contact', label: 'Enquiry / Contact', visible: false },
+  { key: 'contact', label: 'Enquiry / Contact', visible: true },
   { key: 'newsletter', label: 'Newsletter Signup', visible: true },
 ];
 
@@ -431,9 +431,16 @@ export default function PageEditor() {
                       onChange={(v) => toggleSection(idx, v)}
                       label={`Toggle ${sec.label}`}
                     />
-                    <span className={`text-sm font-medium ${sec.visible ? 'text-text' : 'text-text-muted line-through'}`}>
-                      {sec.label}
-                    </span>
+                    <div>
+                      <span className={`text-sm font-medium ${sec.visible ? 'text-text' : 'text-text-muted line-through'}`}>
+                        {sec.label}
+                      </span>
+                      {sec.key === 'contact' && (
+                        <p className="text-xs text-text-muted">
+                          Turn this off if you don&apos;t want brand enquiries on your page.
+                        </p>
+                      )}
+                    </div>
                   </div>
                   <div className="flex items-center gap-1">
                     <Button type="button" size="sm" variant="ghost" onClick={() => moveSection(idx, -1)} disabled={idx === 0}>
