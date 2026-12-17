@@ -1,6 +1,7 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Brand } from '../../components/Brand';
+import { ImageUploader } from '../../components/ImageUploader';
 import { useAuth } from '../../context/AuthProvider';
 import { useToast } from '../../components/Toast';
 import { ApiError, api } from '../../lib/api';
@@ -29,7 +30,6 @@ export default function Onboarding() {
   const { profile, refresh } = useAuth();
   const navigate = useNavigate();
   const toast = useToast();
-  const fileRef = useRef<HTMLInputElement>(null);
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [displayName, setDisplayName] = useState(profile?.displayName ?? '');
@@ -46,7 +46,7 @@ export default function Onboarding() {
   const [youtubeHandle, setYoutubeHandle] = useState('');
   const [xHandle, setXHandle] = useState('');
   const [whatsappNumber, setWhatsappNumber] = useState('');
-  const [uploading, setUploading] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -56,27 +56,6 @@ export default function Onboarding() {
     .join('')
     .slice(0, 2)
     .toUpperCase();
-
-  async function handleAvatarUpload(file: File) {
-    setUploading(true);
-    setError(null);
-    try {
-      const form = new FormData();
-      form.append('file', file);
-      const res = await fetch('/api/media/upload', {
-        method: 'POST',
-        credentials: 'include',
-        body: form,
-      });
-      if (!res.ok) throw new Error('Upload failed');
-      const data = (await res.json()) as { url: string };
-      setAvatarUrl(data.url);
-    } catch {
-      setError('Could not upload photo. Please try a JPG or PNG under 5 MB.');
-    } finally {
-      setUploading(false);
-    }
-  }
 
   async function finish(skip = false, goToEditor = false) {
     setBusy(true);
@@ -222,10 +201,11 @@ export default function Onboarding() {
 
             <form onSubmit={handleNext} className="bg-elevated border border-border rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-gutter-md pb-gutter-md border-b border-border">
-                {avatarUrl ? (
+                {avatarUrl && !avatarFailed ? (
                   <img
                     src={avatarUrl}
                     alt={displayName || 'Profile avatar'}
+                    onError={() => setAvatarFailed(true)}
                     className="w-20 h-20 rounded-full object-cover border border-border shrink-0"
                   />
                 ) : (
@@ -237,28 +217,14 @@ export default function Onboarding() {
                   <span className="font-label text-label-lg text-ink">Profile photo</span>
                   <p className="font-body text-body-sm text-ink-muted">Square JPG or PNG, at least 400×400px.</p>
                   <div className="flex items-center gap-gutter-sm pt-1">
-                    <input
-                      ref={fileRef}
-                      type="file"
-                      accept="image/png,image/jpeg,image/webp"
-                      className="hidden"
-                      onChange={(e) => {
-                        const f = e.target.files?.[0];
-                        if (f) void handleAvatarUpload(f);
-                      }}
+                    <ImageUploader
+                      label="Upload new photo"
+                      onUploaded={(url) => { setAvatarUrl(url); setAvatarFailed(false); }}
                     />
-                    <button
-                      type="button"
-                      disabled={uploading}
-                      onClick={() => fileRef.current?.click()}
-                      className="px-gutter-md py-1.5 rounded bg-surface border border-border font-label text-label-sm text-ink hover:bg-surface-hover transition-colors duration-state-change"
-                    >
-                      {uploading ? 'Uploading…' : 'Upload new photo'}
-                    </button>
                     {avatarUrl && (
                       <button
                         type="button"
-                        onClick={() => setAvatarUrl('')}
+                        onClick={() => { setAvatarUrl(''); setAvatarFailed(false); }}
                         className="px-gutter-sm py-1.5 rounded font-label text-label-sm text-ink-muted hover:text-danger"
                       >
                         Remove

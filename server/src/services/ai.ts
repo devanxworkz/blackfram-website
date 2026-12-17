@@ -31,7 +31,7 @@ export function getActiveAiProvider(): { provider: 'gemini' | 'openai' | 'test';
   if (testAdapter) return { provider: 'test', model: testAdapter.model };
   const preferred = config.aiProvider.toLowerCase();
   if ((preferred === 'gemini' || !preferred) && config.geminiApiKey) {
-    return { provider: 'gemini', model: 'gemini-2.0-flash' };
+    return { provider: 'gemini', model: process.env.GEMINI_MODEL || 'gemini-2.5-flash' };
   }
   if ((preferred === 'openai' || !preferred) && config.openaiApiKey) {
     return { provider: 'openai', model: 'gpt-4o-mini' };
@@ -98,26 +98,35 @@ async function callProvider(prompt: string): Promise<{ provider: string; model: 
   }
 
   if (active.provider === 'gemini') {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${active.model}:generateContent?key=${encodeURIComponent(config.geminiApiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.7 },
-        }),
-      },
+    const models = Array.from(
+      new Set([active.model, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-1.5-flash']),
     );
-    if (!res.ok) {
-      throw new ApiError(502, 'ai_provider_error', `AI provider returned ${res.status}. Please try again or build manually.`);
+    let lastStatus = 502;
+    for (const model of models) {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(config.geminiApiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.7 },
+          }),
+        },
+      );
+      lastStatus = res.status;
+      if (res.status === 404) continue;
+      if (!res.ok) {
+        throw new ApiError(502, 'ai_provider_error', `AI provider returned ${res.status}. Please try again or build manually.`);
+      }
+      const data = (await res.json()) as {
+        candidates?: { content?: { parts?: { text?: string }[] } }[];
+        usageMetadata?: { totalTokenCount?: number };
+      };
+      const jsonText = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+      return { provider: 'gemini', model, jsonText, tokensUsed: data.usageMetadata?.totalTokenCount ?? 0 };
     }
-    const data = (await res.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-      usageMetadata?: { totalTokenCount?: number };
-    };
-    const jsonText = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
-    return { provider: 'gemini', model: active.model, jsonText, tokensUsed: data.usageMetadata?.totalTokenCount ?? 0 };
+    throw new ApiError(502, 'ai_provider_error', `AI provider returned ${lastStatus}. Please try again or build manually.`);
   }
 
   const res = await fetch('https://api.openai.com/v1/chat/completions', {
