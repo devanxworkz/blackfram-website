@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ICON_KEYS, LinkIcon } from '../../components/LinkIcon';
+import { Button, Dialog } from '../../components/ui';
 import { useAuth } from '../../context/AuthProvider';
 import { useToast } from '../../components/Toast';
 import { ApiError, api } from '../../lib/api';
@@ -135,16 +136,27 @@ export default function LinksManager() {
     }
   }
 
-  async function remove(link: LinkItem) {
-    if (!window.confirm(`Delete “${link.title}”?`)) return;
+  const [deleteTarget, setDeleteTarget] = useState<LinkItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  async function confirmRemove() {
+    if (!deleteTarget) return;
+    setDeleting(true);
     try {
-      await api.delete(`/api/links/${link.id}`);
-      setData((prev) => ({ links: (prev?.links ?? []).filter((l) => l.id !== link.id) }));
-      if (draft.id === link.id) resetDraft();
+      await api.delete(`/api/links/${deleteTarget.id}`);
+      setData((prev) => ({ links: (prev?.links ?? []).filter((l) => l.id !== deleteTarget.id) }));
+      if (draft.id === deleteTarget.id) resetDraft();
+      setDeleteTarget(null);
       toast.push('Link deleted.', 'success');
     } catch {
       toast.push('Could not delete the link.', 'error');
+    } finally {
+      setDeleting(false);
     }
+  }
+
+  function remove(link: LinkItem) {
+    setDeleteTarget(link);
   }
 
   async function move(index: number, delta: number) {
@@ -515,6 +527,28 @@ export default function LinksManager() {
           </div>
         </form>
       </aside>
+
+      <Dialog
+        open={deleteTarget !== null}
+        onClose={() => { if (!deleting) setDeleteTarget(null); }}
+        title="Delete this link?"
+        footer={
+          <>
+            <Button variant="ghost" disabled={deleting} onClick={() => setDeleteTarget(null)}>
+              Cancel
+            </Button>
+            <Button variant="danger" loading={deleting} onClick={() => void confirmRemove()}>
+              Delete link
+            </Button>
+          </>
+        }
+      >
+        {deleteTarget && (
+          <p className="text-sm leading-relaxed text-text">
+            Remove <span className="font-semibold">&ldquo;{deleteTarget.title}&rdquo;</span> from your page? This cannot be undone.
+          </p>
+        )}
+      </Dialog>
     </div>
   );
 }

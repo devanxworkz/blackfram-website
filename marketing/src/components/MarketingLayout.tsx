@@ -3,11 +3,10 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { useI18n } from './I18nProvider';
 import { Brand } from './Brand';
-import { LOCALES, LOCALE_LABELS, type Locale } from '../lib/i18n';
 import { APP_URL } from '../lib/appUrl';
 
 export function MarketingLayout({ children }: { children: ReactNode }) {
-  const { t, locale, setLocale } = useI18n();
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
@@ -52,21 +51,6 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="hidden items-center gap-2.5 md:flex">
-            <label className="sr-only" htmlFor="locale">
-              Language
-            </label>
-            <select
-              id="locale"
-              value={locale}
-              onChange={(e) => setLocale(e.target.value as Locale)}
-              className="min-h-[40px] appearance-none rounded-[6px] border border-border bg-elevated px-3 text-[12px] font-medium text-text-muted transition-colors hover:border-border-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-            >
-              {LOCALES.map((l) => (
-                <option key={l} value={l}>
-                  {LOCALE_LABELS[l]}
-                </option>
-              ))}
-            </select>
             <a
               href={`${APP_URL}/login`}
               className="inline-flex min-h-[40px] items-center justify-center rounded-[6px] px-3.5 text-[13px] font-medium text-text-muted transition-colors hover:bg-surface hover:text-text"
@@ -124,25 +108,10 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
               )}
 
               <div className="mt-3 flex items-center gap-2 border-t border-border pt-4">
-                <label className="sr-only" htmlFor="locale-mobile">
-                  Language
-                </label>
-                <select
-                  id="locale-mobile"
-                  value={locale}
-                  onChange={(e) => setLocale(e.target.value as Locale)}
-                  className="min-h-[44px] rounded-[8px] border border-border bg-elevated px-2.5 text-xs text-text"
-                >
-                  {LOCALES.map((l) => (
-                    <option key={l} value={l}>
-                      {LOCALE_LABELS[l]}
-                    </option>
-                  ))}
-                </select>
                 <a
                   href={`${APP_URL}/login`}
                   onClick={() => setOpen(false)}
-                  className="ml-auto inline-flex min-h-[44px] items-center rounded-[8px] border border-border px-3.5 text-xs font-semibold text-text"
+                  className="inline-flex min-h-[44px] items-center rounded-[8px] border border-border px-3.5 text-xs font-semibold text-text"
                 >
                   {t('nav.login', 'Log in')}
                 </a>

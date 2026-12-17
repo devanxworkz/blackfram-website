@@ -5,23 +5,20 @@ import {
   Avatar,
   Badge,
   Button,
+  Dialog,
   Field,
   Input,
   PageHeader,
   Panel,
   SectionHeader,
-  Select,
 } from '../../components/ui';
-import { IconGlobe, IconLogout } from '../../components/icons';
+import { IconLogout } from '../../components/icons';
 import { useAuth } from '../../context/AuthProvider';
-import { useI18n } from '../../components/I18nProvider';
 import { useToast } from '../../components/Toast';
 import { ApiError, api } from '../../lib/api';
-import { LOCALES, LOCALE_LABELS, type Locale } from '../../lib/i18n';
 
 export default function Account() {
   const { user, logout } = useAuth();
-  const { locale, setLocale } = useI18n();
   const toast = useToast();
   const navigate = useNavigate();
 
@@ -30,15 +27,26 @@ export default function Account() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const [logoutOpen, setLogoutOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState('');
   const [deletePassword, setDeletePassword] = useState('');
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   async function changePassword(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    if (!currentPassword) {
+      setError('Enter your current password.');
+      return;
+    }
+    if (newPassword.length < 8) {
+      setError('New password must be at least 8 characters.');
+      return;
+    }
     setBusy(true);
     try {
       await api.post('/api/auth/change-password', { currentPassword, newPassword });
@@ -53,8 +61,14 @@ export default function Account() {
   }
 
   async function signOut() {
-    await logout();
-    navigate('/login');
+    setLoggingOut(true);
+    try {
+      await logout();
+      setLogoutOpen(false);
+      navigate('/login');
+    } finally {
+      setLoggingOut(false);
+    }
   }
 
   async function exportData() {
@@ -65,8 +79,10 @@ export default function Account() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'openiq-account-export.json';
+      a.download = 'blackfram-account-export.json';
+      document.body.appendChild(a);
       a.click();
+      a.remove();
       URL.revokeObjectURL(url);
       toast.push('Your personal data export is ready.', 'success');
     } catch (err) {
@@ -76,8 +92,17 @@ export default function Account() {
     }
   }
 
-  async function deleteAccount(e: FormEvent) {
+  function openDeleteConfirm(e: FormEvent) {
     e.preventDefault();
+    setDeleteError(null);
+    if (deleteConfirm.trim() !== 'DELETE') {
+      setDeleteError('Type DELETE to confirm account deletion.');
+      return;
+    }
+    setDeleteModalOpen(true);
+  }
+
+  async function deleteAccount() {
     setDeleteError(null);
     setDeleting(true);
     try {
@@ -86,9 +111,11 @@ export default function Account() {
         password: deletePassword || undefined,
       });
       await logout();
+      setDeleteModalOpen(false);
       toast.push('Your account has been permanently deleted.', 'success');
       navigate('/login', { replace: true });
     } catch (err) {
+      setDeleteModalOpen(false);
       setDeleteError(err instanceof ApiError ? err.message : 'Could not delete your account.');
     } finally {
       setDeleting(false);
@@ -100,7 +127,7 @@ export default function Account() {
       <PageHeader
         eyebrow="Settings"
         title="Account"
-        description="How you sign in, what language the workspace speaks, and where you are signed in."
+        description="How you sign in, security, and privacy controls."
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
@@ -171,36 +198,6 @@ export default function Account() {
         </div>
 
         <div className="space-y-6">
-          {/* Language */}
-          <Panel className="p-6">
-            <div className="flex items-center gap-2">
-              <span className="grid h-9 w-9 place-items-center rounded-full border border-accent-line bg-accent-soft text-[17px] text-accent">
-                <IconGlobe />
-              </span>
-              <div>
-                <h2 className="font-display text-lg leading-tight tracking-[-0.01em] text-text">
-                  Language
-                </h2>
-                <p className="text-xs text-text-muted">Interface language</p>
-              </div>
-            </div>
-            <div className="mt-5">
-              <Field label="Preferred language" htmlFor="locale-pref">
-                <Select
-                  id="locale-pref"
-                  value={locale}
-                  onChange={(e) => setLocale(e.target.value as Locale)}
-                >
-                  {LOCALES.map((l) => (
-                    <option key={l} value={l}>
-                      {LOCALE_LABELS[l]}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
-            </div>
-          </Panel>
-
           {/* Session */}
           <Panel tone="ink" tick className="p-6">
             <p className="label-mono text-[#b9ad9c]">Session</p>
@@ -212,7 +209,7 @@ export default function Account() {
             </p>
             <button
               type="button"
-              onClick={signOut}
+              onClick={() => setLogoutOpen(true)}
               className="mt-5 inline-flex h-10 items-center gap-2 rounded-[9px] border border-[rgba(247,242,233,0.3)] bg-[rgba(247,242,233,0.14)] px-4 text-sm font-semibold text-[#f7f2e9] transition-colors hover:bg-[rgba(247,242,233,0.22)]"
             >
               <IconLogout />
@@ -241,7 +238,7 @@ export default function Account() {
               title="Delete account"
               description="Permanently remove your account, public page, links, products, and analytics. This cannot be undone."
             />
-            <form onSubmit={deleteAccount} noValidate className="mt-4 space-y-3">
+            <form onSubmit={openDeleteConfirm} noValidate className="mt-4 space-y-3">
               {deleteError && <Alert tone="danger">{deleteError}</Alert>}
               <Field label="Current password" htmlFor="deletePassword" hint="Required for password accounts.">
                 <Input
@@ -272,6 +269,46 @@ export default function Account() {
           </Panel>
         </div>
       </div>
+
+      <Dialog
+        open={logoutOpen}
+        onClose={() => { if (!loggingOut) setLogoutOpen(false); }}
+        title="Log out of Blackfram?"
+        footer={
+          <>
+            <Button variant="ghost" disabled={loggingOut} onClick={() => setLogoutOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="danger" loading={loggingOut} onClick={() => void signOut()}>
+              Log out
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm leading-relaxed text-text">
+          You will be signed out of this device. Your page stays live for visitors.
+        </p>
+      </Dialog>
+
+      <Dialog
+        open={deleteModalOpen}
+        onClose={() => { if (!deleting) setDeleteModalOpen(false); }}
+        title="Permanently delete your account?"
+        footer={
+          <>
+            <Button variant="ghost" disabled={deleting} onClick={() => setDeleteModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="danger" loading={deleting} onClick={() => void deleteAccount()}>
+              Delete permanently
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm leading-relaxed text-text">
+          This permanently removes your account, public page, links, products, enquiries, and analytics. This action cannot be undone.
+        </p>
+      </Dialog>
     </div>
   );
 }

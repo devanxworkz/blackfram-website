@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ImageUploader } from '../../components/ImageUploader';
+import { Button, Dialog } from '../../components/ui';
 import { useToast } from '../../components/Toast';
 import { ApiError, api } from '../../lib/api';
 import { useAsync } from '../../lib/useAsync';
@@ -158,16 +159,27 @@ export default function ProductsManager() {
     }
   }
 
-  async function remove(p: ProductItem) {
-    if (!window.confirm(`Delete “${p.title}”?`)) return;
+  const [deleteTarget, setDeleteTarget] = useState<ProductItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  async function confirmRemove() {
+    if (!deleteTarget) return;
+    setDeleting(true);
     try {
-      await api.delete(`/api/products/${p.id}`);
-      setData((prev) => ({ products: (prev?.products ?? []).filter((x) => x.id !== p.id) }));
-      if (draft.id === p.id) resetDraft();
+      await api.delete(`/api/products/${deleteTarget.id}`);
+      setData((prev) => ({ products: (prev?.products ?? []).filter((x) => x.id !== deleteTarget.id) }));
+      if (draft.id === deleteTarget.id) resetDraft();
+      setDeleteTarget(null);
       toast.push('Product deleted.', 'success');
     } catch {
       toast.push('Could not delete the product.', 'error');
+    } finally {
+      setDeleting(false);
     }
+  }
+
+  function remove(p: ProductItem) {
+    setDeleteTarget(p);
   }
 
   async function move(index: number, delta: number) {
@@ -553,6 +565,28 @@ export default function ProductsManager() {
           </div>
         </form>
       </aside>
+
+      <Dialog
+        open={deleteTarget !== null}
+        onClose={() => { if (!deleting) setDeleteTarget(null); }}
+        title="Delete this product?"
+        footer={
+          <>
+            <Button variant="ghost" disabled={deleting} onClick={() => setDeleteTarget(null)}>
+              Cancel
+            </Button>
+            <Button variant="danger" loading={deleting} onClick={() => void confirmRemove()}>
+              Delete product
+            </Button>
+          </>
+        }
+      >
+        {deleteTarget && (
+          <p className="text-sm leading-relaxed text-text">
+            Remove <span className="font-semibold">&ldquo;{deleteTarget.title}&rdquo;</span> from your storefront? This cannot be undone.
+          </p>
+        )}
+      </Dialog>
     </div>
   );
 }

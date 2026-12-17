@@ -32,7 +32,7 @@ const DEFAULT_SECTIONS: SectionItem[] = [
   { key: 'links', label: 'Featured Links', visible: true },
   { key: 'content', label: 'Content Showcase', visible: true },
   { key: 'products', label: 'Products & Services', visible: true },
-  { key: 'contact', label: 'Enquiry / Contact', visible: true },
+  { key: 'contact', label: 'Enquiry / Contact', visible: false },
   { key: 'newsletter', label: 'Newsletter Signup', visible: true },
 ];
 
