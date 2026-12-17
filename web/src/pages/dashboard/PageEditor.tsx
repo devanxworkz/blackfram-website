@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AiPageGenerator } from '../../components/AiPageGenerator';
 import { ImageUploader } from '../../components/ImageUploader';
 import { PublicView, type PublicViewData } from '../../components/PublicView';
@@ -64,7 +64,8 @@ export default function PageEditor() {
     (profile?.sectionsConfig as SectionItem[] | undefined) ?? DEFAULT_SECTIONS,
   );
   const [previewMode, setPreviewMode] = useState<'mobile' | 'desktop'>('mobile');
-  const [showAi, setShowAi] = useState(false);
+  const [searchParams] = useSearchParams();
+  const [showAi, setShowAi] = useState(() => searchParams.get('ai') === '1');
   const [dirty, setDirty] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [saving, setSaving] = useState(false);

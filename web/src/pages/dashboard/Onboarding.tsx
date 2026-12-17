@@ -133,7 +133,7 @@ export default function Onboarding() {
       });
       await refresh();
       toast.push(skip ? 'You can complete your profile anytime.' : 'Creator profile saved!', 'success');
-      navigate(goToEditor ? '/dashboard/editor' : '/dashboard', { replace: true });
+      navigate(goToEditor ? '/dashboard/editor?ai=1' : '/dashboard', { replace: true });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Could not save onboarding details.');
     } finally {
