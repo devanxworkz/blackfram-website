@@ -15,9 +15,10 @@ function readAsDataUrl(file: File): Promise<string> {
 
 async function optimizeImage(file: File): Promise<{ filename: string; mimeType: string; base64Data: string }> {
   const rawUrl = await readAsDataUrl(file);
+  const safeMime = file.type || 'image/jpeg';
   // Small files (< 300 KB) upload fast as-is without re-encoding.
   if (file.size <= 300 * 1024) {
-    return { filename: file.name, mimeType: file.type, base64Data: rawUrl };
+    return { filename: file.name || 'upload.jpg', mimeType: safeMime, base64Data: rawUrl };
   }
 
   try {
@@ -78,7 +79,14 @@ export function ImageUploader({
       onUploaded(res.asset.public_url);
       toast.push('Image uploaded.', 'success');
     } catch (err) {
-      toast.push(err instanceof ApiError ? err.message : 'Upload failed.', 'error');
+      if (err instanceof ApiError) {
+        const detailMsg = Array.isArray(err.details) && err.details.length > 0
+          ? err.details.map((d) => `${d.path}: ${d.message}`).join(', ')
+          : err.message;
+        toast.push(detailMsg, 'error');
+      } else {
+        toast.push('Upload failed.', 'error');
+      }
     } finally {
       setBusy(false);
     }
