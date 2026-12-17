@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Brand } from '../../components/Brand';
+import { Brand, BrandLogo } from '../../components/Brand';
 import { ImageUploader } from '../../components/ImageUploader';
+import { Spinner } from '../../components/ui';
 import { useAuth } from '../../context/AuthProvider';
 import { useToast } from '../../components/Toast';
 import { ApiError, api } from '../../lib/api';
@@ -48,6 +49,7 @@ export default function Onboarding() {
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [busyMessage, setBusyMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const initials = (displayName || username || 'B')
@@ -58,7 +60,9 @@ export default function Onboarding() {
     .toUpperCase();
 
   async function finish(skip = false, goToEditor = false) {
+    if (busy) return;
     setBusy(true);
+    setBusyMessage(goToEditor ? 'Opening AI Page Generator…' : 'Redirecting to dashboard…');
     setError(null);
     try {
       const socialLinks: { title: string; url: string; icon: string }[] = [];
@@ -117,6 +121,7 @@ export default function Onboarding() {
       setError(err instanceof ApiError ? err.message : 'Could not save onboarding details.');
     } finally {
       setBusy(false);
+      setBusyMessage(null);
     }
   }
 
@@ -131,6 +136,21 @@ export default function Onboarding() {
 
   return (
     <div className="min-h-screen bg-bg text-ink antialiased flex flex-col justify-between">
+      {busy && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed inset-0 z-50 bg-bg/90 backdrop-blur-sm flex flex-col items-center justify-center gap-4 px-6 text-center"
+        >
+          <BrandLogo variant="mark" heightClass="h-9" />
+          <div className="flex items-center gap-2.5 rounded-full border border-border bg-elevated px-5 py-2.5 shadow-card">
+            <Spinner className="h-4 w-4 text-accent" />
+            <span className="font-label text-label-md text-ink">
+              {busyMessage ?? 'Redirecting to dashboard…'}
+            </span>
+          </div>
+        </div>
+      )}
       {/* Onboarding Header */}
       <header className="border-b border-border bg-elevated px-gutter-lg h-16 flex items-center justify-between">
         <Brand to="/" size="md" />
