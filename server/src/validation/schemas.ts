@@ -16,9 +16,9 @@ const mediaUrl = z
   );
 
 const optionalMediaUrl = z
-  .union([mediaUrl, z.literal('')])
+  .union([mediaUrl, z.literal(''), z.null()])
   .optional()
-  .transform((v) => (v === '' ? null : v ?? null));
+  .transform((v) => (v === '' || v === null || v === undefined ? null : v));
 
 const RESERVED_USERNAMES = new Set([
   'admin', 'administrator', 'api', 'login', 'register', 'dashboard', 'u',
