@@ -5,12 +5,10 @@ import App from './App';
 import './styles/index.css';
 import { ToastProvider } from './components/Toast';
 import { I18nProvider } from './components/I18nProvider';
-import { GoogleAnalytics } from './components/GoogleAnalytics';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
-      <GoogleAnalytics />
       <I18nProvider>
         <ToastProvider>
           <App />
