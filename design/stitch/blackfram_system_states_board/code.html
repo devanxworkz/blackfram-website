@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackfram — System States Board</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#fbf8f3',
+        'on-bg': '#17130f',
+        'surface': '#f4efe6',
+        'on-surface': '#17130f',
+        'surface-hover': '#ebe3d5',
+        'elevated': '#fffdfa',
+        'on-elevated': '#17130f',
+        'ink': '#17130f',
+        'ink-muted': '#6b6156',
+        'border': '#e6dccd',
+        'border-strong': '#d4c6b2',
+        'primary': '#c2410c',
+        'on-primary': '#ffffff',
+        'accent': '#c2410c',
+        'on-accent': '#ffffff',
+        'accent-hover': '#a8370a',
+        'accent-soft': '#faede3',
+        'on-accent-soft': '#832600',
+        'contrast-panel': '#1b1a17',
+        'on-contrast-panel': '#f7f2e9',
+        'contrast-panel-muted': '#b5ada2',
+        'success': '#1f6b45',
+        'on-success': '#ffffff',
+        'success-soft': '#e6f4ec',
+        'on-success-soft': '#13442b',
+        'warning': '#a55a12',
+        'on-warning': '#ffffff',
+        'warning-soft': '#fdf3e7',
+        'on-warning-soft': '#663406',
+        'danger': '#b3261e',
+        'on-danger': '#ffffff',
+        'danger-soft': '#fcebea',
+        'on-danger-soft': '#6e140f',
+        'info': '#26467f',
+        'on-info': '#ffffff',
+        'info-soft': '#eaf0fa',
+        'on-info-soft': '#162b52',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased p-gutter-lg lg:p-gutter-xl">
+  <div class="max-w-6xl mx-auto flex flex-col gap-section">
+    <!-- Board Header -->
+    <header class="border-b border-border pb-gutter-lg flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-accent uppercase">Blackfram · Ink &amp; Saffron</span>
+        <h1 class="font-headline text-display-md text-ink">System States &amp; Feedback Board</h1>
+        <p class="font-body text-body-md text-ink-muted max-w-2xl">
+          Empty states, warm loading skeletons, error recovery, Free-to-Pro upgrade gates, and calm publish confirmations.
+        </p>
+      </div>
+      <span class="font-mono text-mono-sm text-ink-muted uppercase">5 State Groups · 10 Patterns</span>
+    </header>
+
+    <!-- 1. Empty States (Links, Products, Audience, Analytics) -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-ink">1. Empty states</h2>
+        <span class="font-mono text-mono-sm text-ink-muted uppercase">Line illustration · 1 sentence · 1 primary action</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <!-- Links Empty State -->
+        <article class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col items-center text-center justify-between gap-gutter-md">
+          <div class="flex flex-col items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-ink-muted uppercase">Links</span>
+            <!-- Simple Line Illustration -->
+            <svg viewBox="0 0 80 64" class="w-20 h-16 my-1" fill="none" aria-hidden="true">
+              <rect x="10" y="12" width="60" height="16" rx="6" stroke="#d4c6b2" stroke-width="1.5" stroke-dasharray="3 3"></rect>
+              <rect x="10" y="34" width="60" height="18" rx="6" stroke="#17130f" stroke-width="1.5"></rect>
+              <path d="M22 43h22" stroke="#17130f" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M55 40l4 3-4 3" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <h3 class="font-title text-title-md text-ink">No links added yet</h3>
+            <p class="font-body text-body-sm text-ink-muted">Add your first link so visitors can jump straight to your latest work or socials.</p>
+          </div>
+          <button type="button" class="w-full min-h-10 px-gutter-md rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover transition-colors duration-state-change">
+            Add first link
+          </button>
+        </article>
+
+        <!-- Products Empty State -->
+        <article class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col items-center text-center justify-between gap-gutter-md">
+          <div class="flex flex-col items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-ink-muted uppercase">Products</span>
+            <!-- Simple Line Illustration -->
+            <svg viewBox="0 0 80 64" class="w-20 h-16 my-1" fill="none" aria-hidden="true">
+              <path d="M22 22h36l4 28H18l4-28z" stroke="#17130f" stroke-width="1.5" stroke-linejoin="round"></path>
+              <path d="M32 22v-4a8 8 0 0116 0v4" stroke="#17130f" stroke-width="1.5" stroke-linecap="round"></path>
+              <circle cx="40" cy="36" r="5" stroke="#c2410c" stroke-width="1.5"></circle>
+            </svg>
+            <h3 class="font-title text-title-md text-ink">No digital products yet</h3>
+            <p class="font-body text-body-sm text-ink-muted">List a preset pack, guide, or 1:1 call to accept UPI and card payments.</p>
+          </div>
+          <button type="button" class="w-full min-h-10 px-gutter-md rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover transition-colors duration-state-change">
+            Add a product
+          </button>
+        </article>
+
+        <!-- Audience Empty State -->
+        <article class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col items-center text-center justify-between gap-gutter-md">
+          <div class="flex flex-col items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-ink-muted uppercase">Audience</span>
+            <!-- Simple Line Illustration -->
+            <svg viewBox="0 0 80 64" class="w-20 h-16 my-1" fill="none" aria-hidden="true">
+              <rect x="14" y="18" width="52" height="32" rx="6" stroke="#17130f" stroke-width="1.5"></rect>
+              <path d="M16 22l24 16 24-16" stroke="#17130f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="58" cy="18" r="5" fill="#fbf8f3" stroke="#c2410c" stroke-width="1.5"></circle>
+            </svg>
+            <h3 class="font-title text-title-md text-ink">No enquiries or signups</h3>
+            <p class="font-body text-body-sm text-ink-muted">Brand briefs and subscriber emails from your public page will land here.</p>
+          </div>
+          <button type="button" class="w-full min-h-10 px-gutter-md rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover transition-colors duration-state-change">
+            Enable enquiry form
+          </button>
+        </article>
+
+        <!-- Analytics Empty State -->
+        <article class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col items-center text-center justify-between gap-gutter-md">
+          <div class="flex flex-col items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-ink-muted uppercase">Analytics</span>
+            <!-- Simple Line Illustration -->
+            <svg viewBox="0 0 80 64" class="w-20 h-16 my-1" fill="none" aria-hidden="true">
+              <path d="M14 48h52" stroke="#d4c6b2" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M18 42l14-10 12 6 18-18" stroke="#17130f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="62" cy="20" r="3.5" fill="#c2410c"></circle>
+            </svg>
+            <h3 class="font-title text-title-md text-ink">No traffic recorded yet</h3>
+            <p class="font-body text-body-sm text-ink-muted">Share your page link in your bio to start tracking daily views and clicks.</p>
+          </div>
+          <button type="button" class="w-full min-h-10 px-gutter-md rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover transition-colors duration-state-change">
+            Copy page link
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Loading Skeletons (Dashboard Cards, Links List, Public Page) -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-ink">2. Loading skeletons</h2>
+        <span class="font-mono text-mono-sm text-ink-muted uppercase">Warm surface pulse · Structural parity</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Dashboard Cards Skeleton -->
+        <article class="lg:col-span-4 bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Loading dashboard cards">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Dashboard cards</span>
+          <div class="grid grid-cols-2 gap-gutter-sm animate-pulse">
+            <div class="border border-border rounded-lg p-3 flex flex-col gap-3">
+              <div class="h-3 w-16 rounded bg-surface-hover"></div>
+              <div class="flex items-end justify-between">
+                <div class="h-6 w-14 rounded bg-surface-hover"></div>
+                <div class="h-4 w-10 rounded bg-surface"></div>
+              </div>
+            </div>
+            <div class="border border-border rounded-lg p-3 flex flex-col gap-3">
+              <div class="h-3 w-16 rounded bg-surface-hover"></div>
+              <div class="flex items-end justify-between">
+                <div class="h-6 w-14 rounded bg-surface-hover"></div>
+                <div class="h-4 w-10 rounded bg-surface"></div>
+              </div>
+            </div>
+          </div>
+          <div class="border border-border rounded-lg p-3 flex flex-col gap-3 animate-pulse">
+            <div class="flex items-center justify-between">
+              <div class="h-4 w-28 rounded bg-surface-hover"></div>
+              <div class="h-5 w-16 rounded bg-surface"></div>
+            </div>
+            <div class="h-24 w-full rounded bg-surface"></div>
+          </div>
+        </article>
+
+        <!-- Links List Skeleton -->
+        <article class="lg:col-span-4 bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Loading links list">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Links list</span>
+          <div class="flex flex-col gap-2.5 animate-pulse">
+            <div class="h-14 border border-border rounded-lg px-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-surface-hover shrink-0"></div>
+                <div class="flex flex-col gap-1.5">
+                  <div class="h-3.5 w-28 rounded bg-surface-hover"></div>
+                  <div class="h-2.5 w-20 rounded bg-surface"></div>
+                </div>
+              </div>
+              <div class="h-5 w-9 rounded-full bg-surface-hover shrink-0"></div>
+            </div>
+            <div class="h-14 border border-border rounded-lg px-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-surface-hover shrink-0"></div>
+                <div class="flex flex-col gap-1.5">
+                  <div class="h-3.5 w-32 rounded bg-surface-hover"></div>
+                  <div class="h-2.5 w-24 rounded bg-surface"></div>
+                </div>
+              </div>
+              <div class="h-5 w-9 rounded-full bg-surface-hover shrink-0"></div>
+            </div>
+            <div class="h-14 border border-border rounded-lg px-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-surface-hover shrink-0"></div>
+                <div class="flex flex-col gap-1.5">
+                  <div class="h-3.5 w-24 rounded bg-surface-hover"></div>
+                  <div class="h-2.5 w-16 rounded bg-surface"></div>
+                </div>
+              </div>
+              <div class="h-5 w-9 rounded-full bg-surface-hover shrink-0"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Public Page Skeleton -->
+        <article class="lg:col-span-4 bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Loading public creator page">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Public page</span>
+          <div class="border border-border rounded-xl bg-bg p-gutter-md flex flex-col items-center gap-3 animate-pulse">
+            <div class="w-16 h-16 rounded-full bg-surface-hover border-2 border-border"></div>
+            <div class="h-5 w-32 rounded bg-surface-hover"></div>
+            <div class="h-3 w-44 rounded bg-surface"></div>
+            <div class="w-full h-16 rounded-lg bg-surface-hover mt-1"></div>
+            <div class="w-full h-10 rounded-lg bg-surface"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Error State, Upgrade Gate Modal & Publish Success State -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-ink">3. Error, Upgrade Gate &amp; Publish Success</h2>
+        <span class="font-mono text-mono-sm text-ink-muted uppercase">Recovery · Monetisation · Confirmation</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Error State for Failed Save -->
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Failed save error</span>
+          <article role="alert" class="bg-elevated border border-danger/40 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg bg-danger-soft text-on-danger-soft flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_off</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-ink">Could not save your changes</h3>
+                <p class="font-body text-body-sm text-ink-muted">
+                  Your connection dropped while saving link order. Your edits are still intact locally.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm pt-1">
+              <button id="retrySaveBtn" type="button" onclick="retrySave()" class="min-h-10 px-gutter-md rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover inline-flex items-center gap-1.5 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+                <span id="retrySaveLabel">Retry save</span>
+              </button>
+              <button type="button" class="min-h-10 px-gutter-md rounded border border-border bg-surface text-ink font-label text-label-md hover:bg-surface-hover transition-colors duration-state-change">
+                Discard
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Upgrade Gate Modal (10-link limit) -->
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Upgrade gate modal (10-link limit)</span>
+          <div class="bg-surface border border-border rounded-xl p-gutter-md">
+            <article role="dialog" aria-labelledby="upgradeGateTitle" class="bg-elevated border border-border-strong rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-mono text-mono-sm uppercase">10 / 10 free links</span>
+                <!-- Region Switch -->
+                <div class="inline-flex items-center gap-1 p-0.5 bg-surface border border-border rounded">
+                  <button id="gateInBtn" type="button" onclick="setGateRegion(&#39;IN&#39;)" class="px-2 py-0.5 rounded-sm bg-elevated text-ink border border-border font-mono text-mono-sm">₹</button>
+                  <button id="gateGlBtn" type="button" onclick="setGateRegion(&#39;GL&#39;)" class="px-2 py-0.5 rounded-sm text-ink-muted font-mono text-mono-sm">$</button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 id="upgradeGateTitle" class="font-headline text-headline-md text-ink">Unlock unlimited links with Pro</h3>
+                <p class="font-body text-body-sm text-ink-muted">You&#39;ve reached the 10-link limit on the Free plan.</p>
+              </div>
+
+              <ul class="flex flex-col gap-2 font-body text-body-sm text-ink border-y border-border py-3">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">check</span>Unlimited links, videos &amp; products</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">check</span>Verified Media Kit + PDF export</li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">check</span>90-day analytics &amp; 0% product fee</li>
+              </ul>
+
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <span id="gatePrice" class="font-headline text-headline-lg text-ink tabular-nums">₹99</span>
+                  <span class="font-body text-body-sm text-ink-muted">/ month</span>
+                </div>
+                <span id="gateRegionNote" class="font-mono text-mono-sm text-ink-muted">India UPI &amp; cards</span>
+              </div>
+
+              <div class="flex flex-col items-center gap-2">
+                <button type="button" class="w-full min-h-11 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">
+                  Upgrade to Pro
+                </button>
+                <button type="button" class="py-1 font-label text-label-sm text-ink-muted hover:text-ink">
+                  Maybe later
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Success State After Publishing (Calm, Confetti-Free) -->
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Publish success (calm, confetti-free)</span>
+          <article class="bg-contrast-panel text-on-contrast-panel rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase">Published</span>
+                <h3 class="font-headline text-headline-md text-on-contrast-panel">Your page is live</h3>
+              </div>
+            </div>
+
+            <p class="font-body text-body-sm text-contrast-panel-muted">
+              <span class="font-mono text-on-contrast-panel">blackfram.com/u/ananya</span> is updated and ready to share across your profiles.
+            </p>
+
+            <div class="p-3 rounded bg-ink border border-ink-muted/30 flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-on-contrast-panel truncate">blackfram.com/u/ananya</span>
+              <button id="pubCopyBtn" type="button" onclick="copyPublishedUrl()" class="px-2.5 py-1 rounded bg-accent text-on-accent font-label text-label-sm hover:bg-accent-hover shrink-0 transition-colors duration-state-change">
+                <span id="pubCopyLabel">Copy link</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="min-h-10 px-3 rounded border border-ink-muted/40 text-on-contrast-panel hover:bg-ink font-label text-label-sm inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code_2</span>
+                <span>Download QR</span>
+              </button>
+              <button type="button" class="min-h-10 px-3 rounded border border-ink-muted/40 text-on-contrast-panel hover:bg-ink font-label text-label-sm inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-accent-soft" aria-hidden="true">ios_share</span>
+                <span>Share</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function setGateRegion(region) {
+      const priceEl = document.getElementById('gatePrice');
+      const noteEl = document.getElementById('gateRegionNote');
+      const inBtn = document.getElementById('gateInBtn');
+      const glBtn = document.getElementById('gateGlBtn');
+      if (region === 'IN') {
+        priceEl.textContent = '₹99';
+        noteEl.textContent = 'India UPI & cards';
+        inBtn.className = 'px-2 py-0.5 rounded-sm bg-elevated text-ink border border-border font-mono text-mono-sm';
+        glBtn.className = 'px-2 py-0.5 rounded-sm text-ink-muted font-mono text-mono-sm';
+      } else {
+        priceEl.textContent = '$5';
+        noteEl.textContent = 'Global cards';
+        glBtn.className = 'px-2 py-0.5 rounded-sm bg-elevated text-ink border border-border font-mono text-mono-sm';
+        inBtn.className = 'px-2 py-0.5 rounded-sm text-ink-muted font-mono text-mono-sm';
+      }
+    }
+
+    function retrySave() {
+      const label = document.getElementById('retrySaveLabel');
+      if (label) {
+        label.textContent = 'Retrying...';
+        setTimeout(() => { label.textContent = 'Retry save'; }, 1500);
+      }
+    }
+
+    function copyPublishedUrl() {
+      const label = document.getElementById('pubCopyLabel');
+      if (label) {
+        label.textContent = 'Copied!';
+        setTimeout(() => { label.textContent = 'Copy link'; }, 1800);
+      }
+    }
+  </script>
+
+
+</body></html>

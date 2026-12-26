@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ananya Rao (@ananya) — Blackfram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#fbf8f3',
+        'on-bg': '#17130f',
+        'surface': '#f4efe6',
+        'on-surface': '#17130f',
+        'surface-hover': '#ebe3d5',
+        'elevated': '#fffdfa',
+        'on-elevated': '#17130f',
+        'ink': '#17130f',
+        'ink-muted': '#6b6156',
+        'border': '#e6dccd',
+        'border-strong': '#d4c6b2',
+        'primary': '#c2410c',
+        'on-primary': '#ffffff',
+        'accent': '#c2410c',
+        'on-accent': '#ffffff',
+        'accent-hover': '#a8370a',
+        'accent-soft': '#faede3',
+        'on-accent-soft': '#832600',
+        'contrast-panel': '#1b1a17',
+        'on-contrast-panel': '#f7f2e9',
+        'contrast-panel-muted': '#b5ada2',
+        'success': '#1f6b45',
+        'on-success': '#ffffff',
+        'success-soft': '#e6f4ec',
+        'on-success-soft': '#13442b',
+        'warning': '#a55a12',
+        'on-warning': '#ffffff',
+        'warning-soft': '#fdf3e7',
+        'on-warning-soft': '#663406',
+        'danger': '#b3261e',
+        'on-danger': '#ffffff',
+        'danger-soft': '#fcebea',
+        'on-danger-soft': '#6e140f',
+        'info': '#26467f',
+        'on-info': '#ffffff',
+        'info-soft': '#eaf0fa',
+        'on-info-soft': '#162b52',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes bfFadeUp {
+      from { opacity: 0.99; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bf-stagger {
+      opacity: 1;
+      animation: bfFadeUp 260ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bf-stagger { opacity: 1; animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-xl mx-auto px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Hero -->
+    <header class="bf-stagger flex flex-col items-center text-center gap-gutter-sm pt-gutter-sm" style="animation-delay: 0ms;">
+      <div class="relative inline-block">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6g9va4tdXr5KChG2RuIeKGaStYXmUS5uo7iHw8p0DdGY80G20up_27MX-Vzo8QdKtCN55jFw-rG-bFaCba3COhOLzwXhN-xoWZ5IegU-aF-eB30JZQB5L7IBoy6ep7kdTidFS5tpV6h8XRxCOgXK4hz-_CnY1B5EpggSvaip2Djqd5z5mM9MLaiGlztx-RM-GPdtH5oyNSEEE0zDlJSXOHdJspaZwaU0Gv0wo-8KolstSbxfL7Q" alt="Ananya Rao" class="w-28 h-28 rounded-full object-cover ring-2 ring-accent ring-offset-2 ring-offset-bg">
+        <span aria-label="Verified creator" class="absolute bottom-0.5 right-0.5 w-7 h-7 rounded-full bg-accent text-on-accent border-2 border-bg flex items-center justify-center">
+          <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-1 pt-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-ink text-balance">Ananya Rao</h1>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted uppercase">@ananya · Travel &amp; Analog Film · Bengaluru</p>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-ink-muted text-pretty max-w-md">
+        35mm travel diaries from Kyoto to Kochi. Presets, independent zines, and brand storytelling.
+      </p>
+
+      <!-- Real Brand Social Icons -->
+      <nav aria-label="Social profiles" class="flex items-center justify-center gap-gutter-sm pt-gutter-xs">
+        <a href="#instagram" aria-label="Instagram" class="w-11 h-11 rounded-full bg-elevated border border-border flex items-center justify-center text-ink hover:border-border-strong hover:-translate-y-[1px] transition-transform duration-state-change">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+        </a>
+        <a href="#youtube" aria-label="YouTube" class="w-11 h-11 rounded-full bg-elevated border border-border flex items-center justify-center text-ink hover:border-border-strong hover:-translate-y-[1px] transition-transform duration-state-change">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"></path></svg>
+        </a>
+        <a href="#whatsapp" aria-label="WhatsApp" class="w-11 h-11 rounded-full bg-elevated border border-border flex items-center justify-center text-ink hover:border-border-strong hover:-translate-y-[1px] transition-transform duration-state-change">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.2-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.6.3.6.9 2.1 1 2.3.1.2.1.4 0 .6-.1.2-.2.3-.4.5l-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.2.1.9-.1 1.6Z"></path></svg>
+        </a>
+        <a href="#spotify" aria-label="Spotify" class="w-11 h-11 rounded-full bg-elevated border border-border flex items-center justify-center text-ink hover:border-border-strong hover:-translate-y-[1px] transition-transform duration-state-change">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.6.6 0 0 1-.9.2c-2.3-1.4-5.3-1.7-8.7-.9a.6.6 0 1 1-.3-1.2c3.8-.9 7-.5 9.6 1.1.3.2.4.5.3.8Zm1.2-2.7a.8.8 0 0 1-1.1.2c-2.7-1.6-6.7-2.1-9.9-1.1a.8.8 0 0 1-.4-1.5c3.6-1.1 8.1-.6 11.2 1.3.3.2.4.7.2 1.1Zm.1-2.8c-3.2-1.9-8.5-2.1-11.5-1.1a.9.9 0 1 1-.6-1.8c3.5-1.1 9.4-.9 13.1 1.3a.9.9 0 0 1-.9 1.6Z"></path></svg>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Full-Width Featured Dark Ink Card -->
+    <section aria-label="Featured" class="bf-stagger" style="animation-delay: 60ms;">
+      <a href="#presets" class="block bg-contrast-panel text-on-contrast-panel rounded-lg overflow-hidden border border-ink hover:-translate-y-[1px] transition-transform duration-state-change">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxuABYu6XSmIrkJ0K6SgRkyEIU-YG4A7AET66LEMR4NF6_ipQlsQSjpXUTY1NgqvGciX2OLvSDhXKycGk3J0hN4408EEoH8P7UME7Hs5BVH8e4ZwVVMpUtxlqsKscjMLtITkdyImyPPwcgtQ9lHtbBqmnashVoLWT8ao_INgOaM3QkIFMUB7mtSEO1Ue8ZQlQhZpHgmEzIEjx4UVgK4HXeCIMziRR3S0P5TIe3hgLTvfA7WrJ9i9Lt6g" alt="2026 Kyoto Analog Film Presets" class="w-full h-44 object-cover">
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-soft uppercase">Featured · 20% Launch Offer</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-contrast-panel">2026 Kyoto Analog Film Presets</h2>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-contrast-panel-muted tabular-nums">12 Lightroom Profiles · ₹799</span>
+          </div>
+          <span class="w-10 h-10 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">arrow_outward</span>
+          </span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Link Cards (56px+ with left thumbnail, title + 1-line desc, right arrow, 16px radius, -1px hover lift) -->
+    <section aria-label="Links" class="bf-stagger flex flex-col gap-gutter-sm" style="animation-delay: 120ms;">
+      <a href="#youtube-diary" class="bg-elevated border border-border rounded-lg px-gutter-md py-gutter-sm min-h-[56px] flex items-center justify-between gap-gutter-md hover:-translate-y-[1px] hover:border-border-strong transition-transform duration-state-change">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbD2Rx8wX2DnSEVJKXq5nVCiZxqlgiC1jW3v3iURl0oU2r3OAzcCXT5Y2OdamPcseQCl6MgQfS7lebFH_I909YXXXibCyF4ka1nkRKTrgHmCHP4Zf3KxdAoerQUwxBB3j_gae5u40YI6UqwwB1J7EeX3sBOJKjb6I0LelPQWjKAS4ayCgnAQ5T79_VWXuZWXQpnmO-16IQjBh4O9FUgQcpLhCFq2el98SAkq13gKGQv_yle7K-20ZMrfe3kQ" alt="YouTube Diaries" class="w-10 h-10 rounded-sm object-cover border border-border shrink-0">
+          <div class="min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink block truncate">YouTube: 35mm Travel Diaries</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted block truncate">New slow-travel film essays every Friday</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-ink-muted shrink-0" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <a href="#portfolio-review" class="bg-elevated border border-border rounded-lg px-gutter-md py-gutter-sm min-h-[56px] flex items-center justify-between gap-gutter-md hover:-translate-y-[1px] hover:border-border-strong transition-transform duration-state-change">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6g9va4tdXr5KChG2RuIeKGaStYXmUS5uo7iHw8p0DdGY80G20up_27MX-Vzo8QdKtCN55jFw-rG-bFaCba3COhOLzwXhN-xoWZ5IegU-aF-eB30JZQB5L7IBoy6ep7kdTidFS5tpV6h8XRxCOgXK4hz-_CnY1B5EpggSvaip2Djqd5z5mM9MLaiGlztx-RM-GPdtH5oyNSEEE0zDlJSXOHdJspaZwaU0Gv0wo-8KolstSbxfL7Q" alt="1:1 Portfolio Review" class="w-10 h-10 rounded-sm object-cover border border-border shrink-0">
+          <div class="min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink block truncate">1:1 Portfolio Review Sessions</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted block truncate">45-min feedback call on sequencing &amp; color</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-ink-muted shrink-0" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <a href="#zine" class="bg-elevated border border-border rounded-lg px-gutter-md py-gutter-sm min-h-[56px] flex items-center justify-between gap-gutter-md hover:-translate-y-[1px] hover:border-border-strong transition-transform duration-state-change">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMIrrmPv9ppgnCtxsIIQprHYbueEQHsNEZsOUHqGz5KhmkzsAHbTRGgR3UgHKxSwACM866oNYYCuVMPjqzEplD6vo_ADF1J5D6te1DX5uyIc42cSai3tYLrWO7563_aU72VK_WOBXCz3O9thOt5VppKpXk2JTPqJo7rnll5u7pxXSQsPvR__vTzQS5kdhog9qxkQm7nzl7UTre5UsBoZNm7qqBMUUVhc4Vmr8gD-84ShF5oas_nQ" alt="Gear &amp; Film Stocks" class="w-10 h-10 rounded-sm object-cover border border-border shrink-0">
+          <div class="min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-ink block truncate">My 2026 Camera &amp; Film Kit</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted block truncate">Rangefinders, lenses, and Portra 400 workflow</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-ink-muted shrink-0" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+
+    <!-- Latest Content Section -->
+    <section aria-label="Latest video" class="bf-stagger flex flex-col gap-gutter-sm" style="animation-delay: 180ms;">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted uppercase">Latest</h2>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">14:22 FILM</span>
+      </div>
+      <a href="#film" class="bg-elevated border border-border rounded-lg overflow-hidden hover:-translate-y-[1px] hover:border-border-strong transition-transform duration-state-change block">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbD2Rx8wX2DnSEVJKXq5nVCiZxqlgiC1jW3v3iURl0oU2r3OAzcCXT5Y2OdamPcseQCl6MgQfS7lebFH_I909YXXXibCyF4ka1nkRKTrgHmCHP4Zf3KxdAoerQUwxBB3j_gae5u40YI6UqwwB1J7EeX3sBOJKjb6I0LelPQWjKAS4ayCgnAQ5T79_VWXuZWXQpnmO-16IQjBh4O9FUgQcpLhCFq2el98SAkq13gKGQv_yle7K-20ZMrfe3kQ" alt="Kyoto at Dawn — 14 min film" class="w-full h-48 object-cover">
+          <span class="absolute bottom-3 right-3 w-11 h-11 rounded-full bg-contrast-panel text-on-contrast-panel flex items-center justify-center border border-border-strong">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+          </span>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-0.5">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-ink">Kyoto at Dawn — Shooting 35mm in Gion</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">YouTube · 42K views · Shot on Leica M6 + Portra 400</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Products Section (2-Column Grid) -->
+    <section aria-label="Products" class="bf-stagger flex flex-col gap-gutter-sm" style="animation-delay: 240ms;">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted uppercase">Shop</h2>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted">INSTANT DOWNLOAD</span>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <article class="bg-elevated border border-border rounded-lg overflow-hidden flex flex-col justify-between h-full">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxuABYu6XSmIrkJ0K6SgRkyEIU-YG4A7AET66LEMR4NF6_ipQlsQSjpXUTY1NgqvGciX2OLvSDhXKycGk3J0hN4408EEoH8P7UME7Hs5BVH8e4ZwVVMpUtxlqsKscjMLtITkdyImyPPwcgtQ9lHtbBqmnashVoLWT8ao_INgOaM3QkIFMUB7mtSEO1Ue8ZQlQhZpHgmEzIEjx4UVgK4HXeCIMziRR3S0P5TIe3hgLTvfA7WrJ9i9Lt6g" alt="Warm Film Presets" class="w-full h-28 object-cover border-b border-border">
+            <div class="p-gutter-sm flex flex-col gap-1">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-ink leading-snug">Warm Film Presets</h3>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">₹799</span>
+            </div>
+          </div>
+          <div class="px-gutter-sm pb-gutter-sm">
+            <button type="button" class="w-full min-h-10 rounded bg-contrast-panel text-on-contrast-panel font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">Buy</button>
+          </div>
+        </article>
+
+        <article class="bg-elevated border border-border rounded-lg overflow-hidden flex flex-col justify-between h-full">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMIrrmPv9ppgnCtxsIIQprHYbueEQHsNEZsOUHqGz5KhmkzsAHbTRGgR3UgHKxSwACM866oNYYCuVMPjqzEplD6vo_ADF1J5D6te1DX5uyIc42cSai3tYLrWO7563_aU72VK_WOBXCz3O9thOt5VppKpXk2JTPqJo7rnll5u7pxXSQsPvR__vTzQS5kdhog9qxkQm7nzl7UTre5UsBoZNm7qqBMUUVhc4Vmr8gD-84ShF5oas_nQ" alt="Creator Field Zine" class="w-full h-28 object-cover border-b border-border">
+            <div class="p-gutter-sm flex flex-col gap-1">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-ink leading-snug">Creator Field Zine</h3>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">$12.00</span>
+            </div>
+          </div>
+          <div class="px-gutter-sm pb-gutter-sm">
+            <button type="button" class="w-full min-h-10 rounded bg-contrast-panel text-on-contrast-panel font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">Buy</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Brand Enquiry Card -->
+    <section aria-label="Brand enquiry" class="bf-stagger bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md" style="animation-delay: 300ms;">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent uppercase block">Collaborations</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Brand enquiry</h2>
+        </div>
+        <a href="#media-kit" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-surface border border-border font-label text-label-sm text-ink hover:bg-surface-hover">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">article</span>
+          <span>Media Kit</span>
+        </a>
+      </div>
+
+      <form onsubmit="submitEnquiry(event)" class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <input type="text" placeholder="Your name" required class="w-full min-h-11 px-gutter-md rounded bg-bg text-ink border border-border focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-body text-body-md">
+          <input type="email" placeholder="Work email" required class="w-full min-h-11 px-gutter-md rounded bg-bg text-ink border border-border focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-body text-body-md">
+        </div>
+        <select aria-label="Estimated budget" class="w-full min-h-11 px-gutter-md rounded bg-bg text-ink border border-border focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-body text-body-md">
+          <option value>Estimated budget...</option>
+          <option>₹25,000 – ₹50,000 ($300 – $600)</option>
+          <option>₹50,000 – ₹1,00,000 ($600 – $1,200)</option>
+          <option>₹1,00,000+ ($1,200+)</option>
+        </select>
+        <textarea rows="3" placeholder="Tell me about your campaign timeline and deliverables..." required class="w-full px-gutter-md py-gutter-sm rounded bg-bg text-ink border border-border focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-body text-body-md"></textarea>
+        <div id="enquirySent" hidden class="p-gutter-sm rounded bg-success-soft text-on-success-soft font-body text-body-sm">
+          Enquiry received! Ananya usually replies within 24 hours.
+        </div>
+        <button type="submit" class="w-full min-h-11 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">Send brand enquiry</button>
+      </form>
+    </section>
+
+    <!-- Subtle Made with Blackfram Footer Pill (hidden on Pro) -->
+    <footer class="bf-stagger pt-gutter-xs pb-gutter-md flex flex-col items-center gap-gutter-sm" style="animation-delay: 360ms;">
+      <a href="#blackfram" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-surface border border-border font-mono text-mono-sm text-ink-muted hover:text-ink transition-colors duration-state-change">
+        <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+        <span>Made with Blackfram</span>
+      </a>
+      <button type="button" class="font-label text-label-sm text-ink-muted hover:text-ink">Report page</button>
+    </footer>
+  </div>
+
+  <script>
+    function submitEnquiry(e) {
+      e.preventDefault();
+      document.getElementById('enquirySent').hidden = false;
+    }
+  </script>
+
+
+</body></html>

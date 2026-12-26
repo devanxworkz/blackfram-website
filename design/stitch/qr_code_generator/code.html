@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator — Blackfram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#fbf8f3',
+        'on-bg': '#17130f',
+        'surface': '#f4efe6',
+        'on-surface': '#17130f',
+        'surface-hover': '#ebe3d5',
+        'elevated': '#fffdfa',
+        'on-elevated': '#17130f',
+        'ink': '#17130f',
+        'ink-muted': '#6b6156',
+        'border': '#e6dccd',
+        'border-strong': '#d4c6b2',
+        'primary': '#c2410c',
+        'on-primary': '#ffffff',
+        'accent': '#c2410c',
+        'on-accent': '#ffffff',
+        'accent-hover': '#a8370a',
+        'accent-soft': '#faede3',
+        'on-accent-soft': '#832600',
+        'contrast-panel': '#1b1a17',
+        'on-contrast-panel': '#f7f2e9',
+        'contrast-panel-muted': '#b5ada2',
+        'success': '#1f6b45',
+        'on-success': '#ffffff',
+        'success-soft': '#e6f4ec',
+        'on-success-soft': '#13442b',
+        'warning': '#a55a12',
+        'on-warning': '#ffffff',
+        'warning-soft': '#fdf3e7',
+        'on-warning-soft': '#663406',
+        'danger': '#b3261e',
+        'on-danger': '#ffffff',
+        'danger-soft': '#fcebea',
+        'on-danger-soft': '#6e140f',
+        'info': '#26467f',
+        'on-info': '#ffffff',
+        'info-soft': '#eaf0fa',
+        'on-info-soft': '#162b52',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[240px] shrink-0 bg-surface border-r border-border min-h-[1024px] hidden lg:flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="px-gutter-sm pt-gutter-xs flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-center font-headline text-title-md">B</div>
+          <div class="flex flex-col"><span class="font-title text-title-md text-ink leading-none">Blackfram</span><span class="font-mono text-mono-sm text-ink-muted uppercase mt-0.5">Creator OS</span></div>
+        </div>
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Growth &amp; Brand</span>
+            <a href="#audience" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">group</span><span class="font-label text-label-md">Audience</span></a>
+            <a href="#media-kit" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">article</span><span class="font-label text-label-md">Media Kit</span></a>
+            <a href="#analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span class="font-label text-label-md">Analytics</span></a>
+            <a href="#qr" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-elevated text-ink border border-border font-label"><span class="material-symbols-outlined text-[18px] text-accent">qr_code_2</span><span class="font-label text-label-md">QR Code</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-border">
+        <a href="#public" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-elevated border border-border"><span class="font-mono text-mono-md text-ink">/u/ananya</span><span class="material-symbols-outlined text-[16px] text-ink-muted">open_in_new</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 bg-elevated border-b border-border px-gutter-lg flex items-center justify-between sticky top-0 z-20">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+          <span class="font-label text-label-md text-ink-muted">Blackfram</span>
+          <span class="text-ink-muted">/</span>
+          <span class="font-label text-label-md text-ink">QR Code</span>
+        </nav>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-4xl w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+        <div class="md:col-span-6 bg-elevated border border-border rounded-lg p-gutter-xl flex flex-col items-center gap-gutter-md">
+          <!-- High-contrast SVG QR Preview -->
+          <div class="p-gutter-lg bg-bg border border-border rounded-lg">
+            <svg viewBox="0 0 120 120" class="w-48 h-48" role="img" aria-label="QR code for blackfram.com/u/ananya">
+              <rect width="120" height="120" fill="#fffdfa"></rect>
+              <rect x="10" y="10" width="28" height="28" fill="#17130f"></rect><rect x="16" y="16" width="16" height="16" fill="#fffdfa"></rect><rect x="20" y="20" width="8" height="8" fill="#17130f"></rect>
+              <rect x="82" y="10" width="28" height="28" fill="#17130f"></rect><rect x="88" y="16" width="16" height="16" fill="#fffdfa"></rect><rect x="92" y="20" width="8" height="8" fill="#17130f"></rect>
+              <rect x="10" y="82" width="28" height="28" fill="#17130f"></rect><rect x="16" y="88" width="16" height="16" fill="#fffdfa"></rect><rect x="20" y="92" width="8" height="8" fill="#17130f"></rect>
+              <rect x="48" y="14" width="8" height="8" fill="#17130f"></rect><rect x="64" y="14" width="8" height="8" fill="#c2410c"></rect>
+              <rect x="48" y="48" width="24" height="24" fill="#c2410c"></rect><rect x="54" y="54" width="12" height="12" fill="#fffdfa"></rect>
+              <rect x="14" y="48" width="12" height="12" fill="#17130f"></rect><rect x="88" y="52" width="16" height="12" fill="#17130f"></rect>
+              <rect x="48" y="88" width="12" height="16" fill="#17130f"></rect><rect x="76" y="88" width="24" height="16" fill="#17130f"></rect>
+            </svg>
+          </div>
+          <span class="font-mono text-mono-md text-ink">blackfram.com/u/ananya</span>
+        </div>
+
+        <div class="md:col-span-6 bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-ink">Customize &amp; Export QR</h1>
+          <p class="font-body text-body-sm text-ink-muted">Use on event badges, gallery postcards, or product packaging.</p>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-sm rounded bg-bg border border-border flex items-center gap-2"><span class="w-5 h-5 rounded bg-ink inline-block"></span><span class="font-mono text-mono-sm text-ink">Ink #17130F</span></div>
+            <div class="p-gutter-sm rounded bg-bg border border-border flex items-center gap-2"><span class="w-5 h-5 rounded bg-elevated border border-border inline-block"></span><span class="font-mono text-mono-sm text-ink">Ivory #FFFDFA</span></div>
+          </div>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+            <button type="button" class="w-full min-h-11 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover">Download SVG</button>
+            <button type="button" class="w-full min-h-11 rounded bg-bg border border-border font-label text-label-md text-ink hover:bg-surface">Download PNG (2000×2000)</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

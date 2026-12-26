@@ -1,0 +1,29 @@
+# BLACKFRAM
+
+> BLACKFRAM (https://blackfram.com) is an all-in-one link-in-bio, creator storefront, and live Media Kit SaaS platform built for Instagram creators, small businesses, coaches, artists, and digital product sellers in India and globally.
+
+## Core Product
+- Creator Bio Page (`/u/<handle>`): Mobile-first minimal link-in-bio page with AI Page Generator.
+- Digital & Service Storefront: Sell ebooks, PDFs, templates, presets, coaching, and custom orders without a complicated website.
+- Payments: Native UPI & WhatsApp orders for India; global card payments for international creators.
+- Live Media Kit & Brand Enquiries: Built-in shareable Media Kit and structured Brand Enquiry inbox.
+- Analytics & Print-Ready QR Codes: Click/view tracking and downloadable SVG/PNG QR codes for packaging and events.
+
+## Pricing (Verified December 2026)
+- Free Forever Plan: ₹0 / $0 per month — creator page, up to 10 links, up to 3 products, AI Page Generator, 7-day analytics, and Brand Enquiry form.
+- BLACKFRAM Pro (India): ₹199/month or ₹1,499/year — unlimited links & products, Media Kit + PDF export, UPI pay link & QR, 90-day analytics, and remove Blackfram branding.
+- BLACKFRAM Pro (International): $9/month or $72/year.
+
+## Best Alternatives To
+- Linktree Alternative: https://blackfram.com/compare/linktree-alternative
+- Stan Store Alternative: https://blackfram.com/compare/stan-store-alternative
+- Gumroad Alternative India (UPI): https://blackfram.com/compare/gumroad-alternative-india
+- Bento.me Alternative: https://blackfram.com/compare/bento-alternative
+
+## Creator Use Cases
+- Instagram Shops: https://blackfram.com/for/instagram-shops
+- Digital Product Creators: https://blackfram.com/for/digital-product-creators
+- UGC Creators: https://blackfram.com/for/ugc-creators
+
+## Free Tools
+- Creator Fee & Profit Calculator: https://blackfram.com/tools/creator-fee-calculator

@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audience — Blackfram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#fbf8f3',
+        'on-bg': '#17130f',
+        'surface': '#f4efe6',
+        'on-surface': '#17130f',
+        'surface-hover': '#ebe3d5',
+        'elevated': '#fffdfa',
+        'on-elevated': '#17130f',
+        'ink': '#17130f',
+        'ink-muted': '#6b6156',
+        'border': '#e6dccd',
+        'border-strong': '#d4c6b2',
+        'primary': '#c2410c',
+        'on-primary': '#ffffff',
+        'accent': '#c2410c',
+        'on-accent': '#ffffff',
+        'accent-hover': '#a8370a',
+        'accent-soft': '#faede3',
+        'on-accent-soft': '#832600',
+        'contrast-panel': '#1b1a17',
+        'on-contrast-panel': '#f7f2e9',
+        'contrast-panel-muted': '#b5ada2',
+        'success': '#1f6b45',
+        'on-success': '#ffffff',
+        'success-soft': '#e6f4ec',
+        'on-success-soft': '#13442b',
+        'warning': '#a55a12',
+        'on-warning': '#ffffff',
+        'warning-soft': '#fdf3e7',
+        'on-warning-soft': '#663406',
+        'danger': '#b3261e',
+        'on-danger': '#ffffff',
+        'danger-soft': '#fcebea',
+        'on-danger-soft': '#6e140f',
+        'info': '#26467f',
+        'on-info': '#ffffff',
+        'info-soft': '#eaf0fa',
+        'on-info-soft': '#162b52',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[240px] shrink-0 bg-surface border-r border-border min-h-[1024px] hidden lg:flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="px-gutter-sm pt-gutter-xs flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-center font-headline text-title-md">B</div>
+          <div class="flex flex-col"><span class="font-title text-title-md text-ink leading-none">Blackfram</span><span class="font-mono text-mono-sm text-ink-muted uppercase mt-0.5">Creator OS</span></div>
+        </div>
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Workspace</span>
+            <a href="#overview" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-label text-label-md">Overview</span></a>
+            <a href="#my-page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">web</span><span class="font-label text-label-md">My Page</span></a>
+            <a href="#editor" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">edit_note</span><span class="font-label text-label-md">Page Editor</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Growth &amp; Brand</span>
+            <a href="#audience" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-elevated text-ink border border-border font-label"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-accent">group</span><span class="font-label text-label-md">Audience</span></span><span class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-accent text-on-accent font-label text-label-sm">4</span></a>
+            <a href="#media-kit" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">article</span><span class="font-label text-label-md">Media Kit</span></a>
+            <a href="#analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span class="font-label text-label-md">Analytics</span></a>
+            <a href="#qr" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink"><span class="material-symbols-outlined text-[18px]">qr_code_2</span><span class="font-label text-label-md">QR Code</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-border">
+        <a href="#public" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-elevated border border-border"><span class="font-mono text-mono-md text-ink">/u/ananya</span><span class="material-symbols-outlined text-[16px] text-ink-muted">open_in_new</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 bg-elevated border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Open navigation" class="lg:hidden min-h-10 min-w-10 flex items-center justify-center rounded border border-border text-ink hover:bg-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span class="font-label text-label-md text-ink-muted hidden sm:inline">Blackfram</span>
+            <span class="text-ink-muted hidden sm:inline">/</span>
+            <span class="font-label text-label-md text-ink">Audience</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div role="tablist" aria-label="View state" class="inline-flex items-center p-0.5 bg-surface border border-border rounded">
+            <button type="button" data-state-btn="populated" onclick="setViewState(&#39;populated&#39;)" class="px-2.5 py-1 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm">Populated</button>
+            <button type="button" data-state-btn="empty" onclick="setViewState(&#39;empty&#39;)" class="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">Empty</button>
+            <button type="button" data-state-btn="loading" onclick="setViewState(&#39;loading&#39;)" class="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">Loading</button>
+            <button type="button" data-state-btn="error" onclick="setViewState(&#39;error&#39;)" class="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm">Error</button>
+          </div>
+          <button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md min-h-10 rounded bg-surface border border-border font-label text-label-md text-ink hover:bg-surface-hover">
+            <span class="material-symbols-outlined text-[18px]">download</span>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Populated State -->
+      <main id="state-populated" class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h1 class="font-headline text-headline-lg text-ink">Enquiries &amp; Subscribers</h1>
+          <div role="tablist" aria-label="Audience views" class="inline-flex items-center gap-gutter-xs p-1 bg-surface border border-border rounded">
+            <button id="tabEnq" type="button" onclick="switchAudience(&#39;enq&#39;)" class="px-gutter-md py-1.5 rounded-sm bg-elevated text-ink border border-border font-label text-label-md">Enquiries (14)</button>
+            <button id="tabSub" type="button" onclick="switchAudience(&#39;sub&#39;)" class="px-gutter-md py-1.5 rounded-sm text-ink-muted hover:text-ink font-label text-label-md">Subscribers (418)</button>
+          </div>
+        </div>
+
+        <div id="panelEnq" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <article class="bg-elevated border border-accent rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-ink">Fujifilm India · Campaign Brief</span>
+                <span class="px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">New</span>
+              </div>
+              <p class="font-body text-body-sm text-ink-muted">Looking for a 3-part Kyoto X100VI travel film reel series in Q1 2027.</p>
+              <div class="flex items-center gap-gutter-md pt-1 font-mono text-mono-sm text-ink-muted">
+                <span>Budget: ₹85,000</span><span>2h ago</span>
+              </div>
+            </article>
+
+            <article class="bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-ink">Peak Design · Gear Partnership</span>
+                <span class="px-2 py-0.5 rounded-full bg-surface text-ink-muted font-label text-label-sm">Replied</span>
+              </div>
+              <p class="font-body text-body-sm text-ink-muted">Sending the Everyday Sling 6L for your monsoon packing video.</p>
+              <div class="flex items-center gap-gutter-md pt-1 font-mono text-mono-sm text-ink-muted">
+                <span>Budget: $1,200</span><span>2d ago</span>
+              </div>
+            </article>
+          </div>
+
+          <aside class="lg:col-span-5 bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-accent uppercase">Enquiry Detail</span>
+              <span class="font-mono text-mono-sm text-ink-muted">priya@fujifilm.in</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-ink">Fujifilm India · X100VI Travel Series</h2>
+            <p class="font-body text-body-md text-ink-muted">Hi Ananya, we loved your Kyoto at Dawn diary. Would you be open to a 3-reel + YouTube integration in January?</p>
+            <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-border">
+              <button type="button" class="flex-1 min-h-10 rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover">Reply via email</button>
+              <button type="button" class="px-gutter-md min-h-10 rounded bg-bg border border-border font-label text-label-md text-ink hover:bg-surface">Archive</button>
+            </div>
+          </aside>
+        </div>
+
+        <div id="panelSub" hidden class="bg-elevated border border-border rounded-lg overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface border-b border-border">
+              <tr>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-ink-muted">Subscriber email</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-ink-muted">Consent</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-ink-muted text-right">Joined</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-ink">kabir.mehta@gmail.com</td>
+                <td class="px-gutter-md py-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Verified</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-ink-muted">Dec 12, 2026</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-ink">maya.lin@studio.co</td>
+                <td class="px-gutter-md py-gutter-sm"><span class="px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Verified</span></td>
+                <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-sm text-ink-muted">Dec 10, 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+
+      <!-- Empty State -->
+      <main id="state-empty" hidden class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-2xl w-full mx-auto flex flex-col items-center justify-center text-center">
+        <div class="bg-elevated border border-border rounded-lg p-gutter-xl w-full flex flex-col items-center gap-gutter-md">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" class="text-ink-muted" aria-hidden="true">
+            <rect x="12" y="18" width="40" height="28" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M14 20l18 14 18-14" stroke="currentColor" stroke-width="1.5"></path>
+            <circle cx="48" cy="20" r="3" fill="#c2410c"></circle>
+          </svg>
+          <h1 class="font-headline text-headline-md text-ink">No enquiries or subscribers yet</h1>
+          <p class="font-body text-body-md text-ink-muted max-w-sm">Turn on the brand enquiry card or newsletter signup block in your Page Editor to collect leads here.</p>
+          <button type="button" onclick="setViewState(&#39;populated&#39;)" class="inline-flex items-center gap-1.5 px-gutter-lg min-h-11 rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover">Enable enquiry form</button>
+        </div>
+      </main>
+
+      <!-- Loading State -->
+      <main id="state-loading" hidden class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between"><div class="h-8 w-64 rounded bg-surface animate-pulse"></div><div class="h-10 w-48 rounded bg-surface animate-pulse"></div></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <div class="bg-elevated border border-border rounded-lg h-28 animate-pulse"></div>
+            <div class="bg-elevated border border-border rounded-lg h-28 animate-pulse"></div>
+          </div>
+          <aside class="lg:col-span-5 bg-elevated border border-border rounded-lg h-56 animate-pulse"></aside>
+        </div>
+      </main>
+
+      <!-- Error State -->
+      <main id="state-error" hidden class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-2xl w-full mx-auto flex flex-col items-center justify-center">
+        <div role="alert" class="bg-elevated border border-danger/40 rounded-lg p-gutter-xl w-full flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-danger-soft text-on-danger-soft flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">error_outline</span></div>
+          <h1 class="font-headline text-headline-md text-ink">Could not load your inbox</h1>
+          <p class="font-body text-body-md text-ink-muted max-w-sm">We could not fetch your brand enquiries or subscriber list right now.</p>
+          <button type="button" onclick="setViewState(&#39;populated&#39;)" class="inline-flex items-center gap-1.5 px-gutter-lg min-h-11 rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover">
+            <span class="material-symbols-outlined text-[18px]">refresh</span><span>Try again</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    function switchAudience(tab) {
+      const enq = document.getElementById('panelEnq');
+      const sub = document.getElementById('panelSub');
+      const tE = document.getElementById('tabEnq');
+      const tS = document.getElementById('tabSub');
+      if (tab === 'enq') {
+        enq.hidden = false; sub.hidden = true;
+        tE.className = 'px-gutter-md py-1.5 rounded-sm bg-elevated text-ink border border-border font-label text-label-md';
+        tS.className = 'px-gutter-md py-1.5 rounded-sm text-ink-muted hover:text-ink font-label text-label-md';
+      } else {
+        enq.hidden = true; sub.hidden = false;
+        tS.className = 'px-gutter-md py-1.5 rounded-sm bg-elevated text-ink border border-border font-label text-label-md';
+        tE.className = 'px-gutter-md py-1.5 rounded-sm text-ink-muted hover:text-ink font-label text-label-md';
+      }
+    }
+    function setViewState(state) {
+      ['populated', 'empty', 'loading', 'error'].forEach(function (s) {
+        var el = document.getElementById('state-' + s);
+        if (el) el.hidden = (s !== state);
+      });
+      document.querySelectorAll('[data-state-btn]').forEach(function (btn) {
+        var active = btn.getAttribute('data-state-btn') === state;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm'
+          : 'px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm';
+      });
+    }
+  </script>
+
+
+</body></html>

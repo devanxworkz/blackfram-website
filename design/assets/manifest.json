@@ -1,0 +1,211 @@
+[
+  {
+    "slug": "plated-dish",
+    "use": "cover",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/plated-dish.jpg",
+    "outputs": [
+      {
+        "width": 800,
+        "path": "/samples/plated-dish-800.webp",
+        "bytes": 108880
+      },
+      {
+        "width": 1280,
+        "path": "/samples/plated-dish-1280.webp",
+        "bytes": 185008
+      }
+    ]
+  },
+  {
+    "slug": "kettlebell-session",
+    "use": "cover",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/kettlebell-session.jpg",
+    "outputs": [
+      {
+        "width": 800,
+        "path": "/samples/kettlebell-session-800.webp",
+        "bytes": 27544
+      },
+      {
+        "width": 1280,
+        "path": "/samples/kettlebell-session-1280.webp",
+        "bytes": 40618
+      }
+    ]
+  },
+  {
+    "slug": "meera-avatar",
+    "use": "avatar",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/meera-avatar.jpg",
+    "outputs": [
+      {
+        "width": 256,
+        "path": "/samples/meera-avatar-256.webp",
+        "bytes": 8702
+      },
+      {
+        "width": 512,
+        "path": "/samples/meera-avatar-512.webp",
+        "bytes": 23064
+      }
+    ]
+  },
+  {
+    "slug": "ananya-avatar",
+    "use": "avatar",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/ananya-avatar.jpg",
+    "outputs": [
+      {
+        "width": 256,
+        "path": "/samples/ananya-avatar-256.webp",
+        "bytes": 11316
+      },
+      {
+        "width": 512,
+        "path": "/samples/ananya-avatar-512.webp",
+        "bytes": 29530
+      }
+    ]
+  },
+  {
+    "slug": "vikram-avatar",
+    "use": "avatar",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/vikram-avatar.jpg",
+    "outputs": [
+      {
+        "width": 256,
+        "path": "/samples/vikram-avatar-256.webp",
+        "bytes": 8892
+      },
+      {
+        "width": 512,
+        "path": "/samples/vikram-avatar-512.webp",
+        "bytes": 24690
+      }
+    ]
+  },
+  {
+    "slug": "warm-film-presets",
+    "use": "product",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/warm-film-presets.jpg",
+    "outputs": [
+      {
+        "width": 800,
+        "path": "/samples/warm-film-presets-800.webp",
+        "bytes": 46424
+      },
+      {
+        "width": 1280,
+        "path": "/samples/warm-film-presets-1280.webp",
+        "bytes": 70256
+      }
+    ]
+  },
+  {
+    "slug": "kabir-avatar",
+    "use": "avatar",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/kabir-avatar.jpg",
+    "outputs": [
+      {
+        "width": 256,
+        "path": "/samples/kabir-avatar-256.webp",
+        "bytes": 11640
+      },
+      {
+        "width": 512,
+        "path": "/samples/kabir-avatar-512.webp",
+        "bytes": 28416
+      }
+    ]
+  },
+  {
+    "slug": "meera-studio",
+    "use": "cover",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/meera-studio.jpg",
+    "outputs": [
+      {
+        "width": 800,
+        "path": "/samples/meera-studio-800.webp",
+        "bytes": 45724
+      },
+      {
+        "width": 1280,
+        "path": "/samples/meera-studio-1280.webp",
+        "bytes": 64882
+      }
+    ]
+  },
+  {
+    "slug": "creator-field-zine",
+    "use": "product",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/creator-field-zine.jpg",
+    "outputs": [
+      {
+        "width": 800,
+        "path": "/samples/creator-field-zine-800.webp",
+        "bytes": 39382
+      },
+      {
+        "width": 1280,
+        "path": "/samples/creator-field-zine-1280.webp",
+        "bytes": 72908
+      }
+    ]
+  },
+  {
+    "slug": "gear-film-stocks",
+    "use": "product",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/gear-film-stocks.jpg",
+    "outputs": [
+      {
+        "width": 800,
+        "path": "/samples/gear-film-stocks-800.webp",
+        "bytes": 38236
+      },
+      {
+        "width": 1280,
+        "path": "/samples/gear-film-stocks-1280.webp",
+        "bytes": 81126
+      }
+    ]
+  },
+  {
+    "slug": "kyoto-video-thumb",
+    "use": "video_thumb",
+    "status": "OK",
+    "source": "User-supplied Google Flow image",
+    "originalFile": "design/assets/original/kyoto-video-thumb.jpg",
+    "outputs": [
+      {
+        "width": 800,
+        "path": "/samples/kyoto-video-thumb-800.webp",
+        "bytes": 56500
+      },
+      {
+        "width": 1280,
+        "path": "/samples/kyoto-video-thumb-1280.webp",
+        "bytes": 85720
+      }
+    ]
+  }
+]

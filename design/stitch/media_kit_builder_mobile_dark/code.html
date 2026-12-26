@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Kit Builder (Mobile Dark) — Blackfram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'bg': '#14110d', 'on-bg': '#f7f2e9', 'surface': '#1b1a17', 'on-surface': '#f7f2e9',
+            'elevated': '#211e19', 'on-elevated': '#f7f2e9', 'ink': '#f7f2e9', 'ink-muted': '#b5ada2', 'border': '#332d25',
+            'primary': '#e2571b', 'accent': '#e2571b', 'on-accent': '#14110d', 'on-accent-soft': '#f6b698',
+            'danger': '#f87171', 'danger-soft': '#361716', 'on-danger-soft': '#fca5a5',
+          },
+          borderRadius: { 'sm': '6px', 'DEFAULT': '10px', 'lg': '16px', 'full': '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px' },
+          fontFamily: { 'headline': ['"Fraunces"', 'sans-serif'], 'title': ['"Inter"', 'sans-serif'], 'body': ['"Inter"', 'sans-serif'], 'label': ['"Inter"', 'sans-serif'], 'mono': ['"JetBrains Mono"', 'monospace'] },
+          fontSize: {
+            'headline-md': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+            'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-[390px] mx-auto bg-bg border-x border-border" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="h-14 bg-surface border-b border-border px-gutter-md flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Menu" class="min-h-10 min-w-10 flex items-center justify-center rounded border border-border text-ink"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded bg-accent text-on-accent flex items-center justify-center font-headline text-label-md">B</div>
+          <span class="font-title text-title-md text-ink">Media Kit</span>
+        </div>
+      </div>
+      <button type="button" class="px-gutter-sm min-h-9 rounded bg-accent text-on-accent font-label text-label-sm">Publish</button>
+    </header>
+
+    <div class="px-gutter-md py-gutter-sm bg-surface border-b border-border">
+      <div role="tablist" aria-label="View state" class="grid grid-cols-4 w-full p-0.5 bg-bg border border-border rounded">
+        <button type="button" data-state-btn="populated" onclick="setViewState(&#39;populated&#39;)" class="py-1 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm">Populated</button>
+        <button type="button" data-state-btn="empty" onclick="setViewState(&#39;empty&#39;)" class="py-1 rounded-sm text-ink-muted font-label text-label-sm">Empty</button>
+        <button type="button" data-state-btn="loading" onclick="setViewState(&#39;loading&#39;)" class="py-1 rounded-sm text-ink-muted font-label text-label-sm">Loading</button>
+        <button type="button" data-state-btn="error" onclick="setViewState(&#39;error&#39;)" class="py-1 rounded-sm text-ink-muted font-label text-label-sm">Error</button>
+      </div>
+    </div>
+
+    <main id="state-populated" class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+      <h1 class="font-headline text-headline-md text-ink">Brand Media Kit</h1>
+
+      <section class="grid grid-cols-3 gap-gutter-xs">
+        <article class="bg-elevated border border-border rounded-lg p-gutter-sm">
+          <span class="font-mono text-mono-sm text-ink-muted block">VIEWS</span>
+          <span class="font-mono text-title-md text-ink tabular-nums">14.8k</span>
+        </article>
+        <article class="bg-elevated border border-border rounded-lg p-gutter-sm">
+          <span class="font-mono text-mono-sm text-ink-muted block">IG</span>
+          <span class="font-mono text-title-md text-ink tabular-nums">64.2k</span>
+        </article>
+        <article class="bg-elevated border border-border rounded-lg p-gutter-sm">
+          <span class="font-mono text-mono-sm text-ink-muted block">YT</span>
+          <span class="font-mono text-title-md text-ink tabular-nums">28.5k</span>
+        </article>
+      </section>
+
+      <section class="bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-ink">Headline</span>
+          <input type="text" value="Ananya Rao — Travel &amp; Analog Film" class="min-h-10 px-gutter-sm rounded bg-bg border border-border font-body text-body-sm text-ink focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-ink">Collab email</span>
+          <input type="email" value="collabs@ananyarao.in" class="min-h-10 px-gutter-sm rounded bg-bg border border-border font-mono text-mono-sm text-ink focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+      </section>
+
+      <section class="bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-ink">Rate card</h2>
+        <div class="flex items-center justify-between py-2 border-b border-border">
+          <span class="font-body text-body-sm text-ink">Instagram Reel + Story</span>
+          <span class="font-mono text-mono-sm text-on-accent-soft tabular-nums">₹35,000</span>
+        </div>
+        <div class="flex items-center justify-between py-2">
+          <span class="font-body text-body-sm text-ink">YouTube Integration</span>
+          <span class="font-mono text-mono-sm text-on-accent-soft tabular-nums">₹55,000</span>
+        </div>
+      </section>
+    </main>
+
+    <main id="state-empty" hidden class="flex-1 p-gutter-md flex flex-col items-center justify-center">
+      <div class="bg-elevated border border-border rounded-lg p-gutter-lg w-full flex flex-col items-center text-center gap-gutter-md">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" class="text-ink-muted" aria-hidden="true">
+          <rect x="16" y="12" width="32" height="40" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+          <path d="M24 24h16M24 32h16M24 40h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          <circle cx="44" cy="40" r="3" fill="#e2571b"></circle>
+        </svg>
+        <h1 class="font-headline text-headline-md text-ink">Media kit is empty</h1>
+        <p class="font-body text-body-sm text-ink-muted">Add your reach numbers and rates so brands can book you cleanly.</p>
+        <button type="button" onclick="setViewState(&#39;populated&#39;)" class="w-full min-h-11 rounded bg-accent text-on-accent font-label text-label-md">Create media kit</button>
+      </div>
+    </main>
+
+    <main id="state-loading" hidden class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+      <div class="h-8 w-44 rounded bg-surface animate-pulse"></div>
+      <div class="grid grid-cols-3 gap-gutter-xs"><div class="bg-elevated border border-border rounded-lg h-16 animate-pulse"></div><div class="bg-elevated border border-border rounded-lg h-16 animate-pulse"></div><div class="bg-elevated border border-border rounded-lg h-16 animate-pulse"></div></div>
+      <div class="bg-elevated border border-border rounded-lg h-40 animate-pulse"></div>
+    </main>
+
+    <main id="state-error" hidden class="flex-1 p-gutter-md flex flex-col items-center justify-center">
+      <div role="alert" class="bg-elevated border border-danger/40 rounded-lg p-gutter-lg w-full flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-11 h-11 rounded-full bg-danger-soft text-on-danger-soft flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">error_outline</span></div>
+        <h1 class="font-headline text-headline-md text-ink">Could not load media kit</h1>
+        <p class="font-body text-body-sm text-ink-muted">We could not load your media kit settings right now.</p>
+        <button type="button" onclick="setViewState(&#39;populated&#39;)" class="w-full min-h-11 rounded bg-accent text-on-accent font-label text-label-md">Try again</button>
+      </div>
+    </main>
+  </div>
+  <script>
+    function setViewState(state) {
+      ['populated', 'empty', 'loading', 'error'].forEach(function (s) {
+        var el = document.getElementById('state-' + s);
+        if (el) el.hidden = (s !== state);
+      });
+      document.querySelectorAll('[data-state-btn]').forEach(function (btn) {
+        var active = btn.getAttribute('data-state-btn') === state;
+        btn.className = active
+          ? 'py-1 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm'
+          : 'py-1 rounded-sm text-ink-muted font-label text-label-sm';
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Editor (Dark) — Blackfram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'bg': '#14110d',
+            'on-bg': '#f7f2e9',
+            'surface': '#1b1a17',
+            'on-surface': '#f7f2e9',
+            'surface-hover': '#27241e',
+            'elevated': '#211e19',
+            'on-elevated': '#f7f2e9',
+            'ink': '#f7f2e9',
+            'ink-muted': '#b5ada2',
+            'border': '#332d25',
+            'border-strong': '#473f34',
+            'primary': '#e2571b',
+            'on-primary': '#14110d',
+            'accent': '#e2571b',
+            'on-accent': '#14110d',
+            'accent-hover': '#f0692e',
+            'accent-soft': '#331c11',
+            'on-accent-soft': '#f6b698',
+            'contrast-panel': '#1b1a17',
+            'on-contrast-panel': '#f7f2e9',
+            'contrast-panel-muted': '#b5ada2',
+            'success': '#4ade80',
+            'on-success': '#14110d',
+            'success-soft': '#152e20',
+            'on-success-soft': '#86efac',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+          },
+          fontFamily: {
+            'display': ['"Fraunces"', 'sans-serif'],
+            'headline': ['"Fraunces"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '100ms',
+          },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <div class="min-h-[1024px] flex pb-20 lg:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px fixed) -->
+    <aside class="w-[240px] shrink-0 bg-surface border-r border-border min-h-[1024px] hidden lg:flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="px-gutter-sm pt-gutter-xs flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-accent text-on-accent flex items-center justify-center font-headline text-title-md">B</div>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-ink leading-none">Blackfram</span>
+              <span class="font-mono text-mono-sm text-ink-muted uppercase mt-0.5">Creator OS</span>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Workspace</span>
+            <a href="../dashboard-overview-dark/DashboardOverviewDark.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-md">Overview</span>
+            </a>
+            <a href="#my-page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">web</span>
+              <span class="font-label text-label-md">My Page</span>
+            </a>
+            <a href="#editor" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-elevated text-ink border border-border font-label">
+              <span class="material-symbols-outlined text-[18px] text-on-accent-soft" aria-hidden="true">edit_note</span>
+              <span class="font-label text-label-md">Page Editor</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Content &amp; Offer</span>
+            <a href="#links" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+              <span class="font-label text-label-md">Links</span>
+            </a>
+            <a href="#content" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">perm_media</span>
+              <span class="font-label text-label-md">Content</span>
+            </a>
+            <a href="#products" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+              <span class="font-label text-label-md">Products</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Growth &amp; Brand</span>
+            <a href="#audience" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+                <span class="font-label text-label-md">Audience</span>
+              </span>
+              <span role="status" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-accent text-on-accent tabular-nums">
+                <span class="font-label text-label-sm">4</span>
+              </span>
+            </a>
+            <a href="#media-kit" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+              <span class="font-label text-label-md">Media Kit</span>
+            </a>
+            <a href="#analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+              <span class="font-label text-label-md">Analytics</span>
+            </a>
+            <a href="#qr" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+              <span class="font-label text-label-md">QR Code</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-mono text-mono-sm text-ink-muted uppercase">Billing &amp; Settings</span>
+            <a href="#subscription" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+              <span class="font-label text-label-md">Subscription</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-ink-muted hover:bg-surface-hover hover:text-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span class="font-label text-label-md">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-border flex flex-col gap-gutter-sm">
+        <a href="../public-creator-page-dark/PublicCreatorPageDark.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-elevated border border-border hover:border-border-strong transition-colors duration-state-change">
+          <span class="font-mono text-mono-md text-ink">/u/ananya</span>
+          <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">open_in_new</span>
+        </a>
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs pt-gutter-xs">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6g9va4tdXr5KChG2RuIeKGaStYXmUS5uo7iHw8p0DdGY80G20up_27MX-Vzo8QdKtCN55jFw-rG-bFaCba3COhOLzwXhN-xoWZ5IegU-aF-eB30JZQB5L7IBoy6ep7kdTidFS5tpV6h8XRxCOgXK4hz-_CnY1B5EpggSvaip2Djqd5z5mM9MLaiGlztx-RM-GPdtH5oyNSEEE0zDlJSXOHdJspaZwaU0Gv0wo-8KolstSbxfL7Q" alt="Ananya Rao" class="w-8 h-8 rounded-full object-cover border border-border shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-md text-ink truncate">Ananya Rao</span>
+              <span class="font-body text-body-sm text-ink-muted truncate">ananya@blackfram.com</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Log out" class="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-14 bg-surface border-b border-border px-gutter-lg flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Open navigation menu" class="lg:hidden p-2 rounded border border-border text-ink hover:bg-elevated">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs">
+            <span class="font-label text-label-md text-ink-muted">Blackfram</span>
+            <span class="text-ink-muted">/</span>
+            <span class="font-label text-label-md text-ink">Page Editor</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-soft text-on-success-soft">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-sm">Live</span>
+          </span>
+          <button type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-elevated text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+          </button>
+          <button type="button" aria-label="Account menu" class="flex items-center gap-gutter-xs pl-1 pr-2 py-1 rounded-full border border-border bg-elevated hover:bg-surface-hover transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6g9va4tdXr5KChG2RuIeKGaStYXmUS5uo7iHw8p0DdGY80G20up_27MX-Vzo8QdKtCN55jFw-rG-bFaCba3COhOLzwXhN-xoWZ5IegU-aF-eB30JZQB5L7IBoy6ep7kdTidFS5tpV6h8XRxCOgXK4hz-_CnY1B5EpggSvaip2Djqd5z5mM9MLaiGlztx-RM-GPdtH5oyNSEEE0zDlJSXOHdJspaZwaU0Gv0wo-8KolstSbxfL7Q" alt="Ananya Rao" class="w-7 h-7 rounded-full object-cover">
+            <span class="material-symbols-outlined text-[16px] text-ink-muted">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Editor Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left Editor Column -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <!-- AI Page Generator Card -->
+          <section class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-on-accent-soft" aria-hidden="true">auto_awesome</span>
+                <h1 class="font-headline text-headline-md text-ink">AI Page Generator</h1>
+              </div>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-surface text-ink-muted border border-border">4 / 5 DAILY DRAFTS LEFT</span>
+            </div>
+
+            <p class="font-body text-body-sm text-ink-muted">
+              Describe your niche, key links, and primary goal. Blackfram generates a structured draft you can edit or regenerate section by section.
+            </p>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-ink">Creator brief</span>
+              <textarea rows="3" class="w-full px-gutter-md py-gutter-sm rounded bg-bg text-ink border border-border focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-body text-body-md">Travel &amp; analog film photographer based in Bengaluru. Sharing Kyoto presets, YouTube film diaries, 1:1 portfolio reviews, and brand collaboration enquiries.</textarea>
+            </label>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm px-2.5 py-1 rounded bg-surface text-ink border border-border">Niche: Photography</span>
+                <span class="font-label text-label-sm px-2.5 py-1 rounded bg-surface text-ink border border-border">Goal: Brand Deals &amp; Presets</span>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-10 px-gutter-md py-gutter-sm rounded bg-accent text-on-accent font-label hover:bg-accent-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span class="font-label text-label-lg">Generate draft</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Identity & Copy Card -->
+          <section class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-ink">Page header &amp; bio</h2>
+              <button type="button" class="inline-flex items-center gap-1 font-label text-label-sm text-on-accent-soft hover:text-ink">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">refresh</span>
+                <span>Regenerate copy</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-ink">Display name</span>
+                <input type="text" value="Ananya Rao" class="w-full min-h-10 px-gutter-md py-gutter-xs rounded bg-bg text-ink border border-border focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-ink">Role / tagline</span>
+                <input type="text" value="Travel &amp; Film Photographer" class="w-full min-h-10 px-gutter-md py-gutter-xs rounded bg-bg text-ink border border-border focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-body text-body-md">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-ink">Bio</span>
+              <textarea rows="2" class="w-full px-gutter-md py-gutter-sm rounded bg-bg text-ink border border-border focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-body text-body-md">35mm travel diaries from Kyoto to Kochi. Presets, zines, and brand storytelling.</textarea>
+            </label>
+          </section>
+
+          <!-- Section Manager -->
+          <section class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-title text-title-md text-ink">Page sections</h2>
+                <p class="font-body text-body-sm text-ink-muted">Reorder or toggle sections shown on /u/ananya.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-ink-muted">5 / 6 ACTIVE</span>
+            </div>
+
+            <div class="flex flex-col divide-y divide-border border border-border rounded overflow-hidden">
+              <div class="px-gutter-md py-gutter-sm bg-bg flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">drag_indicator</span>
+                  <span class="font-label text-label-md text-ink">1. Profile Header &amp; Socials</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" aria-label="Move section down" class="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-surface"><span class="material-symbols-outlined text-[18px]">arrow_downward</span></button>
+                  <span class="px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Visible</span>
+                </div>
+              </div>
+
+              <div class="px-gutter-md py-gutter-sm bg-bg flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">drag_indicator</span>
+                  <span class="font-label text-label-md text-ink">2. Featured &amp; Standard Links</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" aria-label="Move section up" class="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-surface"><span class="material-symbols-outlined text-[18px]">arrow_upward</span></button>
+                  <button type="button" aria-label="Move section down" class="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-surface"><span class="material-symbols-outlined text-[18px]">arrow_downward</span></button>
+                  <span class="px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Visible</span>
+                </div>
+              </div>
+
+              <div class="px-gutter-md py-gutter-sm bg-bg flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">drag_indicator</span>
+                  <span class="font-label text-label-md text-ink">3. Content Showcase</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" aria-label="Move section up" class="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-surface"><span class="material-symbols-outlined text-[18px]">arrow_upward</span></button>
+                  <button type="button" aria-label="Move section down" class="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-surface"><span class="material-symbols-outlined text-[18px]">arrow_downward</span></button>
+                  <span class="px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Visible</span>
+                </div>
+              </div>
+
+              <div class="px-gutter-md py-gutter-sm bg-bg flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">drag_indicator</span>
+                  <span class="font-label text-label-md text-ink">4. Digital Products &amp; Presets</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" aria-label="Move section up" class="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-surface"><span class="material-symbols-outlined text-[18px]">arrow_upward</span></button>
+                  <button type="button" aria-label="Move section down" class="p-1.5 rounded text-ink-muted hover:text-ink hover:bg-surface"><span class="material-symbols-outlined text-[18px]">arrow_downward</span></button>
+                  <span class="px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Visible</span>
+                </div>
+              </div>
+
+              <div class="px-gutter-md py-gutter-sm bg-surface flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">drag_indicator</span>
+                  <span class="font-label text-label-md text-ink-muted">5. UPI Tip Jar</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-full bg-elevated text-ink-muted border border-border font-label text-label-sm">Hidden</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Sticky Live Preview Column -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-20 flex flex-col gap-gutter-md">
+          <div class="bg-elevated border border-border rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-xs p-1 bg-surface border border-border rounded">
+              <button type="button" class="px-2.5 py-1 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">smartphone</span>
+                <span>Mobile</span>
+              </button>
+              <button type="button" class="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">desktop_windows</span>
+                <span>Desktop</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-ink-muted">Saved 2m ago</span>
+              <button type="button" class="inline-flex items-center justify-center min-h-10 px-gutter-md rounded bg-surface text-ink border border-border font-label text-label-md hover:bg-surface-hover">Save draft</button>
+              <button type="button" class="inline-flex items-center justify-center min-h-10 px-gutter-md rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover">Publish</button>
+            </div>
+          </div>
+
+          <!-- Dark Phone Mockup Frame -->
+          <div class="bg-surface p-3 rounded-xl border border-border-strong max-w-[340px] mx-auto w-full">
+            <div class="bg-bg text-ink rounded-lg overflow-hidden border border-border p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex flex-col items-center text-center gap-gutter-xs pt-gutter-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6g9va4tdXr5KChG2RuIeKGaStYXmUS5uo7iHw8p0DdGY80G20up_27MX-Vzo8QdKtCN55jFw-rG-bFaCba3COhOLzwXhN-xoWZ5IegU-aF-eB30JZQB5L7IBoy6ep7kdTidFS5tpV6h8XRxCOgXK4hz-_CnY1B5EpggSvaip2Djqd5z5mM9MLaiGlztx-RM-GPdtH5oyNSEEE0zDlJSXOHdJspaZwaU0Gv0wo-8KolstSbxfL7Q" alt="Ananya Rao" class="w-16 h-16 rounded-full object-cover ring-2 ring-accent">
+                <h3 class="font-headline text-headline-md text-ink">Ananya Rao</h3>
+                <span class="font-mono text-mono-sm text-ink-muted">@ananya · Travel &amp; Film</span>
+                <p class="font-body text-body-sm text-ink-muted">35mm travel diaries from Kyoto to Kochi. Presets, zines, and brand storytelling.</p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="p-gutter-sm rounded bg-accent text-on-accent flex items-center justify-between">
+                  <span class="font-label text-label-md">Kyoto Film Presets (20% Off)</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-elevated border border-border flex items-center justify-between">
+                  <span class="font-label text-label-md text-ink">YouTube: 35mm Diaries</span>
+                  <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">play_circle</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-elevated border border-border flex items-center justify-between">
+                  <span class="font-label text-label-md text-ink">Book Collaboration</span>
+                  <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">mail</span>
+                </div>
+              </div>
+
+              <div class="rounded border border-border bg-elevated overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbD2Rx8wX2DnSEVJKXq5nVCiZxqlgiC1jW3v3iURl0oU2r3OAzcCXT5Y2OdamPcseQCl6MgQfS7lebFH_I909YXXXibCyF4ka1nkRKTrgHmCHP4Zf3KxdAoerQUwxBB3j_gae5u40YI6UqwwB1J7EeX3sBOJKjb6I0LelPQWjKAS4ayCgnAQ5T79_VWXuZWXQpnmO-16IQjBh4O9FUgQcpLhCFq2el98SAkq13gKGQv_yle7K-20ZMrfe3kQ" alt="Kyoto at Dawn" class="w-full h-24 object-cover">
+                <div class="p-gutter-sm">
+                  <span class="font-label text-label-sm text-ink block">Kyoto at Dawn — 14 min film</span>
+                  <span class="font-mono text-mono-sm text-ink-muted">FEATURED VIDEO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Mobile Sticky Save/Publish Bar -->
+    <div class="lg:hidden fixed bottom-0 inset-x-0 bg-elevated border-t border-border p-gutter-md flex items-center justify-between gap-gutter-sm z-30">
+      <button type="button" class="flex-1 min-h-11 rounded bg-surface border border-border font-label text-label-md text-ink">Save draft</button>
+      <button type="button" class="flex-1 min-h-11 rounded bg-accent font-label text-label-md text-on-accent">Publish page</button>
+    </div>
+  </div>
+
+
+</body></html>

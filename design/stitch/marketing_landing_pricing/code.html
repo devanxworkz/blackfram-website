@@ -1,0 +1,1300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackfram — One calm home for everything you create</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg': '#fbf8f3',
+        'on-bg': '#17130f',
+        'surface': '#f4efe6',
+        'on-surface': '#17130f',
+        'surface-hover': '#ebe3d5',
+        'elevated': '#fffdfa',
+        'on-elevated': '#17130f',
+        'ink': '#17130f',
+        'ink-muted': '#6b6156',
+        'border': '#e6dccd',
+        'border-strong': '#d4c6b2',
+        'primary': '#c2410c',
+        'on-primary': '#ffffff',
+        'accent': '#c2410c',
+        'on-accent': '#ffffff',
+        'accent-hover': '#a8370a',
+        'accent-soft': '#faede3',
+        'on-accent-soft': '#832600',
+        'contrast-panel': '#1b1a17',
+        'on-contrast-panel': '#f7f2e9',
+        'contrast-panel-muted': '#b5ada2',
+        'success': '#1f6b45',
+        'on-success': '#ffffff',
+        'success-soft': '#e6f4ec',
+        'on-success-soft': '#13442b',
+        'warning': '#a55a12',
+        'on-warning': '#ffffff',
+        'warning-soft': '#fdf3e7',
+        'on-warning-soft': '#663406',
+        'danger': '#b3261e',
+        'on-danger': '#ffffff',
+        'danger-soft': '#fcebea',
+        'on-danger-soft': '#6e140f',
+        'info': '#26467f',
+        'on-info': '#ffffff',
+        'info-soft': '#eaf0fa',
+        'on-info-soft': '#162b52',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-bg text-on-bg font-body antialiased">
+  <!-- Site Navigation -->
+  <header class="border-b border-border bg-bg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-8 h-8 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-center font-headline text-title-md">B</div>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-ink">Blackfram</span>
+      </a>
+
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#how-it-works" class="font-label text-label-md text-ink-muted hover:text-ink transition-colors duration-state-change">How it works</a>
+        <a href="#features" class="font-label text-label-md text-ink-muted hover:text-ink transition-colors duration-state-change">Features</a>
+        <a href="#templates" class="font-label text-label-md text-ink-muted hover:text-ink transition-colors duration-state-change">Templates</a>
+        <a href="#pricing" class="font-label text-label-md text-ink-muted hover:text-ink transition-colors duration-state-change">Pricing</a>
+        <a href="#faq" class="font-label text-label-md text-ink-muted hover:text-ink transition-colors duration-state-change">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../auth-login/Login.html" class="min-h-10 px-gutter-md inline-flex items-center justify-center rounded font-label text-label-md text-ink-muted hover:text-ink hover:bg-surface transition-colors duration-state-change">Log in</a>
+        <a href="../auth-register/Register.html" class="min-h-10 px-gutter-md inline-flex items-center justify-center rounded bg-accent text-on-accent font-label text-label-md hover:bg-accent-hover transition-colors duration-state-change whitespace-nowrap">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase w-fit px-3 py-1 rounded-full bg-accent-soft text-on-accent-soft">For Independent Creators</span>
+
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile sm:text-display-lg text-ink text-balance">
+          One calm home for everything you create.
+        </h1>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-ink-muted max-w-prose text-pretty">
+          Describe your work in a few lines and Blackfram drafts your link page, media kit, and digital shop. Keep every link, product, and brand enquiry in one tidy place.
+        </p>
+
+        <form action="../auth-register/Register.html" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm max-w-xl">
+          <div class="flex-1 flex items-center bg-elevated border border-border-strong rounded px-gutter-md min-h-12 focus-within:border-accent focus-within:ring-2 focus-within:ring-primary">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink-muted shrink-0">blackfram.com/u/</span>
+            <input type="text" placeholder="yourname" aria-label="Claim your username" class="w-full border-0 bg-transparent p-0 pl-1 font-mono text-mono-md text-ink placeholder:text-ink-muted focus:ring-0 focus-visible:ring-0">
+          </div>
+          <button type="submit" class="min-h-12 px-gutter-lg rounded bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change shrink-0">
+            Claim your page
+          </button>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-1 font-body text-body-sm text-ink-muted">
+          <span>Free forever for up to 10 links &amp; 3 products</span>
+          <span aria-hidden="true">·</span>
+          <span class="tabular-nums">Pro from ₹99/mo in India or $5/mo globally</span>
+        </div>
+      </div>
+
+      <!-- Auto-Rotating 4-Creator Phone Showcase -->
+      <div class="lg:col-span-5 flex flex-col items-center gap-gutter-md">
+        <!-- Creator Type Selector Tabs -->
+        <div role="tablist" aria-label="Creator showcase presets" class="inline-flex flex-wrap justify-center items-center gap-1 p-1 bg-surface border border-border rounded">
+          <button type="button" role="tab" aria-selected="true" data-showcase-btn="0" onclick="selectShowcase(0)" class="min-h-10 px-3 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm transition-colors duration-state-change">Photographer</button>
+          <button type="button" role="tab" aria-selected="false" data-showcase-btn="1" onclick="selectShowcase(1)" class="min-h-10 px-3 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm transition-colors duration-state-change">Fitness</button>
+          <button type="button" role="tab" aria-selected="false" data-showcase-btn="2" onclick="selectShowcase(2)" class="min-h-10 px-3 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm transition-colors duration-state-change">Musician</button>
+          <button type="button" role="tab" aria-selected="false" data-showcase-btn="3" onclick="selectShowcase(3)" class="min-h-10 px-3 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm transition-colors duration-state-change">Food</button>
+        </div>
+
+        <!-- Phone Frame -->
+        <div id="showcaseFrame" class="bg-contrast-panel p-3 rounded-xl border border-border-strong w-full max-w-[340px]" onmouseenter="pauseShowcase()" onmouseleave="resumeShowcase()">
+          <!-- Slide 0: Photographer -->
+          <div data-showcase-slide="0" class="bg-bg text-ink rounded-lg p-gutter-md flex flex-col gap-3 border border-border">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-ink-muted">blackfram.com/u/ananya</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6g9va4tdXr5KChG2RuIeKGaStYXmUS5uo7iHw8p0DdGY80G20up_27MX-Vzo8QdKtCN55jFw-rG-bFaCba3COhOLzwXhN-xoWZ5IegU-aF-eB30JZQB5L7IBoy6ep7kdTidFS5tpV6h8XRxCOgXK4hz-_CnY1B5EpggSvaip2Djqd5z5mM9MLaiGlztx-RM-GPdtH5oyNSEEE0zDlJSXOHdJspaZwaU0Gv0wo-8KolstSbxfL7Q" alt="Ananya Rao portrait" class="w-14 h-14 rounded-full object-cover border-2 border-accent shrink-0">
+              <div class="min-w-0">
+                <h2 class="font-headline text-headline-md text-ink leading-tight">Ananya Rao</h2>
+                <p class="font-mono text-mono-sm text-ink-muted truncate">@ananya · Visual Storyteller</p>
+              </div>
+            </div>
+            <div class="p-3 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase block">Featured</span>
+                <span class="font-label text-label-md block truncate">Kyoto Film Presets (18 LUTs)</span>
+              </div>
+              <span class="font-mono text-mono-md text-on-contrast-panel tabular-nums shrink-0">₹799</span>
+            </div>
+            <div class="rounded border border-border bg-elevated overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbD2Rx8wX2DnSEVJKXq5nVCiZxqlgiC1jW3v3iURl0oU2r3OAzcCXT5Y2OdamPcseQCl6MgQfS7lebFH_I909YXXXibCyF4ka1nkRKTrgHmCHP4Zf3KxdAoerQUwxBB3j_gae5u40YI6UqwwB1J7EeX3sBOJKjb6I0LelPQWjKAS4ayCgnAQ5T79_VWXuZWXQpnmO-16IQjBh4O9FUgQcpLhCFq2el98SAkq13gKGQv_yle7K-20ZMrfe3kQ" alt="Kyoto at Dawn video thumbnail" class="w-full h-24 object-cover">
+              <div class="p-2.5 flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink">Latest: Kyoto at Dawn (4K)</span>
+                <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">play_circle</span>
+              </div>
+            </div>
+            <div class="px-3 py-2.5 rounded border border-border bg-elevated flex items-center justify-between">
+              <span class="font-label text-label-sm text-ink">Book editorial &amp; brand shoots</span>
+              <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+
+          <!-- Slide 1: Fitness Coach -->
+          <div data-showcase-slide="1" hidden class="bg-bg text-ink rounded-lg p-gutter-md flex flex-col gap-3 border border-border">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-ink-muted">blackfram.com/u/vikramfit</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQGRNEIJ_oSclaHG_pIvBieBkJaniSFEm9JH8LRZl5JLYKnagAGxCabkNcpX_L0tK638iRXEUPNEIlGFm9EK--WHDe67JuANB8V276xLTaLiicHtTBwqRCj6a9ryCphKs67tF_HbOlGAC-UBgBGkchD3m04ByGq_dzgVWGljMioNhW7lAJSn7PsomfmgTIOWE4WhoHX4ygw2HvbnClsMsQf4hHnDuYocLfGjjepM48iWNKjsz-" alt="Vikram Nair portrait" class="w-14 h-14 rounded-full object-cover border-2 border-accent shrink-0">
+              <div class="min-w-0">
+                <h2 class="font-headline text-headline-md text-ink leading-tight">Vikram Nair</h2>
+                <p class="font-mono text-mono-sm text-ink-muted truncate">@vikramfit · Strength &amp; Mobility</p>
+              </div>
+            </div>
+            <div class="p-3 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase block">Program</span>
+                <span class="font-label text-label-md block truncate">12-Week Kettlebell &amp; Mobility</span>
+              </div>
+              <span class="font-mono text-mono-md text-on-contrast-panel tabular-nums shrink-0">₹1,499</span>
+            </div>
+            <div class="rounded border border-border bg-elevated overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ4Z_DqmQ6FsdUW0yfhACPzPGby8oqFe9ksFO-S3eI07Zxz8GmcDNh95pQv0k9wI_MG27-SrU5EEcCCvN6MlaSzLOKGZ6KENU921AMFYo-pFpk5UszjDZbl5mGLXucMMcZtAjFvVuypK8mvcxpNQwh8VUvIc-xvtjZYuP4IXN_zx8ldwrGgR_tZLXQX-tPVIxNCcy-t8R5BKcY4lEOfgas36u7LRelkd5aYrT-SaJGsDwrp6P_xXw--w" alt="Kettlebell mobility session" class="w-full h-24 object-cover">
+              <div class="p-2.5 flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink">Morning 15-min Hip Flow</span>
+                <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">play_circle</span>
+              </div>
+            </div>
+            <div class="px-3 py-2.5 rounded border border-border bg-elevated flex items-center justify-between">
+              <span class="font-label text-label-sm text-ink">Apply for 1:1 coaching</span>
+              <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+
+          <!-- Slide 2: Musician -->
+          <div data-showcase-slide="2" hidden class="bg-bg text-ink rounded-lg p-gutter-md flex flex-col gap-3 border border-border">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-ink-muted">blackfram.com/u/meeraaudio</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAxEsOnZAmoRAiS0vKKueDY2F4UqEXIC67IcuC6-hl5F9PjCKQY1cKOrRCy3z1CiPJRm5KoZ1OmycjJknfgSN5NmX_bCJGNZ9sZ_-opsCmRpQ8VHUVJeZAl6SnAoXEkzIX1ZIiBXDStA-pOOwRgl6hd4DiqkJJvUrtKqf7ckfx5sny_nUslEdivXT2RZvm4N5JPUh9_GnQEN6qG34ZyXtz1zN0IoQYSjM8Typ5Epd0U1HaKh73" alt="Meera Iyer portrait" class="w-14 h-14 rounded-full object-cover border-2 border-accent shrink-0">
+              <div class="min-w-0">
+                <h2 class="font-headline text-headline-md text-ink leading-tight">Meera Iyer</h2>
+                <p class="font-mono text-mono-sm text-ink-muted truncate">@meeraaudio · Indie Producer</p>
+              </div>
+            </div>
+            <div class="p-3 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase block">New EP</span>
+                <span class="font-label text-label-md block truncate">Monsoon Tapes — Limited Vinyl</span>
+              </div>
+              <span class="font-mono text-mono-md text-on-contrast-panel tabular-nums shrink-0">₹1,200</span>
+            </div>
+            <div class="rounded border border-border bg-elevated overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQ-NBBh7fq9sSvnFnmKfHxV11oesfy72MPWwokiYYoGWtUl-ioothsecgl0U0KNvpPZ5PYwwWAw3qUBid_jxvYdWX1daMuhFqjRyIPHWRP1tiHNgEi5ScEOLJMRzkYbXyyxoGFoiw-BZBpJrcjVIPOTnwGK102Zy54LqML5z5c9RS2iExYAfjbm4qzkOMKzmrBtdTE1bep8DCmkiAyxbfbg4iFnaY_lx-x_mDCEBsowTb8HQdYU_W5vQ" alt="Meera Iyer studio session" class="w-full h-24 object-cover">
+              <div class="p-2.5 flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink">Live from Indiranagar Studio</span>
+                <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">headphones</span>
+              </div>
+            </div>
+            <div class="px-3 py-2.5 rounded border border-border bg-elevated flex items-center justify-between">
+              <span class="font-label text-label-sm text-ink">Download Sample Pack Vol. 2</span>
+              <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+
+          <!-- Slide 3: Food Creator -->
+          <div data-showcase-slide="3" hidden class="bg-bg text-ink rounded-lg p-gutter-md flex flex-col gap-3 border border-border">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-ink-muted">blackfram.com/u/kabircooks</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiYbUGw9qYdj8v43nUqYWcM-lNFKzJ83MxV3jVZqlARcNWbdmg_cUryWblLdvHX4afsSaMauk8QAPHBD5dliCsmT6q9QPuXAdNOoESiQiWYj1oHDwXoeZj7fftZZycKvhGye7n2z1xHjh9tidCEVST6nax-gcH-NS8moh06_KD9ZHpCYuRvlUEv_q-23BhTSFz5V_yTAoUk5ilvVOgT9gAbPCSThfJo74Y6LRs4UQ_ai8d-3Y8" alt="Kabir Sen portrait" class="w-14 h-14 rounded-full object-cover border-2 border-accent shrink-0">
+              <div class="min-w-0">
+                <h2 class="font-headline text-headline-md text-ink leading-tight">Kabir Sen</h2>
+                <p class="font-mono text-mono-sm text-ink-muted truncate">@kabircooks · Regional Recipes</p>
+              </div>
+            </div>
+            <div class="p-3 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase block">Cookbook</span>
+                <span class="font-label text-label-md block truncate">The Sunday Tiffin Pantry Guide</span>
+              </div>
+              <span class="font-mono text-mono-md text-on-contrast-panel tabular-nums shrink-0">₹499</span>
+            </div>
+            <div class="rounded border border-border bg-elevated overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgCZaC-N5FixCsfGEfmhAzviq_716mthrhc5_P6_C3svccpcObXRplUfsDovPU0pSg2tQc0M8SYeK6jZ2Dykv3sQFoAqL8jJCam8BmgrZysh60TmXUz3LnfnOCIius0pmOgJe-f24b-jb3BuqT8CdnFqUdODSS4a2kedK99a2OSVktlaTcWtHL156Su2TNkLdYpVBZ81e4MEJIRN8pBVG0RVPDQjQ3fxtxhNJycNz1HZrJ" alt="Plated regional dish" class="w-full h-24 object-cover">
+              <div class="p-2.5 flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink">20-Min Mustard Fish Curry</span>
+                <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">play_circle</span>
+              </div>
+            </div>
+            <div class="px-3 py-2.5 rounded border border-border bg-elevated flex items-center justify-between">
+              <span class="font-label text-label-sm text-ink">Join weekly recipe letters</span>
+              <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Social Proof Strip -->
+    <section class="border-y border-border bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm sm:gap-gutter-md">
+            <div class="flex -space-x-2.5 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6g9va4tdXr5KChG2RuIeKGaStYXmUS5uo7iHw8p0DdGY80G20up_27MX-Vzo8QdKtCN55jFw-rG-bFaCba3COhOLzwXhN-xoWZ5IegU-aF-eB30JZQB5L7IBoy6ep7kdTidFS5tpV6h8XRxCOgXK4hz-_CnY1B5EpggSvaip2Djqd5z5mM9MLaiGlztx-RM-GPdtH5oyNSEEE0zDlJSXOHdJspaZwaU0Gv0wo-8KolstSbxfL7Q" alt="Ananya Rao" class="w-10 h-10 rounded-full object-cover border-2 border-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQGRNEIJ_oSclaHG_pIvBieBkJaniSFEm9JH8LRZl5JLYKnagAGxCabkNcpX_L0tK638iRXEUPNEIlGFm9EK--WHDe67JuANB8V276xLTaLiicHtTBwqRCj6a9ryCphKs67tF_HbOlGAC-UBgBGkchD3m04ByGq_dzgVWGljMioNhW7lAJSn7PsomfmgTIOWE4WhoHX4ygw2HvbnClsMsQf4hHnDuYocLfGjjepM48iWNKjsz-" alt="Vikram Nair" class="w-10 h-10 rounded-full object-cover border-2 border-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAxEsOnZAmoRAiS0vKKueDY2F4UqEXIC67IcuC6-hl5F9PjCKQY1cKOrRCy3z1CiPJRm5KoZ1OmycjJknfgSN5NmX_bCJGNZ9sZ_-opsCmRpQ8VHUVJeZAl6SnAoXEkzIX1ZIiBXDStA-pOOwRgl6hd4DiqkJJvUrtKqf7ckfx5sny_nUslEdivXT2RZvm4N5JPUh9_GnQEN6qG34ZyXtz1zN0IoQYSjM8Typ5Epd0U1HaKh73" alt="Meera Iyer" class="w-10 h-10 rounded-full object-cover border-2 border-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiYbUGw9qYdj8v43nUqYWcM-lNFKzJ83MxV3jVZqlARcNWbdmg_cUryWblLdvHX4afsSaMauk8QAPHBD5dliCsmT6q9QPuXAdNOoESiQiWYj1oHDwXoeZj7fftZZycKvhGye7n2z1xHjh9tidCEVST6nax-gcH-NS8moh06_KD9ZHpCYuRvlUEv_q-23BhTSFz5V_yTAoUk5ilvVOgT9gAbPCSThfJo74Y6LRs4UQ_ai8d-3Y8" alt="Kabir Sen" class="w-10 h-10 rounded-full object-cover border-2 border-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD__qFojMR8sGoKN8B2zhmp1UFhfapym1qXyHtLfxbOW7lxVTlA0vyIytfM-o1SznJx-zh-Vv5kkN8wA-17KlZu3p6So7ZtISZ6HAi0zLjkQwGLukaasv5uZZXfLT5yHd0bvytNHlK8u4B20VSnrFZdi7j9Aa3-Myqjj6Z6H4pF5FYHROHMJ1vLMvzoYK-nCWn0DSOP-bbuU5o506tKeTaLZVoxsIcGql8yTpF7PVlf31LFDiDe" alt="Rohan Kulkarni" class="w-10 h-10 rounded-full object-cover border-2 border-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzDL66w7EE85zzzobIJkHvr5GCLCPF7-laGSmGYNFOuH3mJmgXssP8ObgcqRmLQvCxDmM94gB3_5JohRXLgDRrgPorGwbsnc6HQXaK-x8mSOHLMsdF6Fj6k8zLgLuIODgFVkBTI9UAMsQJD2SsyvWz2PVNsSAWMPViTQtUkPouaAFwzof6AAGJ2ry6hjH486GOTS71Km69bN_et-LfUZNEl-cryuKJ31i6MF6CiXMM11JPxg" alt="Diya Menon" class="w-10 h-10 rounded-full object-cover border-2 border-surface">
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-ink tabular-nums">Trusted by 1,840+ creators</p>
+              <p class="font-body text-body-sm text-ink-muted">Photographers, coaches, musicians, and writers across India &amp; worldwide</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-ink-muted uppercase shrink-0">99.9% uptime · Zero ad tracking</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <blockquote class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-balance">
+              &#34;I replaced three separate tools with one Blackfram page. Brands now open my media kit and send briefs with real budgets instead of vague DMs.&#34;
+            </p>
+            <footer class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD__qFojMR8sGoKN8B2zhmp1UFhfapym1qXyHtLfxbOW7lxVTlA0vyIytfM-o1SznJx-zh-Vv5kkN8wA-17KlZu3p6So7ZtISZ6HAi0zLjkQwGLukaasv5uZZXfLT5yHd0bvytNHlK8u4B20VSnrFZdi7j9Aa3-Myqjj6Z6H4pF5FYHROHMJ1vLMvzoYK-nCWn0DSOP-bbuU5o506tKeTaLZVoxsIcGql8yTpF7PVlf31LFDiDe" alt="Rohan Kulkarni" class="w-9 h-9 rounded-full object-cover border border-border">
+              <div>
+                <cite class="not-italic font-label text-label-md text-ink block">Rohan Kulkarni</cite>
+                <span class="font-mono text-mono-sm text-ink-muted">@rohandesigns · Design Creator, Pune</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink">
+              &#34;Setting up UPI checkout for my ceramic workshop guides took ten minutes. My bio link finally looks like my studio, not a generic directory.&#34;
+            </p>
+            <footer class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzDL66w7EE85zzzobIJkHvr5GCLCPF7-laGSmGYNFOuH3mJmgXssP8ObgcqRmLQvCxDmM94gB3_5JohRXLgDRrgPorGwbsnc6HQXaK-x8mSOHLMsdF6Fj6k8zLgLuIODgFVkBTI9UAMsQJD2SsyvWz2PVNsSAWMPViTQtUkPouaAFwzof6AAGJ2ry6hjH486GOTS71Km69bN_et-LfUZNEl-cryuKJ31i6MF6CiXMM11JPxg" alt="Diya Menon" class="w-9 h-9 rounded-full object-cover border border-border">
+              <div>
+                <cite class="not-italic font-label text-label-md text-ink block">Diya Menon</cite>
+                <span class="font-mono text-mono-sm text-ink-muted">@diyakiln · Studio &amp; Video Creator, Kochi</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How It Works (3 Steps) -->
+    <section id="how-it-works" class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-section flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs max-w-xl">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent uppercase">How it works</span>
+        <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile sm:text-display-md text-ink">From a rough bio to a live storefront in three steps.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Step 1 -->
+        <article class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-accent uppercase">01 · Describe your brand</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Tell us what you make</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Pick your creator niche, paste your social handles, and write a plain sentence about what you offer.</p>
+          </div>
+          <!-- Mini Product UI Illustration -->
+          <div class="bg-surface border border-border rounded p-3 flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-ink-muted">CREATOR BRIEF</span>
+            <p class="font-body text-body-sm text-ink bg-elevated border border-border rounded p-2">&#34;Travel photographer in Kochi selling Lightroom presets and booking brand shoots.&#34;</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">Photography</span>
+              <span class="px-2 py-0.5 rounded-full bg-elevated border border-border text-ink-muted font-label text-label-sm">Digital Shop</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-accent uppercase">02 · AI drafts your page</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Review a complete draft</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Blackfram arranges your hero, featured offer, top links, and enquiry form in clean, editable blocks.</p>
+          </div>
+          <!-- Mini Product UI Illustration -->
+          <div class="bg-surface border border-border rounded p-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-ink-muted">DRAFT SECTIONS</span>
+              <span class="font-mono text-mono-sm text-success">Ready</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="px-2.5 py-1.5 rounded bg-elevated border border-border flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink">1. Identity &amp; Socials</span>
+                <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check_circle</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded bg-elevated border border-border flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink">2. Featured Preset Pack</span>
+                <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check_circle</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded bg-elevated border border-border flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink">3. Brand Enquiry Form</span>
+                <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check_circle</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="bg-elevated border border-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-accent uppercase">03 · Publish and share</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Go live on your link</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-muted">Publish to blackfram.com/u/yourname, download your print-ready QR code, and track every click.</p>
+          </div>
+          <!-- Mini Product UI Illustration -->
+          <div class="bg-surface border border-border rounded p-3 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                Live page
+              </span>
+              <span class="font-mono text-mono-sm text-ink-muted">SSL Active</span>
+            </div>
+            <div class="px-2.5 py-2 rounded bg-elevated border border-border flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-ink truncate">blackfram.com/u/ananya</span>
+              <span class="px-2 py-0.5 rounded bg-accent text-on-accent font-label text-label-sm shrink-0">Copy</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Feature Bento Grid on Dark Ink (#1b1a17) -->
+    <section id="features" class="bg-contrast-panel text-on-contrast-panel py-section border-y border-border-strong">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-soft uppercase">Everything included</span>
+          <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile sm:text-display-md text-on-contrast-panel">Six focused tools in one quiet workspace.</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-contrast-panel-muted">No bloated dashboards or pop-up upsells. Every tool is built to help creators share work and get paid.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Tile 1: AI Page Generator (2 cols) -->
+          <article class="lg:col-span-2 bg-ink border border-ink-muted/30 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase">AI Page Generator</span>
+                <span class="material-symbols-outlined text-[20px] text-accent-soft" aria-hidden="true">auto_awesome</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-contrast-panel">Structured page copy in seconds</h3>
+              <p class="font-body text-body-sm text-contrast-panel-muted">Generate a clear bio, section headings, and product descriptions tailored to your audience without sounding robotic.</p>
+            </div>
+            <!-- Real UI Snippet -->
+            <div class="bg-contrast-panel border border-ink-muted/30 rounded p-3 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-contrast-panel-muted">Tone:</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Editorial</span>
+                  <span class="px-2 py-0.5 rounded-full bg-ink border border-ink-muted/30 text-contrast-panel-muted font-label text-label-sm">Warm</span>
+                  <span class="px-2 py-0.5 rounded-full bg-ink border border-ink-muted/30 text-contrast-panel-muted font-label text-label-sm">Direct</span>
+                </div>
+              </div>
+              <div class="p-2.5 rounded bg-ink border border-ink-muted/20 flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-on-contrast-panel truncate">&#34;Documenting slow travel, coastal light, and analog film.&#34;</span>
+                <span class="px-2.5 py-1 rounded bg-accent-soft text-on-accent-soft font-label text-label-sm shrink-0">Apply</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 2: Media Kit -->
+          <article class="bg-ink border border-ink-muted/30 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase">Media Kit</span>
+                <span class="material-symbols-outlined text-[20px] text-accent-soft" aria-hidden="true">article</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-title text-headline-sm text-on-contrast-panel">Live brand-ready kit</h3>
+              <p class="font-body text-body-sm text-contrast-panel-muted text-balance">Share verified reach, audience split, and rate packages at /media-kit.</p>
+            </div>
+            <!-- Real UI Snippet -->
+            <div class="bg-contrast-panel border border-ink-muted/30 rounded p-3 flex flex-col gap-2">
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2 rounded bg-ink">
+                  <span class="font-mono text-mono-sm text-contrast-panel-muted block">REACH</span>
+                  <span class="font-mono text-mono-md text-on-contrast-panel tabular-nums">142.8K</span>
+                </div>
+                <div class="p-2 rounded bg-ink">
+                  <span class="font-mono text-mono-sm text-contrast-panel-muted block">AVG. ER</span>
+                  <span class="font-mono text-mono-md text-on-contrast-panel tabular-nums">4.8%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-label-sm font-label text-accent-soft pt-1">
+                <span>Reel + Story Bundle</span>
+                <span class="font-mono tabular-nums">₹35,000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 3: Products & UPI -->
+          <article class="bg-ink border border-ink-muted/30 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase">Products &amp; UPI</span>
+                <span class="material-symbols-outlined text-[20px] text-accent-soft" aria-hidden="true">shopping_bag</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-title text-headline-sm text-on-contrast-panel">Sell digital goods</h3>
+              <p class="font-body text-body-sm text-contrast-panel-muted text-balance">Accept UPI in India or cards globally for presets, guides, and calls.</p>
+            </div>
+            <!-- Real UI Snippet -->
+            <div class="bg-contrast-panel border border-ink-muted/30 rounded p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-contrast-panel">Kyoto Film LUTs</span>
+                <span class="font-mono text-mono-md text-accent-soft tabular-nums">₹799</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-success-soft text-on-success-soft font-mono text-mono-sm">UPI</span>
+                <span class="px-2 py-0.5 rounded bg-ink text-contrast-panel-muted font-mono text-mono-sm">Cards</span>
+                <span class="ml-auto font-mono text-mono-sm text-contrast-panel-muted tabular-nums">48 sold</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 4: Analytics -->
+          <article class="bg-ink border border-ink-muted/30 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase">Analytics</span>
+                <span class="material-symbols-outlined text-[20px] text-accent-soft" aria-hidden="true">bar_chart</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-title text-headline-sm text-on-contrast-panel">Calm, clear metrics</h3>
+              <p class="font-body text-body-sm text-contrast-panel-muted">See page views, link click-through rates, and top referrers.</p>
+            </div>
+            <!-- Real UI Snippet -->
+            <div class="bg-contrast-panel border border-ink-muted/30 rounded p-3 flex flex-col gap-2">
+              <div class="flex items-baseline justify-between">
+                <span class="font-mono text-mono-lg text-on-contrast-panel tabular-nums">3,420</span>
+                <span class="font-mono text-mono-sm text-success-soft bg-success/30 px-1.5 py-0.5 rounded">+18%</span>
+              </div>
+              <div class="flex items-end gap-1.5 h-10 pt-1" aria-hidden="true">
+                <div class="flex-1 bg-ink-muted/40 rounded-t h-4"></div>
+                <div class="flex-1 bg-ink-muted/40 rounded-t h-6"></div>
+                <div class="flex-1 bg-ink-muted/40 rounded-t h-5"></div>
+                <div class="flex-1 bg-ink-muted/40 rounded-t h-8"></div>
+                <div class="flex-1 bg-ink-muted/40 rounded-t h-7"></div>
+                <div class="flex-1 bg-accent rounded-t h-10"></div>
+                <div class="flex-1 bg-accent-soft rounded-t h-9"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 5: QR Code -->
+          <article class="bg-ink border border-ink-muted/30 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase">QR Code</span>
+                <span class="material-symbols-outlined text-[20px] text-accent-soft" aria-hidden="true">qr_code_2</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-title text-headline-sm text-on-contrast-panel">Print-ready QR card</h3>
+              <p class="font-body text-body-sm text-contrast-panel-muted">Download high-res SVG or PNG codes for events, packaging, and pop-ups.</p>
+            </div>
+            <!-- Real UI Snippet -->
+            <div class="bg-contrast-panel border border-ink-muted/30 rounded p-3 flex items-center gap-3">
+              <div class="w-12 h-12 rounded bg-bg p-1.5 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 24 24" class="w-full h-full text-ink" fill="currentColor" aria-hidden="true">
+                  <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm4 0h2v4h-2v-4zm-4 4h2v4h-2v-4zm2 2h4v2h-4v-2z"></path>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="font-mono text-mono-sm text-on-contrast-panel block truncate">/u/ananya</span>
+                <span class="font-label text-label-sm text-contrast-panel-muted">SVG · PNG · PDF</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 6: Enquiries (2 cols) -->
+          <article class="lg:col-span-2 bg-ink border border-ink-muted/30 rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-accent-soft uppercase">Brand Enquiries</span>
+                <span class="material-symbols-outlined text-[20px] text-accent-soft" aria-hidden="true">mail</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-contrast-panel">Structured briefs, not scattered DMs</h3>
+              <p class="font-body text-body-sm text-contrast-panel-muted">Collect campaign budgets, timelines, and deliverables right on your page and reply from one inbox.</p>
+            </div>
+            <!-- Real UI Snippet -->
+            <div class="bg-contrast-panel border border-ink-muted/30 rounded p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-ink-muted/20">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-on-contrast-panel truncate">Blue Tokai Coffee · Spring Campaign</span>
+                </div>
+                <span class="font-mono text-mono-sm text-accent-soft tabular-nums shrink-0">₹45,000</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-sm text-contrast-panel-muted truncate">&#34;Looking for 2 Reels + Story set in March.&#34;</span>
+                <span class="px-2.5 py-0.5 rounded bg-ink border border-ink-muted/30 font-label text-label-sm text-on-contrast-panel shrink-0">Reply</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Template Gallery (Horizontal Scroll of 8 Page Templates) -->
+    <section id="templates" class="py-section border-b border-border bg-bg">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent uppercase">Template Gallery</span>
+            <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile sm:text-display-md text-ink">Eight starting points, tuned for different crafts.</h2>
+          </div>
+          <span class="font-mono text-mono-sm text-ink-muted">Scroll horizontally to browse →</span>
+        </div>
+
+        <div class="flex gap-gutter-md overflow-x-auto pb-gutter-sm snap-x snap-mandatory no-scrollbar">
+          <!-- Template 1 -->
+          <article class="snap-start shrink-0 w-[280px] bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-3">
+            <div class="rounded bg-surface border border-border p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6g9va4tdXr5KChG2RuIeKGaStYXmUS5uo7iHw8p0DdGY80G20up_27MX-Vzo8QdKtCN55jFw-rG-bFaCba3COhOLzwXhN-xoWZ5IegU-aF-eB30JZQB5L7IBoy6ep7kdTidFS5tpV6h8XRxCOgXK4hz-_CnY1B5EpggSvaip2Djqd5z5mM9MLaiGlztx-RM-GPdtH5oyNSEEE0zDlJSXOHdJspaZwaU0Gv0wo-8KolstSbxfL7Q" alt="Editorial Photographer template" class="w-8 h-8 rounded-full object-cover">
+                <span class="font-headline text-label-lg text-ink">Ananya Rao</span>
+              </div>
+              <div class="h-16 rounded bg-contrast-panel text-on-contrast-panel p-2 flex items-end justify-between">
+                <span class="font-label text-label-sm">Preset Pack</span>
+                <span class="font-mono text-mono-sm text-accent-soft">₹799</span>
+              </div>
+              <div class="h-6 rounded bg-elevated border border-border"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-md text-ink">Editorial Photographer</h3>
+                <span class="font-mono text-mono-sm text-ink-muted">Portfolio + Shop</span>
+              </div>
+              <a href="../public-creator-page/PublicCreatorPage.html" class="font-label text-label-sm text-accent hover:text-accent-hover">Preview</a>
+            </div>
+          </article>
+
+          <!-- Template 2 -->
+          <article class="snap-start shrink-0 w-[280px] bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-3">
+            <div class="rounded bg-surface border border-border p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQGRNEIJ_oSclaHG_pIvBieBkJaniSFEm9JH8LRZl5JLYKnagAGxCabkNcpX_L0tK638iRXEUPNEIlGFm9EK--WHDe67JuANB8V276xLTaLiicHtTBwqRCj6a9ryCphKs67tF_HbOlGAC-UBgBGkchD3m04ByGq_dzgVWGljMioNhW7lAJSn7PsomfmgTIOWE4WhoHX4ygw2HvbnClsMsQf4hHnDuYocLfGjjepM48iWNKjsz-" alt="Fitness Coach template" class="w-8 h-8 rounded-full object-cover">
+                <span class="font-headline text-label-lg text-ink">Vikram Nair</span>
+              </div>
+              <div class="h-16 rounded bg-contrast-panel text-on-contrast-panel p-2 flex items-end justify-between">
+                <span class="font-label text-label-sm">12-Wk Plan</span>
+                <span class="font-mono text-mono-sm text-accent-soft">₹1,499</span>
+              </div>
+              <div class="h-6 rounded bg-elevated border border-border"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-md text-ink">Strength &amp; Mobility</h3>
+                <span class="font-mono text-mono-sm text-ink-muted">Coaching + Plans</span>
+              </div>
+              <a href="../public-creator-page/PublicCreatorFitness.html" class="font-label text-label-sm text-accent hover:text-accent-hover">Preview</a>
+            </div>
+          </article>
+
+          <!-- Template 3 -->
+          <article class="snap-start shrink-0 w-[280px] bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-3">
+            <div class="rounded bg-surface border border-border p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAxEsOnZAmoRAiS0vKKueDY2F4UqEXIC67IcuC6-hl5F9PjCKQY1cKOrRCy3z1CiPJRm5KoZ1OmycjJknfgSN5NmX_bCJGNZ9sZ_-opsCmRpQ8VHUVJeZAl6SnAoXEkzIX1ZIiBXDStA-pOOwRgl6hd4DiqkJJvUrtKqf7ckfx5sny_nUslEdivXT2RZvm4N5JPUh9_GnQEN6qG34ZyXtz1zN0IoQYSjM8Typ5Epd0U1HaKh73" alt="Indie Musician template" class="w-8 h-8 rounded-full object-cover">
+                <span class="font-headline text-label-lg text-ink">Meera Iyer</span>
+              </div>
+              <div class="h-16 rounded bg-contrast-panel text-on-contrast-panel p-2 flex items-end justify-between">
+                <span class="font-label text-label-sm">Monsoon EP</span>
+                <span class="font-mono text-mono-sm text-accent-soft">Listen</span>
+              </div>
+              <div class="h-6 rounded bg-elevated border border-border"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-md text-ink">Indie Musician</h3>
+                <span class="font-mono text-mono-sm text-ink-muted">Releases + Merch</span>
+              </div>
+              <a href="../public-creator-page/PublicCreatorMusician.html" class="font-label text-label-sm text-accent hover:text-accent-hover">Preview</a>
+            </div>
+          </article>
+
+          <!-- Template 4 -->
+          <article class="snap-start shrink-0 w-[280px] bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-3">
+            <div class="rounded bg-surface border border-border p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiYbUGw9qYdj8v43nUqYWcM-lNFKzJ83MxV3jVZqlARcNWbdmg_cUryWblLdvHX4afsSaMauk8QAPHBD5dliCsmT6q9QPuXAdNOoESiQiWYj1oHDwXoeZj7fftZZycKvhGye7n2z1xHjh9tidCEVST6nax-gcH-NS8moh06_KD9ZHpCYuRvlUEv_q-23BhTSFz5V_yTAoUk5ilvVOgT9gAbPCSThfJo74Y6LRs4UQ_ai8d-3Y8" alt="Food Creator template" class="w-8 h-8 rounded-full object-cover">
+                <span class="font-headline text-label-lg text-ink">Kabir Sen</span>
+              </div>
+              <div class="h-16 rounded bg-contrast-panel text-on-contrast-panel p-2 flex items-end justify-between">
+                <span class="font-label text-label-sm">Pantry Guide</span>
+                <span class="font-mono text-mono-sm text-accent-soft">₹499</span>
+              </div>
+              <div class="h-6 rounded bg-elevated border border-border"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-md text-ink">Recipe &amp; Food</h3>
+                <span class="font-mono text-mono-sm text-ink-muted">Videos + Cookbooks</span>
+              </div>
+              <a href="../public-creator-page/PublicCreatorFood.html" class="font-label text-label-sm text-accent hover:text-accent-hover">Preview</a>
+            </div>
+          </article>
+
+          <!-- Template 5 -->
+          <article class="snap-start shrink-0 w-[280px] bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-3">
+            <div class="rounded bg-surface border border-border p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD__qFojMR8sGoKN8B2zhmp1UFhfapym1qXyHtLfxbOW7lxVTlA0vyIytfM-o1SznJx-zh-Vv5kkN8wA-17KlZu3p6So7ZtISZ6HAi0zLjkQwGLukaasv5uZZXfLT5yHd0bvytNHlK8u4B20VSnrFZdi7j9Aa3-Myqjj6Z6H4pF5FYHROHMJ1vLMvzoYK-nCWn0DSOP-bbuU5o506tKeTaLZVoxsIcGql8yTpF7PVlf31LFDiDe" alt="Product Designer template" class="w-8 h-8 rounded-full object-cover">
+                <span class="font-headline text-label-lg text-ink">Rohan Kulkarni</span>
+              </div>
+              <div class="h-16 rounded bg-contrast-panel text-on-contrast-panel p-2 flex items-end justify-between">
+                <span class="font-label text-label-sm">UI Kit 2.0</span>
+                <span class="font-mono text-mono-sm text-accent-soft">$29</span>
+              </div>
+              <div class="h-6 rounded bg-elevated border border-border"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-md text-ink">Design Educator</h3>
+                <span class="font-mono text-mono-sm text-ink-muted">Resources + Talks</span>
+              </div>
+              <a href="../auth-register/Register.html" class="font-label text-label-sm text-accent hover:text-accent-hover">Use</a>
+            </div>
+          </article>
+
+          <!-- Template 6 -->
+          <article class="snap-start shrink-0 w-[280px] bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-3">
+            <div class="rounded bg-surface border border-border p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzDL66w7EE85zzzobIJkHvr5GCLCPF7-laGSmGYNFOuH3mJmgXssP8ObgcqRmLQvCxDmM94gB3_5JohRXLgDRrgPorGwbsnc6HQXaK-x8mSOHLMsdF6Fj6k8zLgLuIODgFVkBTI9UAMsQJD2SsyvWz2PVNsSAWMPViTQtUkPouaAFwzof6AAGJ2ry6hjH486GOTS71Km69bN_et-LfUZNEl-cryuKJ31i6MF6CiXMM11JPxg" alt="Craft Studio template" class="w-8 h-8 rounded-full object-cover">
+                <span class="font-headline text-label-lg text-ink">Diya Menon</span>
+              </div>
+              <div class="h-16 rounded bg-contrast-panel text-on-contrast-panel p-2 flex items-end justify-between">
+                <span class="font-label text-label-sm">Wheel Workshop</span>
+                <span class="font-mono text-mono-sm text-accent-soft">₹1,800</span>
+              </div>
+              <div class="h-6 rounded bg-elevated border border-border"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-md text-ink">Craft &amp; Studio</h3>
+                <span class="font-mono text-mono-sm text-ink-muted">Bookings + Guides</span>
+              </div>
+              <a href="../auth-register/Register.html" class="font-label text-label-sm text-accent hover:text-accent-hover">Use</a>
+            </div>
+          </article>
+
+          <!-- Template 7 -->
+          <article class="snap-start shrink-0 w-[280px] bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-3">
+            <div class="rounded bg-surface border border-border p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-accent-soft text-on-accent-soft flex items-center justify-center font-headline text-label-md">A</div>
+                <span class="font-headline text-label-lg text-ink">Aarav Mehta</span>
+              </div>
+              <div class="h-16 rounded bg-contrast-panel text-on-contrast-panel p-2 flex items-end justify-between">
+                <span class="font-label text-label-sm">Sunday Dispatch</span>
+                <span class="font-mono text-mono-sm text-accent-soft">Free</span>
+              </div>
+              <div class="h-6 rounded bg-elevated border border-border"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-md text-ink">Newsletter Writer</h3>
+                <span class="font-mono text-mono-sm text-ink-muted">Essays + Archive</span>
+              </div>
+              <a href="../auth-register/Register.html" class="font-label text-label-sm text-accent hover:text-accent-hover">Use</a>
+            </div>
+          </article>
+
+          <!-- Template 8 -->
+          <article class="snap-start shrink-0 w-[280px] bg-elevated border border-border rounded-lg p-gutter-md flex flex-col gap-3">
+            <div class="rounded bg-surface border border-border p-3 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-accent-soft text-on-accent-soft flex items-center justify-center font-headline text-label-md">T</div>
+                <span class="font-headline text-label-lg text-ink">Tara Deshmukh</span>
+              </div>
+              <div class="h-16 rounded bg-contrast-panel text-on-contrast-panel p-2 flex items-end justify-between">
+                <span class="font-label text-label-sm">Ep. 42: Slow Cities</span>
+                <span class="font-mono text-mono-sm text-accent-soft">42m</span>
+              </div>
+              <div class="h-6 rounded bg-elevated border border-border"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-md text-ink">Podcast Host</h3>
+                <span class="font-mono text-mono-sm text-ink-muted">Episodes + Sponsors</span>
+              </div>
+              <a href="../auth-register/Register.html" class="font-label text-label-sm text-accent hover:text-accent-hover">Use</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Pricing (Monthly/Annual "2 months free", India ₹ / Global $, 3 Plans, Grouped Comparison Table, Money-back Note) -->
+    <section id="pricing" class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-section flex flex-col gap-gutter-xl">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent uppercase">Pricing</span>
+          <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile sm:text-display-md text-ink">Honest plans for every stage.</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Billing Interval Toggle -->
+          <div class="inline-flex items-center gap-1 p-1 bg-surface border border-border rounded">
+            <button id="btnMonthly" type="button" onclick="setIntervalBilling(&#39;monthly&#39;)" class="min-h-10 px-3 rounded-sm bg-elevated text-ink border border-border font-label text-label-md">Monthly</button>
+            <button id="btnAnnual" type="button" onclick="setIntervalBilling(&#39;annual&#39;)" class="min-h-10 px-3 rounded-sm text-ink-muted hover:text-ink font-label text-label-md inline-flex items-center gap-1.5">
+              <span>Annual</span>
+              <span class="px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-mono text-mono-sm">2 months free</span>
+            </button>
+          </div>
+
+          <!-- Currency / Region Switch -->
+          <div class="inline-flex items-center gap-1 p-1 bg-surface border border-border rounded">
+            <button id="btnIndia" type="button" onclick="setRegion(&#39;IN&#39;)" class="min-h-10 px-3 rounded-sm bg-elevated text-ink border border-border font-label text-label-md">India (₹)</button>
+            <button id="btnGlobal" type="button" onclick="setRegion(&#39;GL&#39;)" class="min-h-10 px-3 rounded-sm text-ink-muted hover:text-ink font-label text-label-md">Global ($)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Plan Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Free -->
+        <article class="bg-elevated border border-border rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Free</h3>
+              <span class="font-mono text-mono-sm text-ink-muted uppercase">Starter</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="priceFree" class="font-headline text-display-md text-ink tabular-nums">₹0</span>
+              <span id="periodFree" class="font-body text-body-sm text-ink-muted">/ mo</span>
+            </div>
+            <p class="font-body text-body-sm text-ink-muted">Everything you need to launch a calm creator page and start collecting clicks.</p>
+            <ul class="flex flex-col gap-2.5 font-body text-body-sm text-ink">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>Up to 10 links &amp; 3 digital products</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>AI page draft generator (3 drafts/mo)</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>7-day traffic &amp; click analytics</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>Brand enquiry form</li>
+            </ul>
+          </div>
+          <a href="../auth-register/Register.html" class="w-full min-h-11 inline-flex items-center justify-center rounded bg-surface border border-border font-label text-label-lg text-ink hover:bg-surface-hover transition-colors duration-state-change">Start free</a>
+        </article>
+
+        <!-- Pro (Most Popular with Saffron Border) -->
+        <article class="bg-elevated border-2 border-accent rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Pro</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Most popular</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="pricePro" class="font-headline text-display-md text-ink tabular-nums">₹199</span>
+              <span id="periodPro" class="font-body text-body-sm text-ink-muted">/ mo</span>
+            </div>
+            <p class="font-body text-body-sm text-ink-muted">For active creators selling products, pitching brands, and tracking growth.</p>
+            <ul class="flex flex-col gap-2.5 font-body text-body-sm text-ink">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">check</span>Unlimited links, videos &amp; products</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">check</span>Verified Media Kit + PDF export</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">check</span>UPI &amp; multi-currency checkout (0% fee)</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">check</span>90-day analytics &amp; hide Blackfram badge</li>
+            </ul>
+          </div>
+          <a href="../subscription/Subscription.html" class="w-full min-h-11 inline-flex items-center justify-center rounded bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">Upgrade to Pro</a>
+        </article>
+
+        <!-- Business -->
+        <article class="bg-elevated border border-border rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Business</h3>
+              <span class="font-mono text-mono-sm text-ink-muted uppercase">Studios</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="priceBusiness" class="font-headline text-display-md text-ink tabular-nums">₹799</span>
+              <span id="periodBusiness" class="font-body text-body-sm text-ink-muted">/ mo</span>
+            </div>
+            <p class="font-body text-body-sm text-ink-muted">For creator studios, talent managers, and multi-brand storefronts.</p>
+            <ul class="flex flex-col gap-2.5 font-body text-body-sm text-ink">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>Custom domain (studio.com) with SSL</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>Up to 3 team seats &amp; shared inbox</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>1-year analytics history &amp; CSV exports</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>Priority enquiry routing &amp; support</li>
+            </ul>
+          </div>
+          <a href="../subscription/Subscription.html" class="w-full min-h-11 inline-flex items-center justify-center rounded bg-surface border border-border font-label text-label-lg text-ink hover:bg-surface-hover transition-colors duration-state-change">Choose Business</a>
+        </article>
+      </div>
+
+      <!-- Short Money-Back Note -->
+      <div class="flex flex-wrap items-center justify-center gap-2 px-gutter-md py-3 rounded-lg bg-surface border border-border text-center">
+        <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">verified_user</span>
+        <p class="font-body text-body-sm text-ink">
+          <span class="font-medium">14-day money-back guarantee</span> on all paid plans. Switch tiers or cancel anytime in one click.
+        </p>
+      </div>
+
+      <!-- Grouped Comparison Table (Page, Products, Analytics, Branding, Support) -->
+      <div class="bg-elevated border border-border rounded-lg overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-border bg-surface">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-ink">Compare plans</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-border bg-surface/60">
+                <th scope="col" class="py-3 px-gutter-lg font-label text-label-sm text-ink-muted uppercase">Feature</th>
+                <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-ink uppercase text-center">Free</th>
+                <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-accent uppercase text-center">Pro</th>
+                <th scope="col" class="py-3 px-gutter-md font-label text-label-sm text-ink uppercase text-center">Business</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border font-body text-body-sm">
+              <!-- Group 1: Page -->
+              <tr class="bg-surface/40">
+                <td colspan="4" class="py-2 px-gutter-lg font-mono text-mono-sm text-ink-muted uppercase">Page</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">Links &amp; content blocks</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center tabular-nums">Up to 10</td>
+                <td class="py-3 px-gutter-md text-ink font-medium text-center">Unlimited</td>
+                <td class="py-3 px-gutter-md text-ink text-center">Unlimited</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">AI page draft generator</td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-accent" aria-label="Included">check</span></td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">Verified Media Kit (/media-kit)</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center">—</td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-accent" aria-label="Included">check</span></td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+              </tr>
+
+              <!-- Group 2: Products -->
+              <tr class="bg-surface/40">
+                <td colspan="4" class="py-2 px-gutter-lg font-mono text-mono-sm text-ink-muted uppercase">Products</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">Digital products &amp; downloads</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center tabular-nums">Up to 3</td>
+                <td class="py-3 px-gutter-md text-ink font-medium text-center">Unlimited</td>
+                <td class="py-3 px-gutter-md text-ink text-center">Unlimited</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">UPI &amp; global card checkout</td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-accent" aria-label="Included">check</span></td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">0% Blackfram transaction fee</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center">—</td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-accent" aria-label="Included">check</span></td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+              </tr>
+
+              <!-- Group 3: Analytics -->
+              <tr class="bg-surface/40">
+                <td colspan="4" class="py-2 px-gutter-lg font-mono text-mono-sm text-ink-muted uppercase">Analytics</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">Traffic &amp; click retention</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center tabular-nums">7 days</td>
+                <td class="py-3 px-gutter-md text-ink font-medium text-center tabular-nums">90 days</td>
+                <td class="py-3 px-gutter-md text-ink text-center tabular-nums">365 days</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">CSV audience &amp; order exports</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center">—</td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-accent" aria-label="Included">check</span></td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+              </tr>
+
+              <!-- Group 4: Branding -->
+              <tr class="bg-surface/40">
+                <td colspan="4" class="py-2 px-gutter-lg font-mono text-mono-sm text-ink-muted uppercase">Branding</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">Hide &#34;Made with Blackfram&#34; badge</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center">—</td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-accent" aria-label="Included">check</span></td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">Custom domain with SSL</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center">—</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center">—</td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+              </tr>
+
+              <!-- Group 5: Support -->
+              <tr class="bg-surface/40">
+                <td colspan="4" class="py-2 px-gutter-lg font-mono text-mono-sm text-ink-muted uppercase">Support</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">Email &amp; onboarding support</td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-accent" aria-label="Included">check</span></td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-gutter-lg text-ink">Team seats &amp; priority routing</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center">—</td>
+                <td class="py-3 px-gutter-md text-ink-muted text-center">—</td>
+                <td class="py-3 px-gutter-md text-center"><span class="material-symbols-outlined text-[18px] text-success" aria-label="Included">check</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ Accordion (6 Questions) -->
+    <section id="faq" class="border-t border-border bg-surface py-section">
+      <div class="max-w-3xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs text-center items-center">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent uppercase">FAQ</span>
+          <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile sm:text-display-md text-ink">Common questions, plain answers.</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Q1 -->
+          <div class="bg-elevated border border-border rounded-lg overflow-hidden">
+            <button type="button" aria-expanded="true" onclick="toggleFaq(this)" class="w-full min-h-12 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-ink hover:bg-surface/40">
+              <span>Is the Free plan really free forever?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted transition-transform duration-state-change rotate-180" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="px-gutter-lg pb-gutter-md font-body text-body-md text-ink-muted">
+              Yes. You can keep up to 10 links, 3 digital products, your brand enquiry form, and 7-day analytics on the Free plan with no time limit and no credit card required.
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="bg-elevated border border-border rounded-lg overflow-hidden">
+            <button type="button" aria-expanded="false" onclick="toggleFaq(this)" class="w-full min-h-12 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-ink hover:bg-surface/40">
+              <span>How much do I save on the annual Pro plan?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+            <div hidden class="px-gutter-lg pb-gutter-md font-body text-body-md text-ink-muted">
+              Pro is ₹199/mo billed monthly, or ₹1,499/yr billed annually—giving you over 2 months free every year (and $9/mo or $72/yr globally).
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="bg-elevated border border-border rounded-lg overflow-hidden">
+            <button type="button" aria-expanded="false" onclick="toggleFaq(this)" class="w-full min-h-12 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-ink hover:bg-surface/40">
+              <span>Can I accept UPI payments in India and USD globally?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+            <div hidden class="px-gutter-lg pb-gutter-md font-body text-body-md text-ink-muted">
+              Yes. Visitors in India see prices in ₹ and can pay via UPI, RuPay, or local cards. International visitors can pay in USD, EUR, or GBP with automatic file delivery.
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="bg-elevated border border-border rounded-lg overflow-hidden">
+            <button type="button" aria-expanded="false" onclick="toggleFaq(this)" class="w-full min-h-12 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-ink hover:bg-surface/40">
+              <span>How does the 14-day money-back guarantee work?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+            <div hidden class="px-gutter-lg pb-gutter-md font-body text-body-md text-ink-muted">
+              If Pro or Business isn&#39;t the right fit within 14 days of upgrading, message support and we&#39;ll issue a full refund—no forms or retention hoops.
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="bg-elevated border border-border rounded-lg overflow-hidden">
+            <button type="button" aria-expanded="false" onclick="toggleFaq(this)" class="w-full min-h-12 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-ink hover:bg-surface/40">
+              <span>What is included in the Verified Media Kit?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+            <div hidden class="px-gutter-lg pb-gutter-md font-body text-body-md text-ink-muted">
+              Your media kit lives at /u/yourname/media-kit and displays your audience demographics, platform reach, past brand collaborations, and rate packages—plus a clean print-to-PDF export.
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="bg-elevated border border-border rounded-lg overflow-hidden">
+            <button type="button" aria-expanded="false" onclick="toggleFaq(this)" class="w-full min-h-12 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-ink hover:bg-surface/40">
+              <span>Can I connect my own custom domain?</span>
+              <span class="material-symbols-outlined text-[20px] text-ink-muted transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+            <div hidden class="px-gutter-lg pb-gutter-md font-body text-body-md text-ink-muted">
+              Custom domains with automatic SSL are included on the Business plan. Point one CNAME record and your page loads on your own domain.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Dark CTA Band -->
+    <section class="bg-contrast-panel text-on-contrast-panel py-section">
+      <div class="max-w-4xl mx-auto px-gutter-md sm:px-gutter-lg text-center flex flex-col items-center gap-gutter-lg">
+        <span class="font-mono text-mono-sm text-accent-soft uppercase">Start in two minutes</span>
+        <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile sm:text-display-lg text-on-contrast-panel text-balance">
+          Ready for a calmer home for your work?
+        </h2>
+        <p class="font-body text-body-lg text-contrast-panel-muted max-w-xl">
+          Claim your Blackfram handle today. Draft your page with AI, add your links and products, and publish when it feels right.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center gap-gutter-sm">
+          <a href="../auth-register/Register.html" class="min-h-12 px-gutter-xl inline-flex items-center justify-center rounded bg-accent text-on-accent font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">Claim your page</a>
+          <a href="../public-creator-page/PublicCreatorPage.html" class="min-h-12 px-gutter-xl inline-flex items-center justify-center rounded border border-ink-muted/40 text-on-contrast-panel font-label text-label-lg hover:bg-ink transition-colors duration-state-change">See a live creator page</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="border-t border-border bg-bg py-gutter-xl">
+    <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded bg-contrast-panel text-on-contrast-panel flex items-center justify-center font-headline text-label-lg">B</div>
+          <span class="font-title text-title-md text-ink">Blackfram</span>
+        </div>
+        <p class="font-body text-body-sm text-ink-muted max-w-xs">
+          A calm storefront, media kit, and link page builder for independent creators and influencers.
+        </p>
+        <span class="font-mono text-mono-sm text-ink-muted">© 2026 Blackfram</span>
+      </div>
+
+      <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-gutter-lg">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Product</span>
+          <a href="#how-it-works" class="font-body text-body-sm text-ink hover:text-accent">How it works</a>
+          <a href="#features" class="font-body text-body-sm text-ink hover:text-accent">Features</a>
+          <a href="#templates" class="font-body text-body-sm text-ink hover:text-accent">Templates</a>
+          <a href="#pricing" class="font-body text-body-sm text-ink hover:text-accent">Pricing</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Examples</span>
+          <a href="../public-creator-page/PublicCreatorPage.html" class="font-body text-body-sm text-ink hover:text-accent">Photographer</a>
+          <a href="../public-creator-page/PublicCreatorFitness.html" class="font-body text-body-sm text-ink hover:text-accent">Fitness Coach</a>
+          <a href="../public-creator-page/PublicCreatorMusician.html" class="font-body text-body-sm text-ink hover:text-accent">Musician</a>
+          <a href="../public-creator-page/PublicCreatorFood.html" class="font-body text-body-sm text-ink hover:text-accent">Food Creator</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-ink-muted uppercase">Company</span>
+          <a href="#faq" class="font-body text-body-sm text-ink hover:text-accent">FAQ</a>
+          <a href="../auth-login/Login.html" class="font-body text-body-sm text-ink hover:text-accent">Log in</a>
+          <a href="#privacy" class="font-body text-body-sm text-ink hover:text-accent">Privacy</a>
+          <a href="#terms" class="font-body text-body-sm text-ink hover:text-accent">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hero 4-Phone Showcase Auto-Rotation
+    let currentShowcase = 0;
+    let showcasePaused = false;
+    const totalShowcases = 4;
+
+    function selectShowcase(index) {
+      currentShowcase = index;
+      const slides = document.querySelectorAll('[data-showcase-slide]');
+      const btns = document.querySelectorAll('[data-showcase-btn]');
+
+      slides.forEach((slide, i) => {
+        if (i === index) {
+          slide.removeAttribute('hidden');
+        } else {
+          slide.setAttribute('hidden', '');
+        }
+      });
+
+      btns.forEach((btn, i) => {
+        if (i === index) {
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'min-h-10 px-3 rounded-sm bg-elevated text-ink border border-border font-label text-label-sm transition-colors duration-state-change';
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          btn.className = 'min-h-10 px-3 rounded-sm text-ink-muted hover:text-ink font-label text-label-sm transition-colors duration-state-change';
+        }
+      });
+    }
+
+    function pauseShowcase() { showcasePaused = true; }
+    function resumeShowcase() { showcasePaused = false; }
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      setInterval(() => {
+        if (!showcasePaused) {
+          selectShowcase((currentShowcase + 1) % totalShowcases);
+        }
+      }, 4200);
+    }
+
+    // Pricing Region & Interval State
+    let currentRegion = 'IN';
+    let currentInterval = 'monthly';
+
+    const priceTable = {
+      IN: {
+        monthly: { free: '₹0', pro: '₹199', business: '₹799', period: '/ mo' },
+        annual:  { free: '₹0', pro: '₹1,499', business: '₹7,990', period: '/ yr' }
+      },
+      GL: {
+        monthly: { free: '$0', pro: '$9', business: '$29', period: '/ mo' },
+        annual:  { free: '$0', pro: '$72', business: '$290', period: '/ yr' }
+      }
+    };
+
+    function renderPrices() {
+      const prices = priceTable[currentRegion][currentInterval];
+      document.getElementById('priceFree').textContent = prices.free;
+      document.getElementById('pricePro').textContent = prices.pro;
+      document.getElementById('priceBusiness').textContent = prices.business;
+      document.getElementById('periodFree').textContent = prices.period;
+      document.getElementById('periodPro').textContent = prices.period;
+      document.getElementById('periodBusiness').textContent = prices.period;
+    }
+
+    function setRegion(region) {
+      currentRegion = region;
+      const btnIndia = document.getElementById('btnIndia');
+      const btnGlobal = document.getElementById('btnGlobal');
+      if (region === 'IN') {
+        btnIndia.className = 'min-h-10 px-3 rounded-sm bg-elevated text-ink border border-border font-label text-label-md';
+        btnGlobal.className = 'min-h-10 px-3 rounded-sm text-ink-muted hover:text-ink font-label text-label-md';
+      } else {
+        btnGlobal.className = 'min-h-10 px-3 rounded-sm bg-elevated text-ink border border-border font-label text-label-md';
+        btnIndia.className = 'min-h-10 px-3 rounded-sm text-ink-muted hover:text-ink font-label text-label-md';
+      }
+      renderPrices();
+    }
+
+    function setIntervalBilling(interval) {
+      currentInterval = interval;
+      const btnMonthly = document.getElementById('btnMonthly');
+      const btnAnnual = document.getElementById('btnAnnual');
+      if (interval === 'monthly') {
+        btnMonthly.className = 'min-h-10 px-3 rounded-sm bg-elevated text-ink border border-border font-label text-label-md';
+        btnAnnual.className = 'min-h-10 px-3 rounded-sm text-ink-muted hover:text-ink font-label text-label-md inline-flex items-center gap-1.5';
+      } else {
+        btnAnnual.className = 'min-h-10 px-3 rounded-sm bg-elevated text-ink border border-border font-label text-label-md inline-flex items-center gap-1.5';
+        btnMonthly.className = 'min-h-10 px-3 rounded-sm text-ink-muted hover:text-ink font-label text-label-md';
+      }
+      renderPrices();
+    }
+
+    // FAQ Accordion
+    function toggleFaq(button) {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      const panel = button.nextElementSibling;
+      const icon = button.querySelector('.material-symbols-outlined');
+      if (expanded) {
+        button.setAttribute('aria-expanded', 'false');
+        panel.setAttribute('hidden', '');
+        icon.classList.remove('rotate-180');
+      } else {
+        button.setAttribute('aria-expanded', 'true');
+        panel.removeAttribute('hidden');
+        icon.classList.add('rotate-180');
+      }
+    }
+  </script>
+
+
+</body></html>
